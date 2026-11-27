@@ -88,6 +88,24 @@ public final class DarknessClient {
         }
     }
 
+    /**
+     * Hands Darkness to Backport Core's 26.1 lightmap ({@code presentation.Darkness}, Core 1.5.0), which lowers the
+     * light by the factor and pulses it by Darkness Pulsing while it draws the lightmap.
+     */
+    public static void registerWithCore() {
+        com.exiledradio.backportcore.presentation.Darkness.register(new com.exiledradio.backportcore.presentation.Darkness.Source() {
+            @Override
+            public float factor(float partialTicks) {
+                return DarknessClient.factor(partialTicks);
+            }
+
+            @Override
+            public float scale() {
+                return DarknessClient.scale();
+            }
+        });
+    }
+
     /** @return the Darkness factor for the frame, 0 without the effect */
     public static float factor(float partialTicks) {
         EntityPlayer player = Minecraft.getMinecraft().player;

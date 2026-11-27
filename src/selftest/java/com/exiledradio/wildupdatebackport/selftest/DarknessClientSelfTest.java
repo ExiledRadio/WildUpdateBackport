@@ -112,6 +112,10 @@ public final class DarknessClientSelfTest {
         float block = luma(lightmap[15]);
         WildUpdateBackport.LOGGER.info("CLIENT SELFTEST {} {}: age {} factor {} pulse {} scale {} lightmap sky15 {} block15 {} fogEnd {}",
                 this.setup, name, mc.player.ticksExisted, factor, pulse, scale, sky, block, this.fogEnd);
+        // Core 1.5.0's lightmap reads Darkness through its hook: the same factor and Pulsing as ours.
+        com.exiledradio.backportcore.presentation.Darkness.Source core = com.exiledradio.backportcore.presentation.Darkness.source();
+        ok(core != null && core.factor(partial) == factor && core.scale() == scale,
+                this.setup + " " + name + ": Backport Core's Darkness hook gives the same factor and Pulsing");
         boolean shaders = shaderPackLoaded();
         if ("none".equals(name)) {
             this.baselineSky = sky;

@@ -1,3 +1,9 @@
+# 1.2.0
+
+*   Darkness reaches Backport Core 1.5.0's modern lightmap through Core's Darkness hook, so the light darkens and pulses with it in every look that uses that lightmap.
+
+Needs Backport Core 1.5.0 or newer.
+
 # 1.1.4
 
 *   **Dynamic mangroves** with Dynamic Trees - Backport installed: mangrove swamps grow its dynamic mangroves, prop roots and all, and mangrove propagules grow into them.
