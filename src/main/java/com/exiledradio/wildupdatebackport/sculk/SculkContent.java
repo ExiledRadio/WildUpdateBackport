@@ -38,7 +38,8 @@ import java.util.List;
  *
  * <ul>
  *   <li>the {@code doWardenSpawning} game rule (default true), added to every world that lacks it;</li>
- *   <li>each player's warden warning level ({@link WardenSpawnTracker}), ticked on the server;</li>
+ *   <li>each player's warden warning level ({@link WardenSpawnTracker}), ticked on the server and kept through
+ *       death and the End's exit portal, as 1.19.3's {@code restoreFrom} keeps it;</li>
  *   <li>hoes mine all five faster, as 1.19's {@code #mineable/hoe} (1.12.2's hoes are not tools, so the hoe's
  *       material efficiency, plus Efficiency, is applied through {@code BreakSpeed});</li>
  *   <li>sneaking players still step on sensors and shriekers: 1.19's {@code stepOn} runs for them, 1.12.2's
@@ -262,5 +263,15 @@ public final class SculkContent {
         }
         // Everything else 1.12.2 applied (haste, water, air) multiplied the hand's speed of 1.
         event.setNewSpeed(event.getNewSpeed() * speed);
+    }
+
+    /**
+     * 1.19.3's {@code ServerPlayer.restoreFrom} hands the old player's warden spawn tracker to the new one, after
+     * death and through the End's exit portal alike. Forge keeps only {@code PlayerPersisted} on a new player, so
+     * the tracker is copied here; other dimension changes keep the same player in 1.12.2.
+     */
+    @SubscribeEvent
+    public static void clone(PlayerEvent.Clone event) {
+        WardenSpawnTracker.copy(event.getOriginal(), event.getEntityPlayer());
     }
 }

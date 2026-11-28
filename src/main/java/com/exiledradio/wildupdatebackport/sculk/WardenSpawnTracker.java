@@ -21,9 +21,9 @@ import java.util.OptionalInt;
  * highest of theirs, unless a warden is within the 48-block cube around it or any of them is on the 200-tick
  * cooldown that each raise starts. The level falls by one every 12000 ticks without a warning.
  *
- * <p>1.19 keeps it on the player (and it starts again at 0 after death); here it is the compound
- * {@code wildupdatebackport:warden_spawn_tracker} in the player's Forge data, with 1.19's three fields, which
- * Forge also leaves behind on death.
+ * <p>1.19 keeps it on the player, and since 1.19.3 it survives death: {@code restoreFrom} copies it to the
+ * respawned player. Here it is the compound {@code wildupdatebackport:warden_spawn_tracker} in the player's Forge
+ * data, with 1.19's three fields, copied to the new player by {@link SculkContent#clone}.
  */
 public final class WardenSpawnTracker {
 
@@ -56,6 +56,19 @@ public final class WardenSpawnTracker {
         tag.setInteger("warning_level", this.warningLevel);
         tag.setInteger("cooldown_ticks", this.cooldownTicks);
         player.getEntityData().setTag(KEY, tag);
+    }
+
+    /** Copies the tracker from one player to another, or clears the other's when the first has none. */
+    public static void copy(EntityPlayer from, EntityPlayer to) {
+        if (from.getEntityData().hasKey(KEY, 10)) {
+            to.getEntityData().setTag(KEY, from.getEntityData().getCompoundTag(KEY).copy());
+        } else {
+            to.getEntityData().removeTag(KEY);
+        }
+    }
+
+    public int ticksSinceLastWarning() {
+        return this.ticksSinceLastWarning;
     }
 
     /** The player's server tick. Players who were never warned keep no data. */

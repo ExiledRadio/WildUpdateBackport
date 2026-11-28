@@ -20,11 +20,14 @@ import java.util.Set;
  * deepslate and tuff), {@code #dirt} (dirt, coarse dirt, podzol, grass, mycelium; Caves &amp; Cliffs' rooted dirt
  * and moss; our mud and muddy mangrove roots), terracotta, netherrack, sand and red sand, gravel, soul sand, clay,
  * end stone, plain sandstone and red sandstone, and Caves &amp; Cliffs' calcite, smooth basalt and dripstone block.
- * 1.16's nylium, basalt, blackstone and soul soil have no 1.12.2 blocks to name here.
+ * With Nether Update Backport, 1.16's crimson and warped nylium, basalt, blackstone and soul soil too.
  *
  * <p>{@code #sculk_replaceable_world_gen} adds the deepslate building blocks ancient cities are made of.
  */
 public final class SculkTags {
+
+    /** 1.16's nylium, basalt, blackstone and soul soil. */
+    static final String NETHER_UPDATE = "netherupdatebackport";
 
     private static Set<Block> extra;
     private static Set<Block> worldGenExtra;
@@ -66,6 +69,12 @@ public final class SculkTags {
         }
         // Deepslate: Caves & Cliffs' own, or this mod's copy when it registers one (ancient cities, stream DD).
         add(set, Owners.block(cc, "deepslate"));
+        // 1.19's #base_stone_nether (basalt, blackstone), #nylium and soul soil, which only Nether Update Backport has.
+        if (Owners.present(NETHER_UPDATE)) {
+            for (String name : new String[]{"basalt", "blackstone", "crimson_nylium", "warped_nylium", "soul_soil"}) {
+                add(set, Owners.block(NETHER_UPDATE, name));
+            }
+        }
         add(set, Owners.ourBlock("mud"));
         add(set, Owners.ourBlock("muddy_mangrove_roots"));
         Set<Block> gen = new HashSet<Block>();

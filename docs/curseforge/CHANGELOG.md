@@ -1,3 +1,9 @@
+# 1.1.5
+
+*   **The warden warning level now survives death**, as in 1.19.3: a sculk shrieker's warnings (and their cooldown) carry over when you respawn or leave the End. They still wear off one level every 10 minutes without a warning.
+*   **Endermen can pick up mud and muddy mangrove roots**, as in 1.19.
+*   **With Nether Update Backport, sculk spreads over crimson and warped nylium, basalt, blackstone and soul soil**, as in 1.19.
+
 # 1.1.4
 
 *   **Dynamic mangroves** with Dynamic Trees - Backport installed: mangrove swamps grow its dynamic mangroves, prop roots and all, and mangrove propagules grow into them.
