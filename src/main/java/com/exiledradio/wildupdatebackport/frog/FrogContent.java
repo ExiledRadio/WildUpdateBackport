@@ -117,13 +117,14 @@ public final class FrogContent {
         FrogLeashTrigger.register();
     }
 
-    /** From the mod's init: natural spawns and the tadpole bucket's dispenser behavior. */
+    /** From the mod's init: natural spawns, the tadpole bucket's dispenser behavior, and axolotls hunting tadpoles. */
     public static void init() {
         if (!enabled()) {
             return;
         }
         FrogSpawns.addAll();
         tadpoleBucket.registerDispenser();
+        AxolotlPrey.init();
     }
 
     /** 1.19's magma cube and slime loot tables, for a frog's kill. */

@@ -1,5 +1,7 @@
 package com.exiledradio.wildupdatebackport.selftest;
 
+import com.exiledradio.backportcore.waterlog.Waterlogging;
+
 import com.exiledradio.wildupdatebackport.common.Content;
 import com.exiledradio.wildupdatebackport.common.Owners;
 import com.exiledradio.wildupdatebackport.frog.BlockFrogspawn;
@@ -71,6 +73,51 @@ public final class FrogSelfTest implements SelfTest {
         idleAndSwim(c);
         earning(c);
         dispensers(c);
+        axolotls(c);
+    }
+
+    /** 22w11a: Caves & Cliffs' axolotls hunt tadpoles, with the two-minute hunting cooldown after. */
+    private void axolotls(Check c) throws Exception {
+        if (!net.minecraftforge.fml.common.Loader.isModLoaded(Owners.CAVES_AND_CLIFFS)) {
+            com.exiledradio.wildupdatebackport.WildUpdateBackport.LOGGER.info("SELFTEST frogs: Caves & Cliffs not installed, axolotls hunting tadpoles not tested");
+            return;
+        }
+        Object cfg = Class.forName("com.exiledradio.cavesandcliffsbackport.ModConfig").getField("axolotls").get(null);
+        String[] hunt = (String[]) cfg.getClass().getField("huntTargets").get(cfg);
+        c.ok(java.util.Arrays.asList(hunt).contains("wildupdatebackport:tadpole"), "tadpoles are in C&C's axolotl hunt targets");
+        c.ok(com.exiledradio.wildupdatebackport.frog.AxolotlPrey.add(), "adding them again is harmless");
+        String[] again = (String[]) cfg.getClass().getField("huntTargets").get(cfg);
+        c.eq(hunt.length, again.length, "and adds no second entry");
+
+        WorldServer world = c.world;
+        BlockPos area = c.area();
+        c.fill(area.add(0, -1, 0), area.add(8, 2, 8), Blocks.WATER.getDefaultState());
+        Entity axolotl = net.minecraft.entity.EntityList.createEntityByIDFromName(
+                new net.minecraft.util.ResourceLocation(Owners.CAVES_AND_CLIFFS, "axolotl"), world);
+        c.ok(axolotl != null, "C&C's axolotl exists");
+        if (axolotl == null) {
+            return;
+        }
+        axolotl.setLocationAndAngles(area.getX() + 2.5D, area.getY(), area.getZ() + 4.5D, 0.0F, 0.0F);
+        world.spawnEntity(axolotl);
+        EntityTadpole tadpole = new EntityTadpole(world);
+        tadpole.setLocationAndAngles(area.getX() + 5.5D, area.getY(), area.getZ() + 4.5D, 0.0F, 0.0F);
+        world.spawnEntity(tadpole);
+        // In water as of their first tick (Entity.handleWaterMovement), which the axolotl's search asks.
+        axolotl.handleWaterMovement();
+        tadpole.handleWaterMovement();
+        try {
+            java.lang.reflect.Method find = axolotl.getClass().getMethod("findTarget");
+            java.lang.reflect.Method setCooldown = axolotl.getClass().getMethod("setHuntingCooldown", int.class);
+            setCooldown.invoke(axolotl, 0);
+            c.eq(tadpole, find.invoke(axolotl), "an axolotl targets a tadpole in water");
+            setCooldown.invoke(axolotl, 2400);
+            c.ok(find.invoke(axolotl) == null, "but not during its hunting cooldown");
+        } finally {
+            world.removeEntityDangerously(axolotl);
+            world.removeEntityDangerously(tadpole);
+            c.fill(area.add(0, -1, 0), area.add(8, 2, 8), Blocks.AIR.getDefaultState());
+        }
     }
 
     // --- helpers ---------------------------------------------------------------------------------------
@@ -304,6 +351,34 @@ public final class FrogSelfTest implements SelfTest {
         world.setBlockState(water, Blocks.STONE.getDefaultState());
         c.ok(world.isAirBlock(on), "frogspawn breaks when the water under it goes");
         world.setBlockState(water, Blocks.WATER.getDefaultState());
+
+        // Flowing water is not a source: 1.19's Fluids.WATER only.
+        world.setBlockState(water, Blocks.FLOWING_WATER.getDefaultState().withProperty(net.minecraft.block.BlockLiquid.LEVEL, 2), 2);
+        c.ok(!BlockFrogspawn.mayPlaceAt(world, on), "not on flowing water");
+        world.setBlockState(water, Blocks.WATER.getDefaultState());
+
+        // 22w24a: on the water a waterlogged block holds (Fluidlogged API), through Core's Waterlogging.
+        if (Waterlogging.isAvailable()) {
+            IBlockState roots = Owners.ourBlock("mangrove_roots").getDefaultState();
+            c.ok(Waterlogging.placeWithWater(world, water, roots, 2), "waterlogged mangrove roots for frogspawn");
+            c.ok(BlockFrogspawn.mayPlaceAt(world, on), "frogspawn may sit on a waterlogged block");
+            player.setLocationAndAngles(on.getX() + 0.5D, on.getY() + 1.0D, on.getZ() + 0.5D, 0.0F, 90.0F);
+            player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Owners.ours("frogspawn"), 2));
+            Owners.ours("frogspawn").onItemRightClick(world, player, EnumHand.MAIN_HAND);
+            c.eq(spawn, world.getBlockState(on).getBlock(), "the frogspawn item places it on a waterlogged block");
+            spawn.neighborChanged(world.getBlockState(on), world, on, Blocks.AIR, water);
+            c.eq(spawn, world.getBlockState(on).getBlock(), "and it stays there");
+            Waterlogging.setWater(world, water, false, 3);
+            spawn.neighborChanged(world.getBlockState(on), world, on, Blocks.AIR, water);
+            c.ok(world.isAirBlock(on), "frogspawn breaks when the block's water goes");
+            Waterlogging.setWater(world, water, true, 2);
+            c.ok(!BlockFrogspawn.mayPlaceAt(world, water), "nor in a waterlogged block");
+            world.setBlockState(water, Blocks.WATER.getDefaultState());
+        } else {
+            world.setBlockState(water, Owners.ourBlock("mangrove_roots").getDefaultState());
+            c.ok(!BlockFrogspawn.mayPlaceAt(world, on), "without Fluidlogged API, roots hold no water for frogspawn");
+            world.setBlockState(water, Blocks.WATER.getDefaultState());
+        }
 
         // Hatching: 2 to 5 tadpoles, kept, in the water below.
         int min = Integer.MAX_VALUE;

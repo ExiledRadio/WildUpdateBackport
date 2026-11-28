@@ -2,6 +2,8 @@
 
 *   **The warden warning level now survives death**, as in 1.19.3: a sculk shrieker's warnings (and their cooldown) carry over when you respawn or leave the End. They still wear off one level every 10 minutes without a warning.
 *   **Endermen can pick up mud and muddy mangrove roots**, as in 1.19.
+*   **Frogspawn can sit on the water a waterlogged block holds**, with Fluidlogged API, as in 1.19. It still needs still water, and it washes away if that water goes.
+*   **With Caves & Cliffs Backport, axolotls hunt tadpoles**, as in 1.19, and then wait out their two-minute hunting cooldown as they do after any hunt.
 *   **With Nether Update Backport, sculk spreads over crimson and warped nylium, basalt, blackstone and soul soil**, as in 1.19.
 
 # 1.1.4
