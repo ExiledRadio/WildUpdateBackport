@@ -57,6 +57,7 @@ public final class SelfTestRunner {
             new ChangesSelfTest(),
             new RulesSelfTest(),
             new SwampSelfTest(),
+            new MusicSelfTest(),
             new DeepDarkSelfTest(),
             new GoatSelfTest(),
             new WaterlogSelfTest(),
