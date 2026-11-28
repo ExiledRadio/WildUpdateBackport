@@ -51,6 +51,9 @@ public final class ChangesContent {
         if (ChangesHooks.on(ModConfig.changes.potionColors)) {
             potionColors();
         }
+        if (ChangesHooks.on(ModConfig.changes.polarBearEgg)) {
+            polarBearEgg();
+        }
         RulesEvents.init();
     }
 
@@ -67,6 +70,23 @@ public final class ChangesContent {
             // Forge copies an entry's egg into ENTITY_EGGS only when the entry is registered, long before init; the
             // egg list (colors, Core's per-mob egg textures, creative listing) reads ENTITY_EGGS.
             EntityList.ENTITY_EGGS.put(id, info);
+        }
+    }
+
+    /** 22w44a's polar bear spawn egg (1.19.4's {@code Items}): 15658718 and 14014157, from 1.12.2's 15921906 and 9803152. */
+    static final int[] POLAR_BEAR_EGG = {15658718, 14014157};
+
+    /** Recolors the egg in place: a new egg info would make its kill statistics a second time. */
+    static void polarBearEgg() {
+        EntityList.EntityEggInfo info = EntityList.ENTITY_EGGS.get(new ResourceLocation("minecraft", "polar_bear"));
+        if (info == null) {
+            return;
+        }
+        try {
+            ObfuscationReflectionHelper.setPrivateValue(EntityList.EntityEggInfo.class, info, POLAR_BEAR_EGG[0], "field_75611_b");
+            ObfuscationReflectionHelper.setPrivateValue(EntityList.EntityEggInfo.class, info, POLAR_BEAR_EGG[1], "field_75612_c");
+        } catch (RuntimeException e) {
+            WildUpdateBackport.LOGGER.warn("Could not recolor the polar bear spawn egg; it keeps 1.12.2's colors.", e);
         }
     }
 

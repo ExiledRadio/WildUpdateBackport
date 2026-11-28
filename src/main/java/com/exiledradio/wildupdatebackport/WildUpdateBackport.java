@@ -63,6 +63,7 @@ public final class WildUpdateBackport {
         com.exiledradio.wildupdatebackport.lookfeel.LookAndFeel.preInit();
         com.exiledradio.wildupdatebackport.changes.ChangesContent.preInit();
         com.exiledradio.wildupdatebackport.deepdark.DeepDarkContent.preInit();
+        com.exiledradio.wildupdatebackport.warden.WardenContent.preInit();
 
         // Client-only setup lives in a class a dedicated server never loads. The call names no client
         // type, so this class verifies on a server - a guarded method here would not.

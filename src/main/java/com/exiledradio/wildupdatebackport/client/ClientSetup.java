@@ -46,6 +46,7 @@ public final class ClientSetup {
         com.exiledradio.wildupdatebackport.warden.client.DarknessClient.registerWithCore();
         com.exiledradio.wildupdatebackport.changes.client.ChangesClient.init();
         com.exiledradio.wildupdatebackport.goat.client.GoatClient.init();
+        com.exiledradio.wildupdatebackport.music.client.BiomeMusicClient.init();
     }
 
     @SubscribeEvent

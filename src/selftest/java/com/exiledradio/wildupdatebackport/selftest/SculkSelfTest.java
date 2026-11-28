@@ -116,6 +116,7 @@ public final class SculkSelfTest implements SelfTest {
         spreadRules(c, world);
         catalystDeath(c, world);
         sensor(c, world);
+        coreSources(c, world);
         shrieker(c, world);
         worldGen(c, world);
     }
@@ -158,6 +159,13 @@ public final class SculkSelfTest implements SelfTest {
         c.ok(SculkTags.replaceable(Blocks.STONE.getDefaultState(), false), "stone is sculk-replaceable");
         c.ok(SculkTags.replaceable(Blocks.DIRT.getDefaultState(), false), "dirt is sculk-replaceable");
         c.ok(SculkTags.replaceable(Blocks.NETHERRACK.getDefaultState(), false), "netherrack is sculk-replaceable");
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("netherupdatebackport")) {
+            for (String n : new String[]{"basalt", "blackstone", "crimson_nylium", "warped_nylium", "soul_soil"}) {
+                Block b = net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.getValue(
+                        new net.minecraft.util.ResourceLocation("netherupdatebackport", n));
+                c.ok(b != null && SculkTags.replaceable(b.getDefaultState(), false), "Nether Update's " + n + " is sculk-replaceable");
+            }
+        }
         c.ok(!SculkTags.replaceable(Blocks.COBBLESTONE.getDefaultState(), false), "cobblestone is not");
         c.ok(!SculkTags.replaceable(Blocks.OBSIDIAN.getDefaultState(), false), "obsidian is not");
         c.ok(!SculkTags.replaceable(Blocks.STONE.getStateFromMeta(2), false), "polished granite is not");
@@ -548,6 +556,31 @@ public final class SculkSelfTest implements SelfTest {
         }
     }
 
+    /** Backport Core 1.5.0's new vibration sources reach this mod's sensors: here a spawner's mob (entity_place). */
+    private void coreSources(Check c, WorldServer world) {
+        BlockPos at = c.area().add(16, 0, 16);
+        world.setBlockState(at, this.sensor.getDefaultState());
+        TileSculkSensor tile = (TileSculkSensor) world.getTileEntity(at);
+        tile.onLoad();
+        BlockPos spawnerAt = at.add(-4, 0, 0);
+        world.setBlockState(spawnerAt, net.minecraft.init.Blocks.MOB_SPAWNER.getDefaultState());
+        net.minecraft.tileentity.TileEntityMobSpawner spawner = (net.minecraft.tileentity.TileEntityMobSpawner) world.getTileEntity(spawnerAt);
+        GameEvents.flush(world);
+        net.minecraft.entity.monster.EntityZombie mob = new net.minecraft.entity.monster.EntityZombie(world);
+        mob.setLocationAndAngles(at.getX() + 3.5D, at.getY(), at.getZ() + 0.5D, 0, 0);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingSpawnEvent.SpecialSpawn(
+                mob, world, (float) mob.posX, (float) mob.posY, (float) mob.posZ, spawner.getSpawnerBaseLogic()));
+        world.spawnEntity(mob);
+        GameEvents.flush(world);
+        for (int i = 0; i < 5; i++) {
+            tile.update();
+        }
+        IBlockState state = world.getBlockState(at);
+        c.eq(BlockSculkSensor.Phase.ACTIVE, state.getValue(BlockSculkSensor.PHASE), "a spawner's mob activates the sensor (Core 1.5.0's source)");
+        c.eq(GameEvent.ENTITY_PLACE.frequency(), state.getComparatorInputOverride(world, at), "as entity_place");
+        world.removeEntityDangerously(mob);
+    }
+
     private void shrieker(Check c, WorldServer world) {
         BlockPos area = c.area().add(16, 0, 16);
         BlockPos at = area;
@@ -602,10 +635,37 @@ public final class SculkSelfTest implements SelfTest {
             c.eq(4, WardenSpawnTracker.of(player).warningLevel(), "the level stops at 4");
             this.shrieker.updateTick(world, at, world.getBlockState(at), world.rand);
             // The level falls by one after 12000 ticks without a warning.
-            for (int i = 0; i < 12001; i++) {
+            // (The last walk gave no warning: the level-4 warden is near. Count from the last real one.)
+            for (int i = WardenSpawnTracker.of(player).ticksSinceLastWarning(); i < 12000; i++) {
                 WardenSpawnTracker.tick(player);
             }
-            c.eq(3, WardenSpawnTracker.of(player).warningLevel(), "12000 ticks later the level is 3");
+            c.eq(4, WardenSpawnTracker.of(player).warningLevel(), "12000 ticks after a warning the level is still 4");
+            WardenSpawnTracker.tick(player);
+            c.eq(3, WardenSpawnTracker.of(player).warningLevel(), "the next tick it falls to 3, as 1.19's tick");
+            c.eq(0, WardenSpawnTracker.of(player).ticksSinceLastWarning(), "and the count starts again");
+            // 1.19.3: the tracker survives death and the End's exit portal (restoreFrom copies it).
+            EntityPlayerMP respawned = Players.real(world, "shrieker_respawned");
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(
+                    new net.minecraftforge.event.entity.player.PlayerEvent.Clone(respawned, player, true));
+            c.eq(3, WardenSpawnTracker.of(respawned).warningLevel(), "the warning level survives death");
+            c.eq(WardenSpawnTracker.of(player).cooldownTicks(), WardenSpawnTracker.of(respawned).cooldownTicks(),
+                    "and so does the cooldown");
+            WardenSpawnTracker.tick(player);
+            WardenSpawnTracker.tick(player);
+            WardenSpawnTracker.tick(respawned);
+            WardenSpawnTracker.tick(respawned);
+            c.eq(WardenSpawnTracker.of(player).ticksSinceLastWarning(), WardenSpawnTracker.of(respawned).ticksSinceLastWarning(),
+                    "and the ticks since the last warning");
+            EntityPlayerMP returned = Players.real(world, "shrieker_returned");
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(
+                    new net.minecraftforge.event.entity.player.PlayerEvent.Clone(returned, respawned, false));
+            c.eq(3, WardenSpawnTracker.of(returned).warningLevel(), "and the End's exit portal");
+            EntityPlayerMP fresh = Players.real(world, "shrieker_fresh");
+            EntityPlayerMP freshClone = Players.real(world, "shrieker_fresh2");
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(
+                    new net.minecraftforge.event.entity.player.PlayerEvent.Clone(freshClone, fresh, true));
+            c.ok(!freshClone.getEntityData().hasKey("wildupdatebackport:warden_spawn_tracker"),
+                    "a player never warned has no tracker after respawning");
             // With stream W built, the level-4 shrieks above summoned wardens; a warden within 48 blocks stops
             // every warning (1.19's hasNearbyWarden), so take them away before the next ones.
             List<Entity> wardens = new ArrayList<Entity>();

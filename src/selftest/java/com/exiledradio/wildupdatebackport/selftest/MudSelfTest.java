@@ -35,6 +35,10 @@ public final class MudSelfTest implements SelfTest {
         c.ok(Math.abs(mud.getCollisionBoundingBox(mud.getDefaultState(), world, BlockPos.ORIGIN).maxY - 0.875D) < 1e-6,
                 "mud's collision is 14 pixels high");
         c.ok(Math.abs(Owners.ourBlock("mud_bricks").getExplosionResistance(null) - 3.0F) < 0.01F, "mud bricks resistance 3");
+        c.ok(net.minecraft.entity.monster.EntityEnderman.getCarriable(mud), "endermen can carry mud (22w11a)");
+        c.ok(net.minecraft.entity.monster.EntityEnderman.getCarriable(Owners.ourBlock("muddy_mangrove_roots")),
+                "and muddy mangrove roots (1.19's #dirt)");
+        c.ok(!net.minecraft.entity.monster.EntityEnderman.getCarriable(Owners.ourBlock("packed_mud")), "but not packed mud");
 
         ItemStack m = new ItemStack(mud);
         ItemStack pm = new ItemStack(Owners.ourBlock("packed_mud"));

@@ -32,6 +32,18 @@ public final class WardenClient {
             return;
         }
         RenderingRegistry.registerEntityRenderingHandler(EntityWarden.class, RenderWarden::new);
+        // Backport Core 1.5.0's 26.1 lightmap reads Darkness's frame factor and Darkness Pulsing from here.
+        com.exiledradio.backportcore.presentation.Darkness.register(new com.exiledradio.backportcore.presentation.Darkness.Source() {
+            @Override
+            public float factor(float partialTicks) {
+                return DarknessClient.factor(partialTicks);
+            }
+
+            @Override
+            public float scale() {
+                return DarknessClient.scale();
+            }
+        });
         SonicBoomPacket.Handler.client = packet -> Minecraft.getMinecraft().addScheduledTask(() -> spawn(packet));
     }
 

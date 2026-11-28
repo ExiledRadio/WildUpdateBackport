@@ -18,6 +18,7 @@ import net.minecraft.dispenser.BehaviorDefaultDispenseItem;
 import net.minecraft.dispenser.IBehaviorDispenseItem;
 import net.minecraft.dispenser.IBlockSource;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.init.PotionTypes;
@@ -258,11 +259,17 @@ public final class MudContent {
 
     /**
      * Called from the mod's init: dispensers with a water bottle facing dirt make mud and keep the glass
-     * bottle, as 1.19.2's; anything else does what the dispenser did before.
+     * bottle, as 1.19.2's; anything else does what the dispenser did before. Endermen can pick up mud and
+     * muddy mangrove roots, which 1.19 puts in {@code #dirt} and so in {@code #enderman_holdable}.
      */
     public static void init() {
         if (!enabled()) {
             return;
+        }
+        EntityEnderman.setCarriable(mud, true);
+        Block muddyRoots = Owners.ourBlock("muddy_mangrove_roots");
+        if (muddyRoots != null) {
+            EntityEnderman.setCarriable(muddyRoots, true);
         }
         final IBehaviorDispenseItem before = BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.getObject(Items.POTIONITEM);
         final IBehaviorDispenseItem fallback = before != null ? before : new BehaviorDefaultDispenseItem();
