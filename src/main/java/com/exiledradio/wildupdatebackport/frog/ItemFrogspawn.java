@@ -47,7 +47,7 @@ public class ItemFrogspawn extends ItemBlock {
             return new ActionResult<ItemStack>(EnumActionResult.FAIL, stack);
         }
         BlockPos above = water.up();
-        if (!BlockFrogspawn.isWaterSource(world.getBlockState(water)) || !world.isAirBlock(above)) {
+        if (!BlockFrogspawn.isWaterSource(world, water) || !world.isAirBlock(above)) {
             return new ActionResult<ItemStack>(EnumActionResult.FAIL, stack);
         }
         BlockSnapshot snapshot = BlockSnapshot.getBlockSnapshot(world, above);

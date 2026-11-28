@@ -1,7 +1,8 @@
 package com.exiledradio.wildupdatebackport.frog;
 
+import com.exiledradio.backportcore.waterlog.Waterlogging;
+
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MaterialLogic;
@@ -101,16 +102,18 @@ public class BlockFrogspawn extends Block {
         return BlockRenderLayer.TRANSLUCENT;
     }
 
-    /** 1.19's {@code mayPlaceOn}: water source below, no liquid here. */
+    /**
+     * 1.19's {@code mayPlaceOn}: a water source below (1.19's {@code Fluids.WATER}, so also the water a
+     * waterlogged block holds, with Fluidlogged API), and no fluid here.
+     */
     public static boolean mayPlaceAt(IBlockAccess world, BlockPos pos) {
-        IBlockState below = world.getBlockState(pos.down());
         IBlockState here = world.getBlockState(pos);
-        return isWaterSource(below) && !here.getMaterial().isLiquid();
+        return isWaterSource(world, pos.down()) && !here.getMaterial().isLiquid() && !Waterlogging.hasWater(world, pos);
     }
 
-    static boolean isWaterSource(IBlockState state) {
-        return state.getMaterial() == Material.WATER && state.getBlock() instanceof BlockLiquid
-                && state.getValue(BlockLiquid.LEVEL) == 0;
+    /** @return true for still water: a water source block, or the water a waterlogged block holds */
+    static boolean isWaterSource(IBlockAccess world, BlockPos pos) {
+        return Waterlogging.hasWaterSource(world, pos);
     }
 
     @Override
