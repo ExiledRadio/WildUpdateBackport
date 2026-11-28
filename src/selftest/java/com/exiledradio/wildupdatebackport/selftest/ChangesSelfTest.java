@@ -116,7 +116,61 @@ public final class ChangesSelfTest implements SelfTest {
         netherLight(c);
         scaffolding(c);
         doorModels(c);
+        waterBottles(c);
+        polarBearEgg(c);
         lang(c);
+    }
+
+    /** 22w44a: the polar bear egg's 1.19.3 colors, on the egg 1.12.2 registered (its stats untouched). */
+    private static void polarBearEgg(Check c) {
+        EntityList.EntityEggInfo info = EntityList.ENTITY_EGGS.get(new ResourceLocation("minecraft", "polar_bear"));
+        c.ok(info != null, "the polar bear has a spawn egg");
+        if (info != null) {
+            c.eq(15658718, info.primaryColor, "the polar bear egg's base color is 1.19.3's");
+            c.eq(14014157, info.secondaryColor, "and its spots");
+            c.ok(info.killEntityStat != null, "its kill statistic is 1.12.2's");
+        }
+    }
+
+    /** 1.19.3: splash and lingering water put out burning mobs within 4 blocks; other potions do not. */
+    private static void waterBottles(Check c) {
+        net.minecraft.world.WorldServer world = c.world;
+        BlockPos area = c.area();
+        net.minecraft.entity.monster.EntityZombie near = new net.minecraft.entity.monster.EntityZombie(world);
+        near.setLocationAndAngles(area.getX() + 3.5D, area.getY(), area.getZ() + 3.5D, 0, 0);
+        net.minecraft.entity.monster.EntityZombie far = new net.minecraft.entity.monster.EntityZombie(world);
+        far.setLocationAndAngles(area.getX() + 8.5D, area.getY(), area.getZ() + 3.5D, 0, 0);
+        world.spawnEntity(near);
+        world.spawnEntity(far);
+        try {
+            for (String kind : new String[] {"splash", "lingering"}) {
+                near.setFire(8);
+                far.setFire(8);
+                splash(world, area.add(3, 1, 1), kind, net.minecraft.init.PotionTypes.WATER);
+                c.ok(!near.isBurning(), kind + " water puts out a burning zombie 2 blocks away");
+                c.ok(far.isBurning(), "but not one 5 blocks away");
+            }
+            near.setFire(8);
+            splash(world, area.add(3, 1, 1), "splash", net.minecraft.init.PotionTypes.AWKWARD);
+            c.ok(near.isBurning(), "an awkward potion does not");
+            ModConfig.changes.waterExtinguishes = false;
+            splash(world, area.add(3, 1, 1), "splash", net.minecraft.init.PotionTypes.WATER);
+            c.ok(near.isBurning(), "switch off: as 1.12.2, water leaves the fire");
+        } finally {
+            ModConfig.changes.waterExtinguishes = true;
+            world.removeEntityDangerously(near);
+            world.removeEntityDangerously(far);
+        }
+    }
+
+    private static void splash(net.minecraft.world.WorldServer world, BlockPos at, String kind, net.minecraft.potion.PotionType type) {
+        ItemStack stack = net.minecraft.potion.PotionUtils.addPotionToItemStack(
+                new ItemStack("lingering".equals(kind) ? Items.LINGERING_POTION : Items.SPLASH_POTION), type);
+        net.minecraft.entity.projectile.EntityPotion bottle = new net.minecraft.entity.projectile.EntityPotion(world,
+                at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D, stack);
+        net.minecraft.util.math.RayTraceResult hit = new net.minecraft.util.math.RayTraceResult(
+                new net.minecraft.util.math.Vec3d(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D), net.minecraft.util.EnumFacing.UP, at.down());
+        MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.ProjectileImpactEvent.Throwable(bottle, hit));
     }
 
     // ------------------------------------------------------------------------------------------
@@ -125,7 +179,8 @@ public final class ChangesSelfTest implements SelfTest {
         ModConfig.Changes m = ModConfig.changes;
         c.ok(m.enabled && m.minecarts && m.explosionExperience && m.golemSpawnEggs && m.creeperFireCharge && m.endermanBlockDrops
                 && m.rabbitDrops && m.jukeboxes && m.armorSwap && m.foalStats && m.potionColors && m.potionGlint && m.doorModels
-                && m.shulkerBoxes && m.netherSpawnLight && m.scaffoldingFuel, "every change is on by default");
+                && m.shulkerBoxes && m.netherSpawnLight && m.scaffoldingFuel && m.waterExtinguishes && m.polarBearEgg,
+                "every change is on by default");
     }
 
     /** P4 to P7 on the dev jar's MCP-named classes and Forge's SRG-named jar, hook counts and ASM's stack check. */

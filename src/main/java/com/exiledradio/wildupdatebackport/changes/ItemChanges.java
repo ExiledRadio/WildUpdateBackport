@@ -3,6 +3,7 @@ package com.exiledradio.wildupdatebackport.changes;
 import com.exiledradio.wildupdatebackport.ModConfig;
 import com.exiledradio.wildupdatebackport.WildUpdateBackport;
 import com.exiledradio.wildupdatebackport.common.Owners;
+
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
@@ -12,8 +13,10 @@ import net.minecraft.entity.item.EntityTNTPrimed;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityPotion;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.init.PotionTypes;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
@@ -23,14 +26,17 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.crafting.ShapelessRecipes;
 import net.minecraft.launchwrapper.Launch;
+import net.minecraft.potion.PotionUtils;
 import net.minecraft.stats.StatList;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
+import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.LootEntry;
 import net.minecraft.world.storage.loot.LootEntryItem;
 import net.minecraft.world.storage.loot.LootPool;
@@ -44,9 +50,9 @@ import net.minecraft.world.storage.loot.functions.SetCount;
 import net.minecraft.world.storage.loot.functions.Smelt;
 import net.minecraft.world.storage.loot.properties.EntityOnFire;
 import net.minecraft.world.storage.loot.properties.EntityProperty;
-import net.minecraft.world.storage.loot.LootContext;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
@@ -67,7 +73,9 @@ import java.util.Map;
  *       {@code spawnAfterBreak} with {@code dropExperience} when {@code getSourceMob()} is a player);</li>
  *   <li>rabbits always drop one raw rabbit (1.19.3's loot table);</li>
  *   <li>armor and elytra swap with what is worn (1.19.4's {@code Equipable.swapWithEquipmentSlot});</li>
- *   <li>scaffolding burns for 50 ticks, as bamboo (1.19's furnace fuel table).</li>
+ *   <li>scaffolding burns for 50 ticks, as bamboo (1.19's furnace fuel table);</li>
+ *   <li>splash and lingering water puts out burning mobs and players within 4 blocks (1.19.3's
+ *       {@code ThrownPotion.applyWater}).</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = WildUpdateBackport.MOD_ID)
@@ -259,5 +267,36 @@ public final class ItemChanges {
 
     public static boolean isScaffolding(ResourceLocation id) {
         return id != null && Owners.VILLAGE_AND_PILLAGE.equals(id.getNamespace()) && "scaffolding".equals(id.getPath());
+    }
+
+    // ------------------------------------------------------------------------------------------
+    // Water bottles put out fire.
+
+    /**
+     * 1.19.3's {@code ThrownPotion.applyWater}: a splash or lingering water bottle (water with no effects) puts out
+     * every burning living thing alive in the box 4 blocks out and 2 up and down whose center is within 4 blocks of
+     * the bottle. 1.12.2's own {@code applyWater} still hurts endermen and blazes.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void waterBottle(ProjectileImpactEvent.Throwable event) {
+        if (event.isCanceled() || !(event.getThrowable() instanceof EntityPotion) || event.getThrowable().world.isRemote
+                || !ChangesHooks.on(ModConfig.changes.waterExtinguishes)) {
+            return;
+        }
+        EntityPotion bottle = (EntityPotion) event.getThrowable();
+        ItemStack stack = bottle.getPotion();
+        if (PotionUtils.getPotionFromItem(stack) != PotionTypes.WATER || !PotionUtils.getEffectsFromStack(stack).isEmpty()) {
+            return;
+        }
+        extinguish(bottle);
+    }
+
+    static void extinguish(Entity bottle) {
+        AxisAlignedBB box = bottle.getEntityBoundingBox().grow(4.0D, 2.0D, 4.0D);
+        for (EntityLivingBase e : bottle.world.getEntitiesWithinAABB(EntityLivingBase.class, box)) {
+            if (bottle.getDistanceSq(e) < 16.0D && e.isBurning() && e.isEntityAlive()) {
+                e.extinguish();
+            }
+        }
     }
 }

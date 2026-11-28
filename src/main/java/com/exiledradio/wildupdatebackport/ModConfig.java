@@ -188,6 +188,15 @@ public final class ModConfig {
         @Config.LangKey("config.wildupdatebackport.changes.foalStats")
         public boolean foalStats = true;
 
+        @Config.Comment("Splash and lingering water bottles put out burning mobs and players (1.19.3).")
+        @Config.LangKey("config.wildupdatebackport.changes.waterExtinguishes")
+        public boolean waterExtinguishes = true;
+
+        @Config.RequiresMcRestart
+        @Config.Comment("The polar bear spawn egg's colors of 1.19.3.")
+        @Config.LangKey("config.wildupdatebackport.changes.polarBearEgg")
+        public boolean polarBearEgg = true;
+
         @Config.RequiresMcRestart
         @Config.Comment("The effect colors of potions and tipped arrows of 1.19.4.")
         @Config.LangKey("config.wildupdatebackport.changes.potionColors")
