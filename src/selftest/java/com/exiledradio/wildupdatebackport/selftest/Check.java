@@ -77,6 +77,15 @@ public final class Check {
         int x = 20000 + 48 * this.nextArea++;
         int z = 20000;
         BlockPos corner = new BlockPos(x, 100, z);
+        // Generate a ring of chunks around the area first, so every chunk whose decoration reaches into it
+        // (a chunk is decorated once its +x/+z neighbors exist, and writes 8 blocks into them) has been
+        // decorated already. Otherwise clearing the area itself loads those neighbors and the decoration
+        // lands on the cleared area: 1a7d3d5's extra area put the waterlog slab on a floor it holed.
+        for (int cx = (x >> 4) - 1; cx <= ((x + 31) >> 4) + 1; cx++) {
+            for (int cz = (z >> 4) - 1; cz <= ((z + 31) >> 4) + 1; cz++) {
+                this.world.getChunkProvider().provideChunk(cx, cz);
+            }
+        }
         for (int dx = 0; dx < 32; dx++) {
             for (int dz = 0; dz < 32; dz++) {
                 for (int y = 60; y < 160; y++) {
