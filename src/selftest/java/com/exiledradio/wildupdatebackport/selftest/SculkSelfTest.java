@@ -116,6 +116,7 @@ public final class SculkSelfTest implements SelfTest {
         spreadRules(c, world);
         catalystDeath(c, world);
         sensor(c, world);
+        coreSources(c, world);
         shrieker(c, world);
         worldGen(c, world);
     }
@@ -553,6 +554,31 @@ public final class SculkSelfTest implements SelfTest {
                                     @Nullable Entity owner, float distance) {
             this.heard.add(event);
         }
+    }
+
+    /** Backport Core 1.5.0's new vibration sources reach this mod's sensors: here a spawner's mob (entity_place). */
+    private void coreSources(Check c, WorldServer world) {
+        BlockPos at = c.area().add(16, 0, 16);
+        world.setBlockState(at, this.sensor.getDefaultState());
+        TileSculkSensor tile = (TileSculkSensor) world.getTileEntity(at);
+        tile.onLoad();
+        BlockPos spawnerAt = at.add(-4, 0, 0);
+        world.setBlockState(spawnerAt, net.minecraft.init.Blocks.MOB_SPAWNER.getDefaultState());
+        net.minecraft.tileentity.TileEntityMobSpawner spawner = (net.minecraft.tileentity.TileEntityMobSpawner) world.getTileEntity(spawnerAt);
+        GameEvents.flush(world);
+        net.minecraft.entity.monster.EntityZombie mob = new net.minecraft.entity.monster.EntityZombie(world);
+        mob.setLocationAndAngles(at.getX() + 3.5D, at.getY(), at.getZ() + 0.5D, 0, 0);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingSpawnEvent.SpecialSpawn(
+                mob, world, (float) mob.posX, (float) mob.posY, (float) mob.posZ, spawner.getSpawnerBaseLogic()));
+        world.spawnEntity(mob);
+        GameEvents.flush(world);
+        for (int i = 0; i < 5; i++) {
+            tile.update();
+        }
+        IBlockState state = world.getBlockState(at);
+        c.eq(BlockSculkSensor.Phase.ACTIVE, state.getValue(BlockSculkSensor.PHASE), "a spawner's mob activates the sensor (Core 1.5.0's source)");
+        c.eq(GameEvent.ENTITY_PLACE.frequency(), state.getComparatorInputOverride(world, at), "as entity_place");
+        world.removeEntityDangerously(mob);
     }
 
     private void shrieker(Check c, WorldServer world) {

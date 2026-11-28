@@ -1,5 +1,8 @@
 # 1.1.5
 
+*   **How Did We Get Here? now needs Darkness**, as in 1.19 (through Backport Core 1.5.0).
+*   **Darkness works with Backport Core 1.5.0's 26.1 lightmap**: its pulse and Darkness Pulsing reach Core's lightmap directly.
+*   **Sculk sensors and wardens hear more**, through Backport Core 1.5.0, as in 1.19: a spawner spawning a mob, a chicken laying an egg, stripping, tilling and making paths, a daylight detector toggled, a snow golem's snow, villagers planting crops, a cauldron filling, releasing a bow or crossbow, lowering a shield, and chorus fruit teleports.
 *   **Biome music**, as in 1.19: swamps and mangrove swamps play *Aerie*, *Firebugs* and *Labyrinthine*, and the deep dark plays *Ancestry* (in Caves & Cliffs Backport's 1.18 worlds, where the deep dark is). As 1.19's, each comes 10 to 20 minutes apart and lets a track already playing finish.
 *   **Splash and lingering water bottles put out burning mobs and players** within 4 blocks, as in 1.19.3. It has its own setting.
 *   **The polar bear spawn egg has 1.19.3's colors.** It has its own setting.
@@ -8,6 +11,8 @@
 *   **Frogspawn can sit on the water a waterlogged block holds**, with Fluidlogged API, as in 1.19. It still needs still water, and it washes away if that water goes.
 *   **With Caves & Cliffs Backport, axolotls hunt tadpoles**, as in 1.19, and then wait out their two-minute hunting cooldown as they do after any hunt.
 *   **With Nether Update Backport, sculk spreads over crimson and warped nylium, basalt, blackstone and soul soil**, as in 1.19.
+
+Needs Backport Core 1.5.0 or newer.
 
 # 1.1.4
 

@@ -129,6 +129,11 @@ public final class WardenSelfTest implements SelfTest {
         Entity e = EntityList.createEntityByIDFromName(new ResourceLocation("wildupdatebackport", "warden"), this.world);
         c.ok(e instanceof EntityWarden, "the shrieker's name finds the warden");
         c.ok(EntityList.ENTITY_EGGS.containsKey(WardenContent.WARDEN), "the warden has a spawn egg");
+        // 1.19: How Did We Get Here? asks for Darkness (Backport Core 1.5.0's AllEffects).
+        c.ok(com.exiledradio.backportcore.advancement.AllEffects.effect("darkness") == WardenContent.darkness,
+                "Core's How Did We Get Here? knows this mod's Darkness");
+        c.ok(com.exiledradio.backportcore.advancement.AllEffects.lastRequired.contains("minecraft:darkness"),
+                "and asks for it: " + com.exiledradio.backportcore.advancement.AllEffects.lastRequired);
         c.ok(((java.util.Map<?, ?>) net.minecraftforge.fml.relauncher.ReflectionHelper.getPrivateValue(
                 net.minecraft.entity.passive.EntityParrot.class, null, "MIMIC_SOUNDS")).get(EntityWarden.class) == WardenContent.PARROT_IMITATE,
                 "parrots imitate the warden (Forge's mimic table)");

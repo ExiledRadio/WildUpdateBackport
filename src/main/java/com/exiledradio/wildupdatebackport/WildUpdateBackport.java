@@ -33,7 +33,7 @@ import org.apache.logging.log4j.Logger;
         // ahead of this mod's it turned this mod's planks into oak trapdoors instead of their own.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/wildupdatebackport.json",
-        dependencies = "required-after:backportcore@[1.4.9,);before:quark"
+        dependencies = "required-after:backportcore@[1.5.0,);before:quark"
 )
 public final class WildUpdateBackport {
 
@@ -63,6 +63,7 @@ public final class WildUpdateBackport {
         com.exiledradio.wildupdatebackport.lookfeel.LookAndFeel.preInit();
         com.exiledradio.wildupdatebackport.changes.ChangesContent.preInit();
         com.exiledradio.wildupdatebackport.deepdark.DeepDarkContent.preInit();
+        com.exiledradio.wildupdatebackport.warden.WardenContent.preInit();
 
         // Client-only setup lives in a class a dedicated server never loads. The call names no client
         // type, so this class verifies on a server - a guarded method here would not.

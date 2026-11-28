@@ -139,6 +139,16 @@ public final class WardenContent {
                 .name(WildUpdateBackport.MOD_ID + ".warden").tracker(256, 3, true).egg(EGG_PRIMARY, EGG_SECONDARY).build());
     }
 
+    /**
+     * From the mod's pre-init: 1.19 adds Darkness to How Did We Get Here? ({@code nether/all_effects}), which Backport
+     * Core's {@code AllEffects} asks for while this mod's Darkness is registered.
+     */
+    public static void preInit() {
+        if (enabled()) {
+            com.exiledradio.backportcore.advancement.AllEffects.register("darkness", () -> darkness);
+        }
+    }
+
     /** From the mod's init: parrots imitate wardens, through Forge's table (Forge replaces vanilla's id-keyed one). */
     public static void init() {
         if (!enabled()) {
