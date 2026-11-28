@@ -330,6 +330,29 @@ public class BlockSculkVein extends Block implements SculkBehaviour, Waterloggab
         return new TileSculkVein();
     }
 
+    /**
+     * Takes the vein's tile entity away as {@code World.removeTileEntity} does, but leaves the world's tile entity
+     * list to drop it in its batched pass at the start of the next tile entity update ({@code
+     * markTileEntityForRemoval}, what chunk unloading uses) instead of searching the whole list now. A charge
+     * spreading through a sculk patch removes thousands of veins, and with every vein a tile entity each removal
+     * searched every tile entity loaded: most of a deep dark's generation time. The tile entity is invalidated and
+     * off its chunk at once, as before; one still waiting to join the world (none on its chunk yet) goes the vanilla way.
+     */
+    @Override
+    public void breakBlock(World world, BlockPos pos, IBlockState state) {
+        if (!world.isRemote) {
+            net.minecraft.world.chunk.Chunk chunk = world.getChunk(pos);
+            TileEntity te = chunk.getTileEntity(pos, net.minecraft.world.chunk.Chunk.EnumCreateEntityType.CHECK);
+            if (te != null) {
+                chunk.removeTileEntity(pos);
+                world.markTileEntityForRemoval(te);
+                world.updateComparatorOutputLevel(pos, this);
+                return;
+            }
+        }
+        super.breakBlock(world, pos, state);
+    }
+
     @Override
     @SuppressWarnings("deprecation")
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {

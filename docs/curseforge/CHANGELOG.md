@@ -1,5 +1,6 @@
 # 1.2.0
 
+*   **Faster deep dark generation**: sculk veins replaced while the sculk patches generate no longer slow down the chunk.
 *   Darkness reaches Backport Core 1.5.0's modern lightmap through Core's Darkness hook, so the light darkens and pulses with it in every look that uses that lightmap.
 
 Needs Backport Core 1.5.0 or newer.
