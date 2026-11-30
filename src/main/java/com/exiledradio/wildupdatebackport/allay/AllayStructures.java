@@ -105,6 +105,14 @@ public final class AllayStructures {
     public static final class Mansions {
         @SubscribeEvent
         public void populated(PopulateChunkEvent.Post event) {
+            try {
+                this.allays(event);
+            } catch (RuntimeException e) {
+                com.exiledradio.wildupdatebackport.common.Guard.caught("woodland mansion allays", e);
+            }
+        }
+
+        private void allays(PopulateChunkEvent.Post event) {
             World world = event.getWorld();
             // Superflat spawns no mobs at generation (and has no mansions).
             if (world.isRemote || !world.getWorldInfo().isMapFeaturesEnabled() || FlatWorlds.isFlat(world)) {
@@ -238,6 +246,14 @@ public final class AllayStructures {
 
         @Override
         public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator, IChunkProvider provider) {
+            try {
+                this.allays(chunkX, chunkZ, world);
+            } catch (RuntimeException e) {
+                com.exiledradio.wildupdatebackport.common.Guard.caught("pillager outpost allays", e);
+            }
+        }
+
+        private void allays(int chunkX, int chunkZ, World world) {
             // Superflat has no outposts and spawns no mobs at generation.
             if (cageIndex < 0 || world.isRemote || FlatWorlds.isFlat(world)) {
                 return;

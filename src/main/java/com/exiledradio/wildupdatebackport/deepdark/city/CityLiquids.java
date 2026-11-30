@@ -144,7 +144,7 @@ public final class CityLiquids {
                     return Blocks.AIR.getDefaultState();
                 }
             } catch (RuntimeException e) {
-                com.exiledradio.wildupdatebackport.WildUpdateBackport.LOGGER.warn("Could not look for ancient cities near a spring at {}.", above, e);
+                com.exiledradio.wildupdatebackport.common.Guard.caught("ancient city check for springs", e);
             }
         }
         return world.getBlockState(above);
@@ -164,7 +164,7 @@ public final class CityLiquids {
                     return 0;
                 }
             } catch (RuntimeException e) {
-                com.exiledradio.wildupdatebackport.WildUpdateBackport.LOGGER.warn("Could not look for ancient cities near a lake at {}.", corner, e);
+                com.exiledradio.wildupdatebackport.common.Guard.caught("ancient city check for lakes", e);
             }
         }
         return y;
@@ -199,7 +199,11 @@ public final class CityLiquids {
             this.carver.generate(world, chunkX, chunkZ, primer);
             if (world != null && !world.isRemote && world.provider.getDimension() == 0 && DeepDarkContent.cities()
                     && DeepDark.shift(world) == DeepDark.SHIFT && !DeepDark.modern(world)) {
-                lavaLevel(primer, chunkX, chunkZ, boxes(world, chunkX, chunkZ));
+                try {
+                    lavaLevel(primer, chunkX, chunkZ, boxes(world, chunkX, chunkZ));
+                } catch (RuntimeException e) {
+                    com.exiledradio.wildupdatebackport.common.Guard.caught("ancient city lava level", e);
+                }
             }
         }
     }

@@ -12,6 +12,7 @@
 *   **Frogspawn can sit on the water a waterlogged block holds**, with Fluidlogged API, as in 1.19. It still needs still water, and it washes away if that water goes.
 *   **With Caves & Cliffs Backport, axolotls hunt tadpoles**, as in 1.19, and then wait out their two-minute hunting cooldown as they do after any hunt.
 *   **With Nether Update Backport, sculk spreads over crimson and warped nylium, basalt, blackstone and soul soil**, as in 1.19.
+*   **Worldgen errors no longer crash the game**: if another mod's worldgen is in a bad state when ancient cities, deep dark features or the mansion and outpost allays generate, that piece is skipped for the chunk and the error is logged once.
 
 Needs Backport Core 1.5.0 or newer.
 

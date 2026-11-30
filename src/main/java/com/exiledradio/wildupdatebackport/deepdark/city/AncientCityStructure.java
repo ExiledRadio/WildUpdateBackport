@@ -220,6 +220,14 @@ public final class AncientCityStructure extends ScatteredStructure {
     public static final class PrimerBeard {
         @SubscribeEvent
         public void replaceBiomeBlocks(ChunkGeneratorEvent.ReplaceBiomeBlocks event) {
+            try {
+                carve(event);
+            } catch (RuntimeException e) {
+                com.exiledradio.wildupdatebackport.common.Guard.caught("ancient city terrain carving", e);
+            }
+        }
+
+        private static void carve(ChunkGeneratorEvent.ReplaceBiomeBlocks event) {
             World world = event.getWorld();
             if (world == null || world.isRemote || event.getPrimer() == null || world.provider.getDimension() != 0
                     || !DeepDarkContent.cities() || DeepDark.modern(world)) {

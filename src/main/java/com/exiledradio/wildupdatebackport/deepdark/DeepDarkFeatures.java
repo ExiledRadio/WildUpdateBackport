@@ -53,6 +53,14 @@ public final class DeepDarkFeatures implements IWorldGenerator {
 
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator, IChunkProvider provider) {
+        try {
+            features(chunkX, chunkZ, world);
+        } catch (RuntimeException e) {
+            com.exiledradio.wildupdatebackport.common.Guard.caught("deep dark features", e);
+        }
+    }
+
+    private static void features(int chunkX, int chunkZ, World world) {
         // A superflat world without decoration gets no features (1.12's flat generator decorates only with it).
         if (world.provider.getDimension() != 0 || !DeepDarkContent.enabled() || !SculkContent.enabled() || SculkContent.veinBlock() == null
                 || !FlatWorlds.decoration(world)) {
