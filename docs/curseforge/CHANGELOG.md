@@ -1,3 +1,9 @@
+# 1.2.1
+
+*   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static mangrove there.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.2.0
 
 *   **Faster deep dark generation**: sculk veins replaced while the sculk patches generate no longer slow down the chunk.

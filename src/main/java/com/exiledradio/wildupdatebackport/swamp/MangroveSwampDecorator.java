@@ -100,7 +100,10 @@ public class MangroveSwampDecorator extends BiomeDecorator {
                 boolean tall = random.nextFloat() < TALL_CHANCE;
                 if (propaguleSurvives(world, floor)) {
                     // With Dynamic Trees - Backport, a dynamic mangrove grows in the static one's place.
-                    if (!com.exiledradio.backportcore.compat.DynamicTrees.grow(world, floor, random, tall ? "dtbackport:tallmangrove" : "dtbackport:mangrove")) {
+                    String species = tall ? "dtbackport:tallmangrove" : "dtbackport:mangrove";
+                    if (com.exiledradio.backportcore.compat.DynamicTrees.has(world, floor, species)) {
+                        com.exiledradio.backportcore.compat.DynamicTrees.grow(world, floor, random, species);   // a refused spot stays empty
+                    } else {
                         new WorldGenMangroveTree(false, tall).generate(world, random, floor);
                     }
                 }
