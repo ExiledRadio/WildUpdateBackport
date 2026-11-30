@@ -184,6 +184,10 @@ public final class ModConfig {
         @Config.LangKey("config.wildupdatebackport.changes.armorSwap")
         public boolean armorSwap = true;
 
+        @Config.Comment("The camera's hurt tilt shows which way a hit came from, on servers and in singleplayer (1.19.4).")
+        @Config.LangKey("config.wildupdatebackport.changes.hurtTilt")
+        public boolean hurtTilt = true;
+
         @Config.Comment("Foals' health, speed and jump vary around their parents' average (1.19.4).")
         @Config.LangKey("config.wildupdatebackport.changes.foalStats")
         public boolean foalStats = true;

@@ -164,10 +164,15 @@ public final class LookFeelSelfTest implements SelfTest {
         withCc.addAll(Presentation.installed());
         for (List<Contribution> installed : java.util.Arrays.<List<Contribution>>asList(Presentation.installed(), withCc)) {
             List<String> names = new ArrayList<String>();
+            boolean quiet = true;
             for (MenuMusic.Track t : MenuMusic.pool(base, installed)) {
                 names.add(t.soundName);
+                if (t.soundName.startsWith(ID + ":music/game/swamp/")) {
+                    quiet &= Math.abs(t.volume - 0.4F) < 1.0E-6F;
+                }
             }
             String what = installed == withCc ? " (with 1.18's tracks)" : "";
+            c.ok(quiet, "1.19's swamp menu tracks play at volume 0.4" + what);
             c.eq(Arrays.asList("minecraft:music/menu/menu1", "minecraft:music/menu/menu2", "minecraft:music/menu/menu3",
                     "minecraft:music/menu/menu4", ID + ":music/game/swamp/aerie", ID + ":music/game/swamp/firebugs",
                     ID + ":music/game/swamp/labyrinthine"), sorted(names), "1.19's menu pool" + what);

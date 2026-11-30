@@ -40,5 +40,7 @@ public final class NetworkHandler {
                 com.exiledradio.wildupdatebackport.warden.SonicBoomPacket.class, 40, net.minecraftforge.fml.relauncher.Side.CLIENT);
         channel.registerMessage(com.exiledradio.wildupdatebackport.items.LastDeathLocation.Handler.class,
                 com.exiledradio.wildupdatebackport.items.LastDeathLocation.Packet.class, 45, net.minecraftforge.fml.relauncher.Side.CLIENT);
+        channel.registerMessage(com.exiledradio.wildupdatebackport.changes.HurtTilt.Handler.class,
+                com.exiledradio.wildupdatebackport.changes.HurtTilt.Packet.class, 50, net.minecraftforge.fml.relauncher.Side.CLIENT);
     }
 }

@@ -79,6 +79,13 @@ public final class RulesHooks {
     // TNT and TNT minecarts, BLOCK for beds, respawn anchors and end crystals (no entity, or a crystal), MOB for
     // everything else (creepers, ghast fireballs, withers, wither skulls). Without decay every block destroyed drops.
 
+    /**
+     * Other backports' entities whose explosions are TNT's ({@code ExplosionInteraction.TNT}), by class name: Game Drops
+     * Backport's TNT cube (26.2, {@code SulfurCube}'s explosion). Another mod may add its own.
+     */
+    public static final java.util.Set<String> TNT_EXPLODERS = new java.util.HashSet<String>(java.util.Arrays.asList(
+            "com.exiledradio.gamedropsbackport.sulfurcube.EntitySulfurCube"));
+
     /** The rule this explosion's drops follow. */
     public static String decayRule(Explosion explosion) {
         Entity exploder;
@@ -87,7 +94,8 @@ public final class RulesHooks {
         } catch (IllegalAccessException e) {
             throw new IllegalStateException(e);
         }
-        if (exploder instanceof EntityTNTPrimed || exploder instanceof EntityMinecartTNT) {
+        if (exploder instanceof EntityTNTPrimed || exploder instanceof EntityMinecartTNT
+                || (exploder != null && TNT_EXPLODERS.contains(exploder.getClass().getName()))) {
             return TNT_DECAY;
         }
         if (exploder == null || exploder instanceof EntityEnderCrystal) {

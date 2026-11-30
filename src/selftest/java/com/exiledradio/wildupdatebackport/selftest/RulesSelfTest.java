@@ -262,6 +262,13 @@ public final class RulesSelfTest implements SelfTest {
         c.eq(RulesHooks.TNT_DECAY, RulesHooks.decayRule(new Explosion(world, tnt, 0, 0, 0, 4, false, true)), "TNT follows tntExplosionDropDecay");
         c.eq(RulesHooks.MOB_DECAY, RulesHooks.decayRule(new Explosion(world, creeper, 0, 0, 0, 3, false, true)), "a creeper mobExplosionDropDecay");
         c.eq(RulesHooks.BLOCK_DECAY, RulesHooks.decayRule(new Explosion(world, null, 0, 0, 0, 5, true, true)), "a bed blockExplosionDropDecay");
+        c.ok(RulesHooks.TNT_EXPLODERS.contains("com.exiledradio.gamedropsbackport.sulfurcube.EntitySulfurCube"), "Game Drops' TNT cube is TNT's");
+        RulesHooks.TNT_EXPLODERS.add(EntityCreeper.class.getName());
+        try {
+            c.eq(RulesHooks.TNT_DECAY, RulesHooks.decayRule(new Explosion(world, creeper, 0, 0, 0, 3, false, true)), "a listed exploder follows tntExplosionDropDecay");
+        } finally {
+            RulesHooks.TNT_EXPLODERS.remove(EntityCreeper.class.getName());
+        }
 
         int[] r = blast(c, tnt);
         c.ok(r[0] > 0 && r[0] == r[1], "TNT with tntExplosionDropDecay false: every block drops, " + r[1] + " of " + r[0]);

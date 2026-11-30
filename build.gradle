@@ -95,6 +95,9 @@ jar {
     }
     if (selftest) {
         task.systemProperty 'wildupdatebackport.selftest', selftest
+        // FrameCheck loads Entity in a fresh classloader, which starts a new log4j context; its jline would exec
+        // Git Bash's tty.exe and never return.
+        task.systemProperty 'terminal.jline', 'false'
         // -PselftestNear=x,z: where the deep dark test looks for its ancient city from (default 0,0).
         if (project.findProperty('selftestNear')) {
             task.systemProperty 'wildupdatebackport.selftest.near', project.findProperty('selftestNear')

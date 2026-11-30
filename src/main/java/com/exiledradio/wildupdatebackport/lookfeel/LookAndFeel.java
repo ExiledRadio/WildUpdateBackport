@@ -46,7 +46,7 @@ public final class LookAndFeel {
             "cavesandcliffsbackport:music/game/wending",
     };
 
-    /** The tracks 1.19 put on the title screen (1.19's {@code music.menu}, weight 1 each). */
+    /** The tracks 1.19 put on the title screen (1.19's {@code music.menu}, weight 1 each, at volume 0.4). */
     static final String[] MENU_ADDED_1_19 = {
             ID + ":music/game/swamp/aerie",
             ID + ":music/game/swamp/firebugs",
@@ -74,7 +74,7 @@ public final class LookAndFeel {
             v119.removeMenuMusic(track);
         }
         for (String track : MENU_ADDED_1_19) {
-            v119.addMenuMusic(track, 1);
+            v119.addMenuMusic(track, 1, 0.4F);
         }
         // 1.19.4's Accessibility Settings: ... Distortion Effects, FOV Effects, Darkness Pulsing, Damage Tilt, Glint
         // Speed, Glint Strength ... FOV Effects is Core's (from Nether Update); Damage Tilt and the glint sliders are

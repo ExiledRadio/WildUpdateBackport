@@ -118,7 +118,43 @@ public final class ChangesSelfTest implements SelfTest {
         doorModels(c);
         waterBottles(c);
         polarBearEgg(c);
+        hurtTilt(c);
         lang(c);
+    }
+
+    /** 1.19.4: a fresh hit from an entity sends the player the direction it came from; hits with no attacker or in the cooldown do not. */
+    private static void hurtTilt(Check c) {
+        c.ok(Math.abs(com.exiledradio.wildupdatebackport.changes.HurtTilt.direction(1.0D, 0.0D, 0.0F)) < 1.0E-4F
+                && Math.abs(com.exiledradio.wildupdatebackport.changes.HurtTilt.direction(0.0D, 1.0D, 30.0F) - 60.0F) < 1.0E-4F,
+                "direction: atan2(dz, dx) in degrees less the yaw");
+        net.minecraft.world.WorldServer world = c.world;
+        BlockPos area = c.area();
+        net.minecraft.entity.player.EntityPlayerMP player = Players.real(world, "hurtTilt");
+        player.setLocationAndAngles(area.getX() + 4.5D, area.getY(), area.getZ() + 4.5D, 90.0F, 0.0F);
+        // A fresh player is invulnerable for 60 ticks; the attacker is not a mob, so no difficulty scales the hit away.
+        net.minecraftforge.fml.common.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.entity.player.EntityPlayerMP.class, player, 0, "field_147101_bU");
+        net.minecraft.entity.item.EntityItem thrower = new net.minecraft.entity.item.EntityItem(world, area.getX() + 4.5D, area.getY(), area.getZ() + 6.5D,
+                new ItemStack(Items.STICK));
+        net.minecraft.util.DamageSource hit = new net.minecraft.util.EntityDamageSource("generic", thrower);
+        final java.util.List<Float> sent = new java.util.ArrayList<Float>();
+        java.util.function.BiConsumer<net.minecraft.entity.player.EntityPlayerMP, Float> was = com.exiledradio.wildupdatebackport.changes.HurtTilt.sender;
+        com.exiledradio.wildupdatebackport.changes.HurtTilt.sender = (p, yaw) -> sent.add(yaw);
+        try {
+            player.attackEntityFrom(hit, 1.0F);
+            c.ok(sent.size() == 1 && Math.abs(sent.get(0) - 0.0F) < 1.0E-3F, "a hit from 2 blocks south of a player facing west: 90 - 90 = 0, sent " + sent);
+            player.attackEntityFrom(hit, 3.0F);
+            c.eq(1, sent.size(), "a harder hit within the cooldown sends nothing");
+            player.hurtResistantTime = 0;
+            player.attackEntityFrom(net.minecraft.util.DamageSource.FALL, 1.0F);
+            c.eq(1, sent.size(), "a fall sends nothing (the client keeps the last direction)");
+            player.hurtResistantTime = 0;
+            ModConfig.changes.hurtTilt = false;
+            player.attackEntityFrom(hit, 1.0F);
+            c.eq(1, sent.size(), "switch off: nothing is sent");
+        } finally {
+            ModConfig.changes.hurtTilt = true;
+            com.exiledradio.wildupdatebackport.changes.HurtTilt.sender = was;
+        }
     }
 
     /** 22w44a: the polar bear egg's 1.19.3 colors, on the egg 1.12.2 registered (its stats untouched). */
@@ -178,7 +214,7 @@ public final class ChangesSelfTest implements SelfTest {
     private static void defaults(Check c) {
         ModConfig.Changes m = ModConfig.changes;
         c.ok(m.enabled && m.minecarts && m.explosionExperience && m.golemSpawnEggs && m.creeperFireCharge && m.endermanBlockDrops
-                && m.rabbitDrops && m.jukeboxes && m.armorSwap && m.foalStats && m.potionColors && m.potionGlint && m.doorModels
+                && m.rabbitDrops && m.jukeboxes && m.armorSwap && m.hurtTilt && m.foalStats && m.potionColors && m.potionGlint && m.doorModels
                 && m.shulkerBoxes && m.netherSpawnLight && m.scaffoldingFuel && m.waterExtinguishes && m.polarBearEgg,
                 "every change is on by default");
     }
