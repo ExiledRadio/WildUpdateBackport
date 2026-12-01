@@ -128,16 +128,46 @@ public class EntityFrog extends EntityAnimal {
 
     @Override
     protected PathNavigate createNavigator(World world) {
-        PathNavigateGround nav = new PathNavigateGround(this, world) {
-            @Override
-            protected net.minecraft.pathfinding.PathFinder getPathFinder() {
-                this.nodeProcessor = new FrogNodeProcessor();
-                this.nodeProcessor.setCanEnterDoors(true);
-                return new net.minecraft.pathfinding.PathFinder(this.nodeProcessor);
-            }
-        };
+        FrogNavigator nav = new FrogNavigator(this, world);
         nav.setCanSwim(true);
         return nav;
+    }
+
+    /**
+     * The land navigator, on 1.19's frog node evaluator. {@link #pathAnywhere} is 1.19's {@code
+     * AmphibiousPathNavigation.createPath}, which paths from wherever the frog is ({@code canUpdatePath} is always
+     * true): 1.12.2's ground navigator gives no path at all while the frog is off the ground.
+     */
+    public static class FrogNavigator extends PathNavigateGround {
+        private net.minecraft.pathfinding.PathFinder finder;
+
+        FrogNavigator(EntityFrog frog, World world) {
+            super(frog, world);
+        }
+
+        @Override
+        protected net.minecraft.pathfinding.PathFinder getPathFinder() {
+            this.nodeProcessor = new FrogNodeProcessor();
+            this.nodeProcessor.setCanEnterDoors(true);
+            this.finder = new net.minecraft.pathfinding.PathFinder(this.nodeProcessor);
+            return this.finder;
+        }
+
+        /**
+         * A path to an entity, from wherever the frog is, without touching the path it follows. Null when the
+         * frog's own node is already the closest one to the target (1.12.2's pathfinder gives no one-node path).
+         */
+        @Nullable
+        public net.minecraft.pathfinding.Path pathAnywhere(Entity target) {
+            float range = this.getPathSearchRange();
+            BlockPos from = new BlockPos(this.entity).up();
+            int i = (int) (range + 16.0F);
+            net.minecraft.world.ChunkCache cache = new net.minecraft.world.ChunkCache(this.world, from.add(-i, -i, -i), from.add(i, i, i), 0);
+            this.world.profiler.startSection("pathfind");
+            net.minecraft.pathfinding.Path path = this.finder.findPath(cache, this.entity, target, range);
+            this.world.profiler.endSection();
+            return path;
+        }
     }
 
     /** The underwater navigator (see the class comment). */

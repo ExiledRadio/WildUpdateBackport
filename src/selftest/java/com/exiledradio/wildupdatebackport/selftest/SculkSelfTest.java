@@ -113,6 +113,7 @@ public final class SculkSelfTest implements SelfTest {
         blocks(c, world);
         drops(c, world);
         veins(c, world);
+        setblockVeins(c, world);
         spreadRules(c, world);
         catalystDeath(c, world);
         sensor(c, world);
@@ -281,6 +282,29 @@ public final class SculkSelfTest implements SelfTest {
         // Any other block placed into a vein replaces it.
         BlockSculkVein.set(world, at, BlockSculkVein.bit(EnumFacing.DOWN), 3);
         c.ok(world.getBlockState(at).getBlock().isReplaceable(world, at), "a vein is replaceable by other blocks");
+    }
+
+    /**
+     * {@code /setblock} gives a vein without faces (its faces live in the tile entity): it goes a tick later instead
+     * of drawing the six-face model as a cube; one given faces in the data tag stays.
+     */
+    private void setblockVeins(Check c, WorldServer world) {
+        net.minecraft.server.MinecraftServer server = world.getMinecraftServer();
+        BlockPos area = c.area().add(4, 3, 4);
+        BlockPos bare = area;
+        BlockPos tagged = area.add(3, 0, 0);
+        world.setBlockState(tagged.down(), Blocks.STONE.getDefaultState());
+        server.getCommandManager().executeCommand(server, "setblock " + bare.getX() + " " + bare.getY() + " " + bare.getZ()
+                + " wildupdatebackport:sculk_vein 1");
+        server.getCommandManager().executeCommand(server, "setblock " + tagged.getX() + " " + tagged.getY() + " " + tagged.getZ()
+                + " wildupdatebackport:sculk_vein 0 replace {Faces:1b}");
+        c.ok(BlockSculkVein.isVein(world.getBlockState(bare)), "/setblock places a vein");
+        Pools.settle(world);
+        c.ok(world.isAirBlock(bare), "a vein /setblock gave no faces goes a tick later");
+        c.ok(BlockSculkVein.isVein(world.getBlockState(tagged)) && BlockSculkVein.faces(world, tagged) == BlockSculkVein.bit(EnumFacing.DOWN),
+                "a vein /setblock gave Faces:1b keeps its down face");
+        world.setBlockToAir(tagged);
+        world.setBlockToAir(tagged.down());
     }
 
     // --- 4. the spread -----------------------------------------------------------------------

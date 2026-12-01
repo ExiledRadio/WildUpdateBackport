@@ -70,6 +70,9 @@ public class BlockSculkVein extends Block implements SculkBehaviour, Waterloggab
 
     public static final int ALL = 63;
 
+    /** True while {@link #set} places a vein whose faces it is about to give it (no faceless check needed). */
+    private static boolean placingWithFaces;
+
     private final VeinSpreader veinSpreader = new VeinSpreader(VeinSpreader.DEFAULT_SPREAD_ORDER);
     private final VeinSpreader sameSpaceSpreader = new VeinSpreader(VeinSpreader.Type.SAME_POSITION);
 
@@ -177,8 +180,17 @@ public class BlockSculkVein extends Block implements SculkBehaviour, Waterloggab
         }
         IBlockState current = world.getBlockState(pos);
         boolean was = current.getBlock() == vein;
-        if (!was && !Waterlogging.placeKeepingWater(world, pos, vein.getDefaultState(), flags)) {
-            return false;
+        if (!was) {
+            placingWithFaces = true;
+            boolean placed;
+            try {
+                placed = Waterlogging.placeKeepingWater(world, pos, vein.getDefaultState(), flags);
+            } finally {
+                placingWithFaces = false;
+            }
+            if (!placed) {
+                return false;
+            }
         }
         TileEntity te = world.getTileEntity(pos);
         if (!(te instanceof TileSculkVein)) {
@@ -430,6 +442,26 @@ public class BlockSculkVein extends Block implements SculkBehaviour, Waterloggab
         }
         if (kept != mask || mask == 0) {
             set(world, pos, kept, 3);
+        }
+    }
+
+    /**
+     * A vein placed without faces (1.12.2's {@code /setblock} gives the default state, and faces live only in the
+     * tile entity's {@code Faces} byte) is checked a tick later, after {@code /setblock}'s data tag has been read:
+     * if it still has none, it goes, as 1.19's {@code canSurvive} and {@code updateShape} have no faceless vein.
+     * Otherwise it would draw 1.19's no-face model, all six faces, as a cube.
+     */
+    @Override
+    public void onBlockAdded(World world, BlockPos pos, IBlockState state) {
+        if (!world.isRemote && !placingWithFaces) {
+            world.scheduleUpdate(pos, this, 1);
+        }
+    }
+
+    @Override
+    public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
+        if (faces(world, pos) == 0) {
+            set(world, pos, 0, 3);
         }
     }
 

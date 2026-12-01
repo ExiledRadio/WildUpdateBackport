@@ -44,7 +44,10 @@ current wiki.
     *   Tongue: targets the nearest visible size-1 slime or magma cube within 10 (sensor every 20 ticks),
         not while breeding; walks to it at double speed, within 1.75 blocks tongues it (pulling it at 0.75),
         eats it 6 ticks later (10 damage, removed if dead), done 10 ticks after; up to 5 unreachable targets
-        are skipped for 100 ticks.
+        are skipped for 100 ticks. The reachability check is 1.19's `canPathfindToTarget`: a path from wherever
+        the frog is (1.19's frog navigator paths in the air too; 1.12.2's ground navigator gives none, so a
+        freshly summoned, still-falling frog marked its prey unreachable), and 1.12.2's missing one-node path
+        (the frog's own node already closest, as next to its prey or on a lily pad) measured from the frog's node.
     *   Long jump: every 100-140 ticks on land, not tempted or breeding; candidates within 4 across and 2
         up/down weighted by squared distance, half the time lily pads or big dripleaf first, landing spots
         that are solid (or a lily pad), path cost 0, not liquid, and not reachable by a path within 8
@@ -112,6 +115,7 @@ subtitles only current Java has (tadpole grows up, generic block fall).
 *   Drops for each variant: froglight from a magma cube, one slimeball from a slime.
 *   A live frog in a pen hunts down and eats a small magma cube with its tongue (the right froglight drops),
     and ignores a size-2 slime.
+*   A frog 1.3 blocks from a small magma cube eats it within 20 ticks, on mud and on lily pads (staying dry).
 *   A live pair fed slimeballs: in love, one pregnant, 6000-tick cooldown, no baby, then the mother walks to
     the pond and lays frogspawn on it.
 *   A live frog long-jumps out of a cell it cannot walk out of, lands, and waits again.
