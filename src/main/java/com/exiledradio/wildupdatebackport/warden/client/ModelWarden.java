@@ -1,11 +1,11 @@
 package com.exiledradio.wildupdatebackport.warden.client;
 
+import com.exiledradio.backportcore.client.anim.AnimatedPart;
+import com.exiledradio.backportcore.client.anim.AnimationDefinition;
+import com.exiledradio.backportcore.client.anim.KeyframeAnimations;
+import com.exiledradio.backportcore.client.anim.Vec3f;
 import com.exiledradio.wildupdatebackport.warden.AnimationState;
 import com.exiledradio.wildupdatebackport.warden.EntityWarden;
-import com.exiledradio.wildupdatebackport.warden.client.anim.AnimatedPart;
-import com.exiledradio.wildupdatebackport.warden.client.anim.AnimationDefinition;
-import com.exiledradio.wildupdatebackport.warden.client.anim.KeyframeAnimations;
-import com.exiledradio.wildupdatebackport.warden.client.anim.Vec3f;
 
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.entity.Entity;
