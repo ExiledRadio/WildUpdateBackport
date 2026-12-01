@@ -85,11 +85,16 @@ public final class ClientSetup {
         if (test == null && new java.io.File(net.minecraft.client.Minecraft.getMinecraft().gameDir, "selftest-darkness").isFile()) {
             test = "darkness";
         }
+        if (test == null && new java.io.File(net.minecraft.client.Minecraft.getMinecraft().gameDir, "selftest-wardengui").isFile()) {
+            test = "wardengui";
+        }
         String type;
         if ("darkness".equals(test)) {
             type = "DarknessClientSelfTest";
         } else if ("rootscrack".equals(test)) {
             type = "RootsCrackClientSelfTest";
+        } else if ("wardengui".equals(test)) {
+            type = "WardenGuiClientSelfTest";
         } else if ("eggs".equals(test)) {
             type = "EggsClientSelfTest";
         } else {
