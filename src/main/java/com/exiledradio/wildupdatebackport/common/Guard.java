@@ -22,6 +22,16 @@ public final class Guard {
     }
 
     /**
+     * Logs a failure a feature falls back from, at WARN with the exception, once per key for the session. Unlike
+     * {@link #caught} it never throws, in a self-test run either: the fallback is the intended behavior.
+     */
+    public static void warnOnce(String key, String message, Throwable e) {
+        if (LOGGED.add("warn:" + key)) {
+            WildUpdateBackport.LOGGER.warn(message + " (logged once)", e);
+        }
+    }
+
+    /**
      * Logs {@code e} for {@code site} (once per session) and returns, or throws it again in a self-test run.
      *
      * @param site what was skipped, for the log ("ancient city lava level")

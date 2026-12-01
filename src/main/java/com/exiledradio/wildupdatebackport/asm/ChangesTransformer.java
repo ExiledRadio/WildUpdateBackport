@@ -267,11 +267,21 @@ public final class ChangesTransformer implements IClassTransformer {
         return out;
     }
 
+    private static boolean sideUnknownLogged;
+
+    /**
+     * Whether this is a dedicated server. If the side cannot be read it counts as a server: the only use is to keep
+     * quiet about a client-only method a server strips, and a false warning is worse than a missing one.
+     */
     private static boolean server() {
         try {
             return net.minecraftforge.fml.relauncher.FMLLaunchHandler.side().isServer();
         } catch (Throwable t) {
-            return false;
+            if (!sideUnknownLogged) {
+                sideUnknownLogged = true;
+                Asm.LOG.warn("Changes patches: could not read which side this is; treating it as a dedicated server.", t);
+            }
+            return true;
         }
     }
 
