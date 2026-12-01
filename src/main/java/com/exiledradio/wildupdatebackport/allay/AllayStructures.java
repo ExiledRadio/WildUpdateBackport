@@ -177,8 +177,11 @@ public final class AllayStructures {
                         if (gen instanceof MapGenStructure && "Mansion".equals(((MapGenStructure) gen).getStructureName())) {
                             found.add((MapGenStructure) gen);
                         }
-                    } catch (Exception ignored) {
+                    } catch (Exception e) {
                         // not readable: not a generator we can use
+                        com.exiledradio.wildupdatebackport.common.Guard.warnOnce("mansion field " + c.getName() + "." + f.getName(),
+                                "Could not read " + c.getName() + "." + f.getName() + " looking for woodland mansions;"
+                                + " mansions from that generator get no allays.", e);
                     }
                 }
             }
@@ -368,6 +371,8 @@ public final class AllayStructures {
             Map<Long, StructureStart> map = (Map<Long, StructureStart>) structureMap.get(gen);
             return map == null ? Collections.<StructureStart>emptyList() : new ArrayList<StructureStart>(map.values());
         } catch (Exception e) {
+            com.exiledradio.wildupdatebackport.common.Guard.warnOnce("structure starts",
+                    "Could not read a structure generator's starts; mansions and outposts there get no allays.", e);
             return Collections.emptyList();
         }
     }
