@@ -77,6 +77,10 @@ public final class ModConfig {
     @Config.LangKey("config.wildupdatebackport.goats")
     @Config.Comment("Goats and screaming goats, when Caves & Cliffs (which owns them) is not installed.")
     public static final Goats goats = new Goats();
+    @Setting.Feature(icon = "wildupdatebackport:mangrove_propagule")
+    @Config.LangKey("config.wildupdatebackport.biomes")
+    @Config.Comment("How often this mod's overworld biomes generate.")
+    public static final Biomes biomes = new Biomes();
     // ------------------------------------------------------------------------------------------
     // Categories. Each stream owns exactly one.
     // ------------------------------------------------------------------------------------------
@@ -271,6 +275,16 @@ public final class ModConfig {
         @Setting.NewChunks
         @Config.LangKey("config.wildupdatebackport.deepDark.enabled")
         public boolean enabled = true;
+    }
+
+    public static final class Biomes {
+        @Config.RequiresWorldRestart
+        @Config.Comment({"How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns",
+                "it off. Only chunks generated from now on change; chunks already generated keep their biomes.",
+                "mangrove_swamp: 1 is as common as the swamp. Caves & Cliffs' 1.18 worlds place it by 1.19's climate instead."})
+        @Setting.NewChunks
+        @Config.LangKey("config.wildupdatebackport.biomes.weights")
+        public String[] weights = {"mangrove_swamp=1"};
     }
 
     /** Caves & Cliffs' goat settings, copied with its goat: used only when Caves & Cliffs is not installed. */

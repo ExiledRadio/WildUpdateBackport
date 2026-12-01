@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Тёмные подземелья
 config.wildupdatebackport.deepDark.tooltip=Тёмные подземелья и древние города.
 config.wildupdatebackport.deepDark.enabled=Включено
 config.wildupdatebackport.deepDark.enabled.tooltip=В новых чанках появляются тёмные подземелья и древние города.
+config.wildupdatebackport.biomes=Биомы
+config.wildupdatebackport.biomes.tooltip=Как часто генерируются биомы этого мода.
+config.wildupdatebackport.biomes.weights=Веса
+config.wildupdatebackport.biomes.weights.tooltip=Как часто генерируется каждый биом, в виде 'biome=number': 1 — по умолчанию, 2 — вдвое чаще, 0.5 — вдвое реже, 0 — отключить. Меняются только чанки, сгенерированные с этого момента; уже сгенерированные чанки сохраняют свои биомы. mangrove_swamp: 1 — так же часто, как болото. В мирах 1.18 из Caves & Cliffs он вместо этого размещается по климату 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Мангровое бревно
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Направленный наклон
 config.wildupdatebackport.changes.hurtTilt.tooltip=Наклон камеры при получении урона показывает, откуда пришёл удар, на серверах и в одиночной игре (1.19.4).
 config.wildupdatebackport.changes.foalStats=Характеристики жеребят
 config.wildupdatebackport.changes.foalStats.tooltip=Здоровье, скорость и прыжок жеребят разбросаны вокруг среднего значения родителей (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Бутылки воды тушат огонь
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Взрывные и туманные бутылки воды тушат горящих мобов и игроков (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Цвета яйца белого медведя
+config.wildupdatebackport.changes.polarBearEgg.tooltip=Цвета яйца призыва белого медведя из 1.19.3.
 config.wildupdatebackport.changes.potionColors=Цвета зелий
 config.wildupdatebackport.changes.potionColors.tooltip=Цвета эффектов зелий и обработанных стрел из 1.19.4.
 config.wildupdatebackport.changes.potionGlint=Зелья без мерцания

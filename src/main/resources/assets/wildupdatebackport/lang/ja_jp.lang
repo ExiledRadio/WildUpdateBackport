@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=ディープダーク
 config.wildupdatebackport.deepDark.tooltip=ディープダークと古代都市。
 config.wildupdatebackport.deepDark.enabled=有効
 config.wildupdatebackport.deepDark.enabled.tooltip=新しく生成されたチャンクにディープダークと古代都市が生成されます。
+config.wildupdatebackport.biomes=バイオーム
+config.wildupdatebackport.biomes.tooltip=このModのバイオームが生成される頻度。
+config.wildupdatebackport.biomes.weights=重み
+config.wildupdatebackport.biomes.weights.tooltip=各バイオームが生成される頻度を 'biome=number' の形式で指定します。1 がデフォルト、2 で2倍、0.5 で半分、0 でオフになります。変わるのはこれから生成されるチャンクだけで、生成済みのチャンクはバイオームをそのまま保ちます。mangrove_swamp: 1 で湿地と同じくらいの頻度です。Caves & Cliffs の1.18ワールドでは、代わりに 1.19 の気候で配置されます。
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=マングローブの原木
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=方向のあるダメージ時の傾�
 config.wildupdatebackport.changes.hurtTilt.tooltip=ダメージを受けたときのカメラの傾きで、攻撃がどの方向から来たかがわかります。サーバーでもシングルプレイでも有効です（1.19.4）。
 config.wildupdatebackport.changes.foalStats=子ウマの能力値
 config.wildupdatebackport.changes.foalStats.tooltip=子ウマの体力、速度、跳躍力が親の平均値を中心にばらつきます（1.19.4）。
+config.wildupdatebackport.changes.waterExtinguishes=水入り瓶で火を消す
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=スプラッシュと残留性の水入り瓶が、燃えているモブとプレイヤーの火を消します（1.19.3）。
+config.wildupdatebackport.changes.polarBearEgg=シロクマのスポーンエッグの色
+config.wildupdatebackport.changes.polarBearEgg.tooltip=1.19.3 のシロクマのスポーンエッグの色です。
 config.wildupdatebackport.changes.potionColors=ポーションの色
 config.wildupdatebackport.changes.potionColors.tooltip=1.19.4 のポーションと効能付きの矢の効果の色。
 config.wildupdatebackport.changes.potionGlint=ポーションのオーラなし

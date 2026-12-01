@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Oscuridad profunda
 config.wildupdatebackport.deepDark.tooltip=La oscuridad profunda y las ciudades antiguas.
 config.wildupdatebackport.deepDark.enabled=Activado
 config.wildupdatebackport.deepDark.enabled.tooltip=La oscuridad profunda y las ciudades antiguas se generan en los chunks recién generados.
+config.wildupdatebackport.biomes=Biomas
+config.wildupdatebackport.biomes.tooltip=Con qué frecuencia se generan los biomas de este mod.
+config.wildupdatebackport.biomes.weights=Pesos
+config.wildupdatebackport.biomes.weights.tooltip=Con qué frecuencia se genera cada bioma, como 'biome=number': 1 es el valor predeterminado, 2 lo duplica, 0.5 lo reduce a la mitad y 0 lo desactiva. Solo cambian los chunks que se generen a partir de ahora; los chunks ya generados conservan sus biomas. mangrove_swamp: 1 es tan común como el pantano. Los mundos 1.18 de Caves & Cliffs lo colocan en cambio según el clima de la 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Tronco de mangle
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Inclinación direccional por daño
 config.wildupdatebackport.changes.hurtTilt.tooltip=La inclinación de la cámara al recibir daño muestra de dónde vino el golpe, en servidores y en un jugador (1.19.4).
 config.wildupdatebackport.changes.foalStats=Atributos de los potros
 config.wildupdatebackport.changes.foalStats.tooltip=La salud, la velocidad y el salto de los potros varían en torno al promedio de sus padres (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Las botellas de agua apagan el fuego
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Las botellas de agua arrojadizas y persistentes apagan a las criaturas y jugadores en llamas (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Colores del huevo de oso polar
+config.wildupdatebackport.changes.polarBearEgg.tooltip=Los colores del huevo generador de oso polar de la 1.19.3.
 config.wildupdatebackport.changes.potionColors=Colores de pociones
 config.wildupdatebackport.changes.potionColors.tooltip=Los colores de los efectos de las pociones y las flechas con efecto de la 1.19.4.
 config.wildupdatebackport.changes.potionGlint=Pociones sin brillo

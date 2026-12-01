@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=深暗之域
 config.wildupdatebackport.deepDark.tooltip=深暗之域和远古城市。
 config.wildupdatebackport.deepDark.enabled=启用
 config.wildupdatebackport.deepDark.enabled.tooltip=深暗之域和远古城市会在新生成的区块中生成。
+config.wildupdatebackport.biomes=生物群系
+config.wildupdatebackport.biomes.tooltip=本模组的生物群系生成的频率。
+config.wildupdatebackport.biomes.weights=权重
+config.wildupdatebackport.biomes.weights.tooltip=每个生物群系生成的频率，格式为 'biome=number'：1 为默认值，2 加倍，0.5 减半，0 关闭。只有从现在起生成的区块会改变；已生成的区块保留原有的生物群系。mangrove_swamp：1 与沼泽一样常见。Caves & Cliffs 的 1.18 世界改为按 1.19 的气候放置它。
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=红树原木
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=方向性受伤倾斜
 config.wildupdatebackport.changes.hurtTilt.tooltip=受伤时镜头的倾斜会显示攻击来自哪个方向，在服务器和单人游戏中均有效（1.19.4）。
 config.wildupdatebackport.changes.foalStats=小马属性
 config.wildupdatebackport.changes.foalStats.tooltip=小马的生命值、速度和跳跃力在双亲平均值附近浮动（1.19.4）。
+config.wildupdatebackport.changes.waterExtinguishes=水瓶灭火
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=喷溅型和滞留型水瓶会扑灭着火的生物和玩家（1.19.3）。
+config.wildupdatebackport.changes.polarBearEgg=北极熊刷怪蛋颜色
+config.wildupdatebackport.changes.polarBearEgg.tooltip=1.19.3 的北极熊刷怪蛋颜色。
 config.wildupdatebackport.changes.potionColors=药水颜色
 config.wildupdatebackport.changes.potionColors.tooltip=1.19.4 中药水和药箭的效果颜色。
 config.wildupdatebackport.changes.potionGlint=药水无光效

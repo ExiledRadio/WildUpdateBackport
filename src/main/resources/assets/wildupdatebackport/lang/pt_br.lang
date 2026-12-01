@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Profundezas sombrias
 config.wildupdatebackport.deepDark.tooltip=As profundezas sombrias e as cidades antigas.
 config.wildupdatebackport.deepDark.enabled=Ativado
 config.wildupdatebackport.deepDark.enabled.tooltip=As profundezas sombrias e as cidades antigas são geradas em chunks recém-gerados.
+config.wildupdatebackport.biomes=Biomas
+config.wildupdatebackport.biomes.tooltip=Com que frequência os biomas deste mod são gerados.
+config.wildupdatebackport.biomes.weights=Pesos
+config.wildupdatebackport.biomes.weights.tooltip=Com que frequência cada bioma é gerado, como 'biome=number': 1 é o padrão, 2 dobra, 0.5 reduz pela metade e 0 desativa. Só mudam os chunks gerados daqui em diante; os chunks já gerados mantêm seus biomas. mangrove_swamp: 1 é tão comum quanto o pântano. Os mundos 1.18 do Caves & Cliffs o posicionam, em vez disso, pelo clima da 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Tronco de Mangue
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Inclinação direcional por dano
 config.wildupdatebackport.changes.hurtTilt.tooltip=A inclinação da câmera ao sofrer dano mostra de onde veio o golpe, em servidores e no modo um jogador (1.19.4).
 config.wildupdatebackport.changes.foalStats=Atributos dos potros
 config.wildupdatebackport.changes.foalStats.tooltip=A vida, a velocidade e o salto dos potros variam em torno da média dos pais (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Garrafas de água apagam o fogo
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Garrafas de água arremessáveis e prolongadas apagam criaturas e jogadores em chamas (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Cores do ovo de urso-polar
+config.wildupdatebackport.changes.polarBearEgg.tooltip=As cores do ovo gerador de urso-polar da 1.19.3.
 config.wildupdatebackport.changes.potionColors=Cores das poções
 config.wildupdatebackport.changes.potionColors.tooltip=As cores dos efeitos das poções e das flechas com efeito da 1.19.4.
 config.wildupdatebackport.changes.potionGlint=Poções sem cintilação

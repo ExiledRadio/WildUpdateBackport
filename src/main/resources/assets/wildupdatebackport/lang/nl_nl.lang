@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Diep duister
 config.wildupdatebackport.deepDark.tooltip=Het diep duister en oude steden.
 config.wildupdatebackport.deepDark.enabled=Ingeschakeld
 config.wildupdatebackport.deepDark.enabled.tooltip=In nieuw gegenereerde chunks worden het diep duister en oude steden gegenereerd.
+config.wildupdatebackport.biomes=Biomen
+config.wildupdatebackport.biomes.tooltip=Hoe vaak de biomen van deze mod worden gegenereerd.
+config.wildupdatebackport.biomes.weights=Gewichten
+config.wildupdatebackport.biomes.weights.tooltip=Hoe vaak elk bioom wordt gegenereerd, als 'biome=number': 1 is de standaard, 2 verdubbelt het, 0.5 halveert het, 0 zet het uit. Alleen chunks die vanaf nu worden gegenereerd veranderen; al gegenereerde chunks houden hun biomen. mangrove_swamp: 1 is even algemeen als het moeras. De 1.18-werelden van Caves & Cliffs plaatsen het in plaats daarvan naar het klimaat van 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Mangrovestam
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Gerichte schadekanteling
 config.wildupdatebackport.changes.hurtTilt.tooltip=Het kantelen van de camera bij schade laat zien uit welke richting een treffer kwam, op servers en in singleplayer (1.19.4).
 config.wildupdatebackport.changes.foalStats=Eigenschappen van veulens
 config.wildupdatebackport.changes.foalStats.tooltip=Gezondheid, snelheid en sprongkracht van veulens variëren rond het gemiddelde van hun ouders (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Waterflessen blussen vuur
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Gooibare en blijvende waterflessen blussen brandende wezens en spelers (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Kleuren van het ijsbeer-ei
+config.wildupdatebackport.changes.polarBearEgg.tooltip=De kleuren van het ijsbeer-spawnei uit 1.19.3.
 config.wildupdatebackport.changes.potionColors=Drankkleuren
 config.wildupdatebackport.changes.potionColors.tooltip=De effectkleuren van dranken en getipte pijlen uit 1.19.4.
 config.wildupdatebackport.changes.potionGlint=Geen glans op dranken

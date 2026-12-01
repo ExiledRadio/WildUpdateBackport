@@ -100,3 +100,11 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=Hoe vaak geiten spawnen in d
 config.wildupdatebackport.goats.spawnWeight=Spawngewicht
 config.wildupdatebackport.goats.tooltip=Geiten en schreeuwende geiten, als Caves & Cliffs (waar ze bij horen) niet is geïnstalleerd.
 config.wildupdatebackport.goats=Geiten
+config.wildupdatebackport.biomes=Biomen
+config.wildupdatebackport.biomes.tooltip=Hoe vaak de biomen van deze mod worden gegenereerd.
+config.wildupdatebackport.biomes.weights=Gewichten
+config.wildupdatebackport.biomes.weights.tooltip=Hoe vaak elk bioom wordt gegenereerd, als 'biome=number': 1 is de standaard, 2 verdubbelt het, 0.5 halveert het, 0 zet het uit. Alleen chunks die vanaf nu worden gegenereerd veranderen; al gegenereerde chunks houden hun biomen. mangrove_swamp: 1 is even algemeen als het moeras. De 1.18-werelden van Caves & Cliffs plaatsen het in plaats daarvan naar het klimaat van 1.19.
+config.wildupdatebackport.changes.waterExtinguishes=Waterflessen blussen vuur
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Gooibare en blijvende waterflessen blussen brandende wezens en spelers (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Kleuren van het ijsbeer-ei
+config.wildupdatebackport.changes.polarBearEgg.tooltip=De kleuren van het ijsbeer-spawnei uit 1.19.3.
