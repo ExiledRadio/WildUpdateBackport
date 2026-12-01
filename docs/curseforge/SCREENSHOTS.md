@@ -1,13 +1,27 @@
 # Wild Update Backport: screenshots
 
-Taken in the Prism instance **Backport Showcase** (OptiFine), world `Wild Update Showcase` (seed 2832, Caves & Cliffs
-world type, y -64 to 319, made with 1.19's biomes so mangrove swamps and the deep dark generate; it matches
-Chunkbase's 1.19 map for the seed). Every scene is generated terrain: a real ancient city, deep dark and mangrove swamp.
-Mobs are posed: frozen (no AI), silent, invulnerable, and they stay put. Paste the teleport command; it puts you on the
-scene's redstone block with the exact facing. Time, weather and mob spawning are frozen in this world, and
-`doWardenSpawning` is off, so walking past the shriekers summons nothing. Shaders on, F1 to hide the HUD. Save each as
-the name below; they get converted to JPEG under 2 MB afterwards. Full notes per scene:
-`Releases/screenshot-scenes/SCENES.md`, scenes 44-52.
+The R1 reshoot (`Releases/screenshot-scenes/REVAMP_PLAN.md`). Every shot and GIF is taken in the Prism instance
+**Backport Showcase** with the family Complementary shader preset from `SCENES.md`, in world `Wild Update Showcase`
+(seed 2832, Caves & Cliffs world type, y -64 to 319, 1.19 biomes; it matches Chunkbase's 1.19 map for the seed). Only
+the settings screen is taken without shaders. Shader-less drafts are for framing only and are never uploaded.
+
+The scenes are hand-built in new places: two new ancient cities, a fresh deep dark cave, two mangrove swamps, a swamp
+pond, a meadow, a snowy peak and a river. They were built on the showcase build server
+(`G:/VBPTest/showcase119`, world `WildUpdateShowcase`, scene scripts `tools/scenes/r1_*.py`); copy those regions into
+the Showcase world while the game is closed before shooting. Mobs are posed (no AI, silent, invulnerable) unless a GIF
+needs them live. Dark scenes are lit by hidden `cavesandcliffsbackport:light` blocks.
+
+How to take each one:
+
+* **Spectator mode** (`/gamemode 3`), then paste the teleport: it is the exact camera position and facing. The
+  compass and goat horn shots are the exception: creative mode, so the hand shows.
+* **FOV 70**, F1 for no HUD, chat closed, toasts gone.
+* Set the time given. Underground scenes do not depend on it.
+* Mean brightness must be at least 60 out of 255 (`tools/lumcheck.py`); check every final.
+* Save each with the name below. Stills become JPEG under 2 MB.
+* GIFs: 4-6 seconds, about 960 px wide, under 4 MB, full frames, no transparency, one palette. Frames are stepped with
+  Core's `/tick freeze` and `/tick step 2`. The exact setup for each is in `G:/VBPTest/showcase119/r1/GIFS.md`
+  (`tools/gifshot.py` for the frames, `tools/gifmake.py` to assemble).
 
 ## Featured image
 
@@ -16,42 +30,56 @@ description.
 
 | File | Teleport | Time | In frame |
 | --- | --- | --- | --- |
-| `wu-featured` | `/tp @p 210.5 -37 -7.5 58 3` | any | Across an ancient city at y -40 to the reinforced deepslate frame at its center; the warden stands on the plaza in front of it among candles, soul lanterns and sculk. Leave it dark |
+| `wu-featured` | `/tp @p -1426.5 -42.5 -960 90 -2` | any | Ancient city A's plaza: the warden half out of the floor between a sculk shrieker and a bloomed catalyst, soul lanterns on posts either side, candles, the reinforced deepslate frame behind. Spawn it with `/sch warden -1431.5 -42 -960.5 -90` under `/tick freeze`, then `/tick step 50` (head and claws out) |
 
 ## Description images
 
 | # | File | Section | Teleport | Time | In frame |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `wu-deep-dark` | The deep dark, after the sculk paragraph | `/tp @p 243.5 -48 -78.5 -8.7 15` | any | A deep dark cave: sculk on the floor and walls, sensors, shriekers and catalysts, the city at the far end |
-| 2 | `wu-warden` | The deep dark, after the warden paragraph | `/tp @p 191.5 -38 11.5 90 17` | any | The warden close up at the foot of the portal frame, candles and sculk at its feet |
-| 3 | `wu-ancient-city` | The deep dark, after the ancient city paragraph | `/tp @p 99.5 -44 13.5 -105.3 3` | any | Down the city's west street: deepslate walls, soul lanterns, candles, sculk, the center rising at the end |
-| 4 | `wu-mangrove-swamp` | Mangrove swamps, under the paragraph | `/tp @p 950.5 63 -104.5 170 -3` | `/time set 2000` | From the bay into a mangrove swamp: trees on arching roots in the water, hanging propagules, vines, mud under the canopy |
-| 5 | `wu-blocks` | Mangrove swamps, at the end | `/tp @p 885.5 89 -146.5 -12 8` | `/time set 4500` | An adobe hut at the swamp's edge: mud bricks, packed mud, mangrove logs, planks, door, trapdoors, fence and gate, a potted propagule, mud and roots |
-| 6 | `wu-frogs` | Mobs, after the frog paragraph | `/tp @p 942.5 63 -112.5 180 8` | `/time set 12800` | Dusk at the swamp's edge: the three frogs by mangrove posts topped with the three froglights, one on a lily pad, frogspawn and tadpoles |
-| 7 | `wu-allay` | Mobs, after the allay paragraph | `/tp @p 917.5 63 -115.5 -151.7 -6` | `/time set 3000` | Two allays by a note block on the meadow between the bay and the swamp, one holding an amethyst shard, one a cookie |
-| 8 | `wu-items` | Items, under the list | `/tp @p 918.5 63 -105.5 -145 6` | `/time set 10500` | A mangrove dock: a mangrove boat with a chest and a mangrove boat, an armor stand with a goat horn, frames with the recovery compass, echo shard, music disc 5 and a disc fragment |
-| 9 | `wu-settings` | The rest of 1.19, at the end | (your own screen) | | Backport Core settings screen on the Wild Update page |
+| 1 | `wu-deep-dark` | The deep dark, after the sculk paragraph | `/tp @p -361.3 -52.6 -405.4 -90 12` | any | A sculk catalyst beside a lava pool, a zombie dying next to it, fresh sculk spreading from the catalyst. Under `/tick freeze`: `/kill @e[tag=victim]`, then `/tick step 12` |
+| 1g | `wu-catalyst-bloom.gif` | Under #1 | as #1 | any | GIF: the zombie dies, sculk spreads over the floor, the catalyst blooms |
+| 2 | `wu-warden.gif` | The deep dark, after the warden paragraph | as the featured image | any | GIF: the warden digs up out of the floor between the shrieker and the catalyst and stands up |
+| 3 | `wu-ancient-city` | The deep dark, after the ancient city paragraph | `/tp @p -1791.5 -36.7 898.6 180 15` | any | From a balcony over ancient city B: lit candles, soul lanterns on wall posts, soul fire braziers down a paved street, the city frame beyond |
+| 4 | `wu-mangrove-swamp` | Mangrove swamps, under the paragraph | `/tp @p 1306.5 62.7 -301.5 -90 -6` | `/time set 11800` | Golden hour, low under the mangrove root arches of a swamp channel, propagules hanging in front |
+| 5 | `wu-blocks` | Mangrove swamps, at the end | `/tp @p 2254.0 65.6 248.0 -128 4` | `/time set 10500` | A stilt house over swamp water: mud brick walls on mangrove log corners, packed mud floor, mangrove stilts, deck, door, trapdoor shutters, a mangrove stair roof, a lantern, a barrel and a potted propagule |
+| 6 | `wu-frogs` | Mobs, after the frog paragraph | `/tp @p 1155 63.2 935.5 90 10` | `/time set 12300` | A swamp pond at sunset: the three frogs on lily pads, each before a mangrove post topped with its froglight, a small magma cube, frogspawn and tadpoles |
+| 6g | `wu-frog-eats.gif` | Under #6 | as #6 | `/time set 12000` | GIF: the warm frog on a mud bank catches a small magma cube with its tongue; a pearlescent froglight drops |
+| 7 | `wu-allay` | Mobs, after the allay paragraph | `/tp @p -179.4 112.8 177.5 -90 1` | `/time set 2000` | A meadow at 3-4 blocks: an allay holding a dandelion over a note block with the dandelions it brought, a second allay with an amethyst shard at a jukebox playing disc 5 |
+| 7g | `wu-allay-delivers.gif` | Under #7 | as #7 | `/time set 2000` | GIF: an allay picks up a dandelion and throws it onto the note block |
+| 8a | `wu-recovery-compass` | Items, under the list | `/tp @p -1469.5 120 -1059.4 180 18` | `/time set 12800` | Dusk under dark oaks: the recovery compass in hand, the gear dropped at the death spot on the leaf litter. Die at `-1470 ~ -1064` first (`/kill` there), respawn, come back, hold the compass. Creative mode, HUD hidden, hand shown |
+| 8b | `wu-goat-horn` | Items, after #8a | `/tp @p -701.5 168 -767.5 -45 17` | `/time set 1500` | A spruce lookout on a snowy peak: a goat horn in hand, a goat missing its left horn beside the stone it rammed. `/give @p wildupdatebackport:goat_horn 1 0 {instrument:"minecraft:ponder_goat_horn"}`. Creative mode, HUD hidden, hand shown |
+| 8c | `wu-disc-5` | Items, after #8b | `/tp @p -1526.9 -48.9 -999.1 142 24` | any | A ruined room in ancient city A: a jukebox playing disc 5, a chest, candles, an echo shard and two disc fragments on the floor |
+| 9 | `wu-boats` | Items, at the end | `/tp @p 673.5 62.95 -494.5 -90 3` | `/time set 9000` | A river: a wandering trader rows a mangrove chest boat, an allay holding an emerald beside him |
+| 10 | `wu-settings` | The rest of 1.19, at the end | (your own screen) | | Backport Core settings screen on the Wild Update page. No shaders |
 
 ## Markers for DESCRIPTION.md
 
 The integrator puts these where the table says, and replaces each with the image link once the pictures are on the
-project's Media page:
+project's Media page. The old item-frame and dock shot (`wu-items`) is gone.
 
 ```
 <!-- PENDING image: wu-deep-dark -->
-<!-- PENDING image: wu-warden -->
+<!-- PENDING image: wu-catalyst-bloom.gif -->
+<!-- PENDING image: wu-warden.gif -->
 <!-- PENDING image: wu-ancient-city -->
 <!-- PENDING image: wu-mangrove-swamp -->
 <!-- PENDING image: wu-blocks -->
 <!-- PENDING image: wu-frogs -->
+<!-- PENDING image: wu-frog-eats.gif -->
 <!-- PENDING image: wu-allay -->
-<!-- PENDING image: wu-items -->
+<!-- PENDING image: wu-allay-delivers.gif -->
+<!-- PENDING image: wu-recovery-compass -->
+<!-- PENDING image: wu-goat-horn -->
+<!-- PENDING image: wu-disc-5 -->
+<!-- PENDING image: wu-boats -->
 <!-- PENDING image: wu-settings -->
 ```
 
 ## Layout on the page
 
-* **The deep dark**: #1, #2 and #3, one under each of its three paragraphs.
+* **The deep dark**: #1 and its GIF under the sculk paragraph, the warden GIF #2 under the warden paragraph, #3 under
+  the ancient city paragraph.
 * **Mangrove swamps**: #4 under the paragraph, #5 after it (the blocks).
-* **Mobs**: #6 then #7. **Items**: #8.
-* **The rest of 1.19**: #9, the settings screen, at the end, as on the other pages.
+* **Mobs**: #6 and the frog GIF, then #7 and the allay GIF.
+* **Items**: #8a, #8b and #8c, then the boats #9.
+* **The rest of 1.19**: #10, the settings screen, at the end, as on the other pages.
