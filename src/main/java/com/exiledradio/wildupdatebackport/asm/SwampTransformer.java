@@ -1,5 +1,6 @@
 package com.exiledradio.wildupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -42,8 +43,8 @@ public final class SwampTransformer implements IClassTransformer {
     }
 
     private static byte[] shore(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "getInts", "func_75904_a", "(IIII)[I");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "getInts", "func_75904_a", "(IIII)[I");
         VarInsnNode load = null;
         int found = 0;
         if (m != null) {
@@ -69,13 +70,13 @@ public final class SwampTransformer implements IClassTransformer {
             }
         }
         if (m == null || found != 1 || load == null) {
-            Asm.LOG.warn("P9 mangrove swamp shore: {}.getInts is not of the expected shape ({}); patch skipped, vanilla behavior kept.",
+            WildUpdateCore.LOG.warn("P9 mangrove swamp shore: {}.getInts is not of the expected shape ({}); patch skipped, vanilla behavior kept.",
                     SHORE, m == null ? "not found" : found + " swamp comparisons");
             return bytes;
         }
         m.instructions.insert(load, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "shoreBiome", "(I)I", false));
         appliedP9 = true;
-        Asm.LOG.info("P9 mangrove swamp shore: patched {}.", SHORE);
-        return Asm.write(node);
+        WildUpdateCore.LOG.info("P9 mangrove swamp shore: patched {}.", SHORE);
+        return AsmUtil.write(node);
     }
 }

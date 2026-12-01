@@ -1,5 +1,6 @@
 package com.exiledradio.wildupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
@@ -71,7 +72,7 @@ public final class ShadersTransformer implements IClassTransformer {
         }
         if (PARAMETER.equals(transformedName)) {
             if (!appliedP10) {
-                Asm.LOG.warn("P11 OptiFine Darkness variables: {} loaded before a patched {}; patch skipped.", PARAMETER, SHADERS);
+                WildUpdateCore.LOG.warn("P11 OptiFine Darkness variables: {} loaded before a patched {}; patch skipped.", PARAMETER, SHADERS);
                 return basicClass;
             }
             byte[] out = parameters(basicClass);
@@ -83,28 +84,28 @@ public final class ShadersTransformer implements IClassTransformer {
 
     /** Public for the offline check. @return the patched class, or the same array if not patched */
     public static byte[] shaders(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         String why = shadersWhy(node);
         if (why != null) {
-            Asm.LOG.warn("P10 OptiFine Darkness uniforms: {} is not of the expected shape ({}); patch skipped, shader packs get no Darkness.",
+            WildUpdateCore.LOG.warn("P10 OptiFine Darkness uniforms: {} is not of the expected shape ({}); patch skipped, shader packs get no Darkness.",
                     SHADERS, why);
             return bytes;
         }
-        Asm.LOG.info("P10 OptiFine Darkness uniforms: patched {}.", SHADERS);
-        return Asm.write(node);
+        WildUpdateCore.LOG.info("P10 OptiFine Darkness uniforms: patched {}.", SHADERS);
+        return AsmUtil.write(node);
     }
 
     /** Public for the offline check. @return the patched class, or the same array if not patched */
     public static byte[] parameters(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         String why = parametersWhy(node);
         if (why != null) {
-            Asm.LOG.warn("P11 OptiFine Darkness variables: {} is not of the expected shape ({}); patch skipped, custom uniforms get no Darkness.",
+            WildUpdateCore.LOG.warn("P11 OptiFine Darkness variables: {} is not of the expected shape ({}); patch skipped, custom uniforms get no Darkness.",
                     PARAMETER, why);
             return bytes;
         }
-        Asm.LOG.info("P11 OptiFine Darkness variables: patched {}.", PARAMETER);
-        return Asm.write(node);
+        WildUpdateCore.LOG.info("P11 OptiFine Darkness variables: patched {}.", PARAMETER);
+        return AsmUtil.write(node);
     }
 
     // --- P10 ---------------------------------------------------------------------------------------------------------
@@ -124,11 +125,11 @@ public final class ShadersTransformer implements IClassTransformer {
                 || blindness == null || !"F".equals(blindness.desc)) {
             return "no shaderUniforms, uniform_blindness or blindness field";
         }
-        if (Asm.method(node, "setProgramUniform1f", "setProgramUniform1f", "(" + UNIFORM1F_D + "F)V") == null) {
+        if (AsmUtil.method(node, "setProgramUniform1f", "setProgramUniform1f", "(" + UNIFORM1F_D + "F)V") == null) {
             return "no setProgramUniform1f";
         }
         // <clinit>: getstatic shaderUniforms; ldc "blindness"; invokevirtual make1f; putstatic uniform_blindness
-        MethodNode clinit = Asm.method(node, "<clinit>", "<clinit>", "()V");
+        MethodNode clinit = AsmUtil.method(node, "<clinit>", "<clinit>", "()V");
         AbstractInsnNode made = null;
         int hits = 0;
         if (clinit != null) {
@@ -150,7 +151,7 @@ public final class ShadersTransformer implements IClassTransformer {
             return "<clinit>: " + hits + " stores of uniform_blindness";
         }
         // useProgram: getstatic uniform_blindness; getstatic blindness; invokestatic setProgramUniform1f
-        MethodNode use = Asm.method(node, "useProgram", "useProgram", "(Lnet/optifine/shaders/Program;)V");
+        MethodNode use = AsmUtil.method(node, "useProgram", "useProgram", "(Lnet/optifine/shaders/Program;)V");
         AbstractInsnNode set = null;
         hits = 0;
         if (use != null) {
@@ -215,7 +216,7 @@ public final class ShadersTransformer implements IClassTransformer {
         String self = "L" + PARAMETER_I + ";";
         String array = "[" + self;
         String ctor = "(Ljava/lang/String;ILnet/optifine/shaders/uniform/ShaderUniformBase;)V";
-        if (Asm.method(node, "<init>", "<init>", ctor) == null) {
+        if (AsmUtil.method(node, "<init>", "<init>", ctor) == null) {
             return "no (ShaderUniformBase) constructor";
         }
         FieldNode values = field(node, "$VALUES");
@@ -238,7 +239,7 @@ public final class ShadersTransformer implements IClassTransformer {
             return "no BLINDNESS (" + constants + " constants)";
         }
         // <clinit> ends: putstatic $VALUES; return (one store)
-        MethodNode clinit = Asm.method(node, "<clinit>", "<clinit>", "()V");
+        MethodNode clinit = AsmUtil.method(node, "<clinit>", "<clinit>", "()V");
         AbstractInsnNode store = null;
         int hits = 0;
         int returns = 0;

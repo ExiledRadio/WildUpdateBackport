@@ -1,5 +1,6 @@
 package com.exiledradio.wildupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -74,14 +75,14 @@ public final class RulesTransformer implements IClassTransformer {
         try {
             r = patch(transformedName, basicClass);
         } catch (RuntimeException e) {
-            Asm.LOG.error("P12-P18: patching {} threw; the class is left as it was.", transformedName, e);
+            WildUpdateCore.LOG.error("P12-P18: patching {} threw; the class is left as it was.", transformedName, e);
             return basicClass;
         }
         if (r == null) {
             return basicClass;
         }
         APPLIED.put(transformedName, r.hooks);
-        Asm.LOG.info("P12-P18: patched {} ({} sites).", transformedName, r.hooks);
+        WildUpdateCore.LOG.info("P12-P18: patched {} ({} sites).", transformedName, r.hooks);
         return r.bytes;
     }
 
@@ -162,7 +163,7 @@ public final class RulesTransformer implements IClassTransformer {
 
     private static boolean shape(String what, MethodNode m, List<AbstractInsnNode> found, int count) {
         if (m == null || (count >= 0 ? found.size() != count : found.isEmpty())) {
-            Asm.LOG.warn("{} is not of the expected shape ({}); patch skipped, vanilla behavior kept.", what,
+            WildUpdateCore.LOG.warn("{} is not of the expected shape ({}); patch skipped, vanilla behavior kept.", what,
                     m == null ? "method not found" : found.size() + " matches");
             return false;
         }
@@ -185,8 +186,8 @@ public final class RulesTransformer implements IClassTransformer {
 
     /** P12: {@code FCONST_1; ALOAD 0; GETFIELD size; FDIV}, then {@code ALOAD 0; dropChance}. */
     private static Result explosion(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "doExplosionB", "func_77279_a", "(Z)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "doExplosionB", "func_77279_a", "(Z)V");
         List<AbstractInsnNode> found = all(m, i -> {
             if (i.getOpcode() != Opcodes.FCONST_1) {
                 return false;
@@ -204,26 +205,26 @@ public final class RulesTransformer implements IClassTransformer {
         AbstractInsnNode div = next(next(next(found.get(0))));
         m.instructions.insert(div, list(new VarInsnNode(Opcodes.ALOAD, 0),
                 hook("dropChance", "(FLnet/minecraft/world/Explosion;)F")));
-        return new Result(Asm.write(node), 1);
+        return new Result(AsmUtil.write(node), 1);
     }
 
     /** P13: {@code canSnowAt(BlockPos, boolean)} on the world becomes the static {@code snowAt(World, BlockPos, boolean)}. */
     private static Result snow(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "updateBlocks", "func_147456_g", "()V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "updateBlocks", "func_147456_g", "()V");
         List<AbstractInsnNode> found = all(m, i -> call(i, Opcodes.INVOKEVIRTUAL, null, "canSnowAt", "func_175708_f",
                 "(Lnet/minecraft/util/math/BlockPos;Z)Z"));
         if (!shape("P13 snow accumulation: WorldServer.updateBlocks", m, found, 1)) {
             return null;
         }
         m.instructions.set(found.get(0), hook("snowAt", "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Z)Z"));
-        return new Result(Asm.write(node), 1);
+        return new Result(AsmUtil.write(node), 1);
     }
 
     /** P14: {@code listener.broadcastSound(id, pos, data)} becomes {@code broadcastSound(listener, id, pos, data, this)}. */
     private static Result sound(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "playBroadcastSound", "func_175669_a", "(ILnet/minecraft/util/math/BlockPos;I)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "playBroadcastSound", "func_175669_a", "(ILnet/minecraft/util/math/BlockPos;I)V");
         List<AbstractInsnNode> found = all(m, i -> call(i, Opcodes.INVOKEINTERFACE, "net/minecraft/world/IWorldEventListener",
                 "broadcastSound", "func_180440_a", "(ILnet/minecraft/util/math/BlockPos;I)V"));
         if (!shape("P14 global sounds: World.playBroadcastSound", m, found, 1)) {
@@ -233,13 +234,13 @@ public final class RulesTransformer implements IClassTransformer {
         m.instructions.insertBefore(at, new VarInsnNode(Opcodes.ALOAD, 0));
         m.instructions.set(at, hook("broadcastSound",
                 "(Lnet/minecraft/world/IWorldEventListener;ILnet/minecraft/util/math/BlockPos;ILnet/minecraft/world/World;)V"));
-        return new Result(Asm.write(node), 1);
+        return new Result(AsmUtil.write(node), 1);
     }
 
     /** P15: {@code worldIn.rand.nextInt(4)}, then {@code ALOAD 1; vineRoll}. */
     private static Result vine(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "updateTick", "func_180650_b",
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "updateTick", "func_180650_b",
                 "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;Ljava/util/Random;)V");
         List<AbstractInsnNode> found = all(m, i -> {
             if (i.getOpcode() != Opcodes.GETFIELD || !named(((FieldInsnNode) i).name, "rand", "field_73012_v")) {
@@ -255,7 +256,7 @@ public final class RulesTransformer implements IClassTransformer {
         }
         m.instructions.insert(next(next(found.get(0))), list(new VarInsnNode(Opcodes.ALOAD, 1),
                 hook("vineRoll", "(ILnet/minecraft/world/World;)I")));
-        return new Result(Asm.write(node), 1);
+        return new Result(AsmUtil.write(node), 1);
     }
 
     /**
@@ -264,8 +265,8 @@ public final class RulesTransformer implements IClassTransformer {
      * local is TOP by the time the limit is read (dev runs recompile Minecraft with javac and never show it).
      */
     private static Result limit(byte[] bytes, String target) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "execute", "func_184881_a",
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "execute", "func_184881_a",
                 "(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/command/ICommandSender;[Ljava/lang/String;)V");
         List<AbstractInsnNode> found = all(m, i -> i instanceof LdcInsnNode && Integer.valueOf(32768).equals(((LdcInsnNode) i).cst));
         if (!shape("P16 block limit: " + target + ".execute", m, found, 2)) {
@@ -274,16 +275,16 @@ public final class RulesTransformer implements IClassTransformer {
         for (AbstractInsnNode n : found) {
             m.instructions.set(n, hook("blockLimit", "()I"));
         }
-        return new Result(Asm.write(node), 2);
+        return new Result(AsmUtil.write(node), 2);
     }
 
     /** P17: empty spawners. */
     private static Result spawner(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode init = Asm.method(node, "<init>", "<init>", "()V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode init = AsmUtil.method(node, "<init>", "<init>", "()V");
         List<AbstractInsnNode> data = all(init, i -> call(i, Opcodes.INVOKESPECIAL, "net/minecraft/util/WeightedSpawnerEntity",
                 "<init>", "<init>", "()V") && next(i) != null && next(i).getOpcode() == Opcodes.PUTFIELD);
-        MethodNode active = Asm.method(node, "isActivated", "func_98279_f", "()Z");
+        MethodNode active = AsmUtil.method(node, "isActivated", "func_98279_f", "()Z");
         List<AbstractInsnNode> returns = all(active, i -> i.getOpcode() == Opcodes.IRETURN);
         if (!shape("P17 empty spawners: MobSpawnerBaseLogic.<init>", init, data, 1)
                 || !shape("P17 empty spawners: MobSpawnerBaseLogic.isActivated", active, returns, -1)) {
@@ -297,7 +298,7 @@ public final class RulesTransformer implements IClassTransformer {
         }
         int hooks = 1 + returns.size();
         // Client only: the mob drawn inside.
-        MethodNode cached = Asm.method(node, "getCachedEntity", "func_184994_d", "()Lnet/minecraft/entity/Entity;");
+        MethodNode cached = AsmUtil.method(node, "getCachedEntity", "func_184994_d", "()Lnet/minecraft/entity/Entity;");
         if (cached != null) {
             String desc = "(Lnet/minecraft/nbt/NBTTagCompound;Lnet/minecraft/world/World;Z)Lnet/minecraft/entity/Entity;";
             List<AbstractInsnNode> read = all(cached, i -> call(i, Opcodes.INVOKESTATIC,
@@ -307,13 +308,13 @@ public final class RulesTransformer implements IClassTransformer {
                 hooks++;
             }
         }
-        return new Result(Asm.write(node), hooks);
+        return new Result(AsmUtil.write(node), hooks);
     }
 
     /** P18: the armor stand item's entity data call becomes {@code armorStandData}, same arguments. */
     private static Result standItem(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "onItemUse", "func_180614_a",
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "onItemUse", "func_180614_a",
                 "(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
                         + "Lnet/minecraft/util/EnumHand;Lnet/minecraft/util/EnumFacing;FFF)Lnet/minecraft/util/EnumActionResult;");
         String desc = "(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/item/ItemStack;"
@@ -324,13 +325,13 @@ public final class RulesTransformer implements IClassTransformer {
             return null;
         }
         m.instructions.set(found.get(0), hook("armorStandData", desc));
-        return new Result(Asm.write(node), 1);
+        return new Result(AsmUtil.write(node), 1);
     }
 
     /** P18: {@code new ItemStack(Items.ARMOR_STAND)} in {@code dropBlock}, then {@code ALOAD 0; armorStandItem}. */
     private static Result stand(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "dropBlock", "func_175421_A", "()V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "dropBlock", "func_175421_A", "()V");
         List<AbstractInsnNode> found = all(m, i -> call(i, Opcodes.INVOKESPECIAL, "net/minecraft/item/ItemStack", "<init>", "<init>",
                 "(Lnet/minecraft/item/Item;)V"));
         if (!shape("P18 armor stand names: EntityArmorStand.dropBlock", m, found, 1)) {
@@ -339,6 +340,6 @@ public final class RulesTransformer implements IClassTransformer {
         m.instructions.insert(found.get(0), list(new VarInsnNode(Opcodes.ALOAD, 0),
                 hook("armorStandItem", "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/item/EntityArmorStand;)"
                         + "Lnet/minecraft/item/ItemStack;")));
-        return new Result(Asm.write(node), 1);
+        return new Result(AsmUtil.write(node), 1);
     }
 }

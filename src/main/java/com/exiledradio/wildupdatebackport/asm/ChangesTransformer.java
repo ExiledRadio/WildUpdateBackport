@@ -1,5 +1,6 @@
 package com.exiledradio.wildupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -100,8 +101,8 @@ public final class ChangesTransformer implements IClassTransformer {
     /** P4: the one matching instruction in {@code killMinecart} is followed by {@code ALOAD 0; INVOKESTATIC hook}. */
     private static byte[] cart(byte[] bytes, String target, String kind, String owner, String[] names, String hook, String type,
                                boolean live) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "killMinecart", "func_94095_a", KILL_DESC);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "killMinecart", "func_94095_a", KILL_DESC);
         List<AbstractInsnNode> found = new ArrayList<AbstractInsnNode>();
         if (m != null) {
             for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
@@ -119,7 +120,7 @@ public final class ChangesTransformer implements IClassTransformer {
             }
         }
         if (found.size() != 1) {
-            Asm.LOG.warn("P4 minecart drops: {}.killMinecart is not of the expected shape ({}); patch skipped, vanilla behavior kept.",
+            WildUpdateCore.LOG.warn("P4 minecart drops: {}.killMinecart is not of the expected shape ({}); patch skipped, vanilla behavior kept.",
                     target, m == null ? "not found" : found.size() + " matches");
             return null;
         }
@@ -129,20 +130,20 @@ public final class ChangesTransformer implements IClassTransformer {
         m.instructions.insert(found.get(0), add);
         if (live) {
             appliedP4++;
-            Asm.LOG.info("P4 minecart drops: patched {}.", target);
+            WildUpdateCore.LOG.info("P4 minecart drops: patched {}.", target);
         }
-        return Asm.write(node);
+        return AsmUtil.write(node);
     }
 
     /** P5: three overrides on the jukebox, each {@code return hook(super.x(...), ...)}. */
     private static byte[] jukebox(byte[] bytes, boolean live) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         // The class arrives MCP-named in the dev environment and SRG-named in a real instance: name the new methods
         // the way the class names its own.
-        boolean mcp = Asm.method(node, "onBlockActivated", "onBlockActivated",
+        boolean mcp = AsmUtil.method(node, "onBlockActivated", "onBlockActivated",
                 "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;"
                         + "Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/util/EnumHand;Lnet/minecraft/util/EnumFacing;FFF)Z") != null;
-        boolean srg = Asm.method(node, "func_180639_a", "func_180639_a",
+        boolean srg = AsmUtil.method(node, "func_180639_a", "func_180639_a",
                 "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;"
                         + "Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/util/EnumHand;Lnet/minecraft/util/EnumFacing;FFF)Z") != null;
         String power = mcp ? "canProvidePower" : "func_149744_f";
@@ -152,9 +153,9 @@ public final class ChangesTransformer implements IClassTransformer {
                 + "Lnet/minecraft/util/EnumFacing;)I";
         String solidDesc = "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;"
                 + "Lnet/minecraft/util/EnumFacing;)Z";
-        if (mcp == srg || Asm.method(node, power, power, powerDesc) != null || Asm.method(node, weak, weak, weakDesc) != null
-                || Asm.method(node, "isSideSolid", "isSideSolid", solidDesc) != null) {
-            Asm.LOG.warn("P5 jukebox signal: {} is not of the expected shape (it already has a redstone method); patch skipped, "
+        if (mcp == srg || AsmUtil.method(node, power, power, powerDesc) != null || AsmUtil.method(node, weak, weak, weakDesc) != null
+                || AsmUtil.method(node, "isSideSolid", "isSideSolid", solidDesc) != null) {
+            WildUpdateCore.LOG.warn("P5 jukebox signal: {} is not of the expected shape (it already has a redstone method); patch skipped, "
                     + "vanilla behavior kept.", JUKEBOX);
             return null;
         }
@@ -191,25 +192,25 @@ public final class ChangesTransformer implements IClassTransformer {
         node.methods.add(c);
         if (live) {
             appliedP5 = true;
-            Asm.LOG.info("P5 jukebox signal: patched {}.", JUKEBOX);
+            WildUpdateCore.LOG.info("P5 jukebox signal: patched {}.", JUKEBOX);
         }
-        return Asm.write(node);
+        return AsmUtil.write(node);
     }
 
     /** P6: {@code ALOAD 1; INVOKESTATIC potionBegin} first, and {@code INVOKESTATIC potionGlint} before each {@code IRETURN}. */
     private static byte[] potion(byte[] bytes, boolean live) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "hasEffect", "func_77636_d", "(Lnet/minecraft/item/ItemStack;)Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "hasEffect", "func_77636_d", "(Lnet/minecraft/item/ItemStack;)Z");
         if (m == null) {
             // A dedicated server strips this client-only method before it reaches us: nothing to do there.
             if (live && !server()) {
-                Asm.LOG.warn("P6 potion glint: {}.hasEffect not found; patch skipped, vanilla behavior kept.", POTION);
+                WildUpdateCore.LOG.warn("P6 potion glint: {}.hasEffect not found; patch skipped, vanilla behavior kept.", POTION);
             }
             return null;
         }
         List<AbstractInsnNode> returns = returns(m, Opcodes.IRETURN);
         if (returns.isEmpty()) {
-            Asm.LOG.warn("P6 potion glint: {}.hasEffect has no return; patch skipped, vanilla behavior kept.", POTION);
+            WildUpdateCore.LOG.warn("P6 potion glint: {}.hasEffect has no return; patch skipped, vanilla behavior kept.", POTION);
             return null;
         }
         // The stack is read only at the first line: vanilla's ProGuard frames mark it TOP before the returns.
@@ -222,20 +223,20 @@ public final class ChangesTransformer implements IClassTransformer {
         }
         if (live) {
             appliedP6 = true;
-            Asm.LOG.info("P6 potion glint: patched {}.", POTION);
+            WildUpdateCore.LOG.info("P6 potion glint: patched {}.", POTION);
         }
-        return Asm.write(node);
+        return AsmUtil.write(node);
     }
 
     /** P7: {@code ALOAD 1, 2, 3, 4; INVOKESTATIC shulkerBegin} first, and {@code INVOKESTATIC shulkerFace} before each {@code ARETURN}. */
     private static byte[] shulker(byte[] bytes, boolean live) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         String desc = "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;"
                 + "Lnet/minecraft/util/EnumFacing;)Lnet/minecraft/block/state/BlockFaceShape;";
-        MethodNode m = Asm.method(node, "getBlockFaceShape", "func_193383_a", desc);
+        MethodNode m = AsmUtil.method(node, "getBlockFaceShape", "func_193383_a", desc);
         List<AbstractInsnNode> returns = m == null ? new ArrayList<AbstractInsnNode>() : returns(m, Opcodes.ARETURN);
         if (returns.isEmpty()) {
-            Asm.LOG.warn("P7 shulker box faces: {}.getBlockFaceShape is not of the expected shape; patch skipped, vanilla behavior kept.",
+            WildUpdateCore.LOG.warn("P7 shulker box faces: {}.getBlockFaceShape is not of the expected shape; patch skipped, vanilla behavior kept.",
                     SHULKER);
             return null;
         }
@@ -252,9 +253,9 @@ public final class ChangesTransformer implements IClassTransformer {
         }
         if (live) {
             appliedP7 = true;
-            Asm.LOG.info("P7 shulker box faces: patched {}.", SHULKER);
+            WildUpdateCore.LOG.info("P7 shulker box faces: patched {}.", SHULKER);
         }
-        return Asm.write(node);
+        return AsmUtil.write(node);
     }
 
     private static List<AbstractInsnNode> returns(MethodNode m, int opcode) {
@@ -279,7 +280,7 @@ public final class ChangesTransformer implements IClassTransformer {
         } catch (Throwable t) {
             if (!sideUnknownLogged) {
                 sideUnknownLogged = true;
-                Asm.LOG.warn("Changes patches: could not read which side this is; treating it as a dedicated server.", t);
+                WildUpdateCore.LOG.warn("Changes patches: could not read which side this is; treating it as a dedicated server.", t);
             }
             return true;
         }

@@ -1,5 +1,6 @@
 package com.exiledradio.wildupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -70,8 +71,8 @@ public final class DeepDarkTransformer implements IClassTransformer {
     }
 
     private static byte[] springs(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "generate", "func_180709_b", GENERATE_DESC);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "generate", "func_180709_b", GENERATE_DESC);
         MethodInsnNode site = null;
         if (m != null) {
             for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
@@ -88,18 +89,18 @@ public final class DeepDarkTransformer implements IClassTransformer {
             }
         }
         if (site == null) {
-            Asm.LOG.warn("P19 springs near ancient cities: {}.generate is not of the expected shape; patch skipped, vanilla behavior kept.", LIQUIDS);
+            WildUpdateCore.LOG.warn("P19 springs near ancient cities: {}.generate is not of the expected shape; patch skipped, vanilla behavior kept.", LIQUIDS);
             return bytes;
         }
         m.instructions.set(site, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "springBlock",
                 "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;", false));
-        Asm.LOG.info("P19 springs near ancient cities: patched {}.", LIQUIDS);
-        return Asm.write(node);
+        WildUpdateCore.LOG.info("P19 springs near ancient cities: patched {}.", LIQUIDS);
+        return AsmUtil.write(node);
     }
 
     private static byte[] lakes(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "generate", "func_180709_b", GENERATE_DESC);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "generate", "func_180709_b", GENERATE_DESC);
         MethodInsnNode site = null;
         int found = 0;
         if (m != null) {
@@ -121,7 +122,7 @@ public final class DeepDarkTransformer implements IClassTransformer {
             }
         }
         if (found != 1) {
-            Asm.LOG.warn("P20 lakes near ancient cities: {}.generate is not of the expected shape ({} height tests); patch skipped, vanilla behavior kept.",
+            WildUpdateCore.LOG.warn("P20 lakes near ancient cities: {}.generate is not of the expected shape ({} height tests); patch skipped, vanilla behavior kept.",
                     LAKES, found);
             return bytes;
         }
@@ -131,8 +132,8 @@ public final class DeepDarkTransformer implements IClassTransformer {
         call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "lakeHeight",
                 "(ILnet/minecraft/util/math/BlockPos;Lnet/minecraft/world/World;)I", false));
         m.instructions.insert(site, call);
-        Asm.LOG.info("P20 lakes near ancient cities: patched {}.", LAKES);
-        return Asm.write(node);
+        WildUpdateCore.LOG.info("P20 lakes near ancient cities: patched {}.", LAKES);
+        return AsmUtil.write(node);
     }
 
     private static boolean isName(MethodInsnNode m, String mcp, String srg) {
