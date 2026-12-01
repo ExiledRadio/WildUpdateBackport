@@ -43,6 +43,9 @@ is 1.19's multipart file. `BlockSculkVein.set` is the one way faces change (it s
 A face whose support goes is removed (no drop), as 1.19's `updateShape`. The item places as 1.19's multiface
 placement: clicked face first, then the player's looking directions nearest first; into a vein with a free face it
 adds a face. Any other block placed into a vein replaces it.
+A vein placed without faces (1.12.2's `/setblock` ignores metadata and gives the default state; faces come only
+from a `{Faces:<bits>b}` data tag, down 1, up 2, north 4, south 8, west 16, east 32) is removed one tick later, after
+the data tag is read; otherwise it drew 1.19's no-face model, all six faces, as a cube.
 
 ### The spread (`SculkSpreader`, `SculkBehaviour`, `VeinSpreader`, `BlockSculk`)
 

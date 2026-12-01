@@ -64,6 +64,7 @@ public final class FrogSelfTest implements SelfTest {
         frogspawn(c);
         drops(c);
         tongue(c);
+        tongueClose(c);
         breeding(c);
         longJump(c);
         tadpoles(c);
@@ -475,6 +476,44 @@ public final class FrogSelfTest implements SelfTest {
         c.ok(f.getAttackTarget() == null, "and never targets it");
         big.setDead();
         f.setDead();
+    }
+
+    /**
+     * A frog right next to a small magma cube eats it at once, as 1.19's (the screenshot scene: mud bank, cube 1.3
+     * blocks away, long jumps held off); and on lily pads it stays on its pad.
+     */
+    private void tongueClose(Check c) {
+        WorldServer world = c.world;
+        for (int pads = 0; pads < 2; pads++) {
+            BlockPos area = c.area();
+            if (pads == 0) {
+                c.fill(area.add(0, -1, 0), area.add(6, -1, 6), Owners.ourBlock("mud").getDefaultState());
+            } else {
+                c.fill(area.add(0, -2, 0), area.add(6, -2, 6), Blocks.STONE.getDefaultState());
+                c.fill(area.add(0, -1, 0), area.add(6, -1, 6), Blocks.WATER.getDefaultState());
+                c.fill(area.add(3, 0, 2), area.add(3, 0, 4), Blocks.WATERLILY.getDefaultState());
+            }
+            EntityFrog f = new EntityFrog(world);
+            f.setLocationAndAngles(area.getX() + 3.5D, area.getY() + 0.1D, area.getZ() + 2.4D, 0.0F, 0.0F);
+            f.setVariant(FrogVariant.WARM);
+            world.spawnEntity(f);
+            f.setLongJumpCooldown(1200);
+            EntitySlime cube = slime(world, true, 1, area.add(3, 0, 3));
+            cube.setLocationAndAngles(area.getX() + 3.5D, area.getY() + 0.1D, area.getZ() + 3.7D, 0.0F, 0.0F);
+            boolean[] wet = {false};
+            int took = tick(world, 400, () -> {
+                wet[0] |= f.isInWater();
+                return !cube.isEntityAlive();
+            }, f, cube);
+            String where = pads == 0 ? "on mud" : "on lily pads";
+            c.ok(!cube.isEntityAlive() && took <= 20, "a frog next to a small magma cube eats it at once " + where + " (" + took + " ticks)");
+            if (pads == 1) {
+                c.ok(!wet[0], "and stays on its lily pad");
+            }
+            clearItems(world, area.add(3, 0, 3));
+            cube.setDead();
+            f.setDead();
+        }
     }
 
     private void breeding(Check c) {

@@ -286,16 +286,19 @@ public final class FrogAi {
             return this.frog.getPose() != EntityFrog.Pose.CROAKING && EntityFrog.canEat(target);
         }
 
+        /**
+         * 1.19's {@code canPathfindToTarget}: a path (accuracy 0) whose last node is within 1.75 of the target's
+         * block, from wherever the frog is (in the air too: 1.19's frog navigator always paths). 1.12.2 gives no
+         * path when the frog's own node is already the closest, as next to its prey; that is 1.19's one-node path,
+         * measured from the frog's own node.
+         */
         private boolean canPathTo(EntityLivingBase target) {
-            Path path = this.frog.getNavigator().getPathToEntityLiving(target);
-            if (path == null || path.getFinalPathPoint() == null) {
-                return false;
-            }
-            PathPoint end = path.getFinalPathPoint();
-            double dx = end.x + 0.5D - target.posX;
-            double dy = end.y - target.posY;
-            double dz = end.z + 0.5D - target.posZ;
-            return Math.sqrt(dx * dx + dy * dy + dz * dz) < EATING_DISTANCE;
+            Path path = ((EntityFrog.FrogNavigator) this.frog.getNavigator()).pathAnywhere(target);
+            PathPoint end = path == null ? null : path.getFinalPathPoint();
+            BlockPos from = end != null ? new BlockPos(end.x, end.y, end.z)
+                    : new BlockPos(this.frog.posX, this.frog.getEntityBoundingBox().minY + (this.frog.onGround ? 0.5D : 0.0D), this.frog.posZ);
+            BlockPos to = new BlockPos(target.posX, target.getEntityBoundingBox().minY, target.posZ);
+            return Math.sqrt(from.distanceSq(to)) < EATING_DISTANCE;
         }
 
         private void markUnreachable(EntityLivingBase target) {
