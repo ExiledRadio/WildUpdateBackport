@@ -1,5 +1,7 @@
 # 1.3.0
 
+*   Fixed: a frog next to its prey (on a lily pad, or just landed) waited up to 20 seconds before using its tongue. It now eats a small magma cube or slime beside it at once, as in 1.19.
+*   Fixed: a sculk vein placed with /setblock (or by another mod) with no face to cling to showed as a full cube. It now breaks, as a vein with no faces does in 1.19.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
 
