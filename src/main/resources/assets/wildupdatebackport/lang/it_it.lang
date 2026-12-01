@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Abisso oscuro
 config.wildupdatebackport.deepDark.tooltip=L'abisso oscuro e le città antiche.
 config.wildupdatebackport.deepDark.enabled=Attivato
 config.wildupdatebackport.deepDark.enabled.tooltip=L'abisso oscuro e le città antiche si generano nei chunk appena generati.
+config.wildupdatebackport.biomes=Biomi
+config.wildupdatebackport.biomes.tooltip=Quanto spesso vengono generati i biomi di questa mod.
+config.wildupdatebackport.biomes.weights=Pesi
+config.wildupdatebackport.biomes.weights.tooltip=Quanto spesso viene generato ogni bioma, nel formato 'biome=number': 1 è il valore predefinito, 2 lo raddoppia, 0.5 lo dimezza, 0 lo disattiva. Cambiano solo i chunk generati d'ora in poi; i chunk già generati mantengono i loro biomi. mangrove_swamp: 1 è comune quanto la palude. I mondi 1.18 di Caves & Cliffs lo dispongono invece in base al clima della 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Tronco di mangrovia
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Inclinazione direzionale da danno
 config.wildupdatebackport.changes.hurtTilt.tooltip=L'inclinazione della visuale quando si subisce danno mostra da dove è arrivato il colpo, sui server e in giocatore singolo (1.19.4).
 config.wildupdatebackport.changes.foalStats=Statistiche dei puledri
 config.wildupdatebackport.changes.foalStats.tooltip=Salute, velocità e salto dei puledri variano attorno alla media dei genitori (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Le bottiglie d'acqua spengono il fuoco
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Le bottiglie d'acqua da lancio e persistenti spengono creature e giocatori in fiamme (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Colori dell'uovo di orso polare
+config.wildupdatebackport.changes.polarBearEgg.tooltip=I colori dell'uovo generatore di orso polare della 1.19.3.
 config.wildupdatebackport.changes.potionColors=Colori delle pozioni
 config.wildupdatebackport.changes.potionColors.tooltip=I colori degli effetti di pozioni e frecce imbevute della 1.19.4.
 config.wildupdatebackport.changes.potionGlint=Pozioni senza luccichio

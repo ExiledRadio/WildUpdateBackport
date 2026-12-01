@@ -100,3 +100,11 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=La fréquence d'apparition d
 config.wildupdatebackport.goats.spawnWeight=Poids d'apparition
 config.wildupdatebackport.goats.tooltip=Les chèvres et les chèvres hurleuses, lorsque Caves & Cliffs (qui les fournit) n'est pas installé.
 config.wildupdatebackport.goats=Chèvres
+config.wildupdatebackport.biomes=Biomes
+config.wildupdatebackport.biomes.tooltip=La fréquence de génération des biomes de ce mod.
+config.wildupdatebackport.biomes.weights=Poids
+config.wildupdatebackport.biomes.weights.tooltip=La fréquence de génération de chaque biome, sous la forme 'biome=number' : 1 est la valeur par défaut, 2 la double, 0.5 la divise par deux, 0 le désactive. Seuls les chunks générés à partir de maintenant changent ; les chunks déjà générés gardent leurs biomes. mangrove_swamp : 1 est aussi courant que le marais. Les mondes 1.18 de Caves & Cliffs le placent plutôt selon le climat de la 1.19.
+config.wildupdatebackport.changes.waterExtinguishes=Les fioles d'eau éteignent le feu
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Les fioles d'eau jetables et persistantes éteignent les créatures et les joueurs en feu (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Couleurs de l'œuf d'ours polaire
+config.wildupdatebackport.changes.polarBearEgg.tooltip=Les couleurs de l'œuf d'apparition d'ours polaire de la 1.19.3.

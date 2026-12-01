@@ -100,3 +100,11 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=山羊在 spawnBiomes 所列
 config.wildupdatebackport.goats.spawnWeight=生成权重
 config.wildupdatebackport.goats.tooltip=山羊和尖叫山羊，仅在未安装 Caves & Cliffs（山羊归属于它）时。
 config.wildupdatebackport.goats=山羊
+config.wildupdatebackport.biomes=生物群系
+config.wildupdatebackport.biomes.tooltip=本模组的生物群系生成的频率。
+config.wildupdatebackport.biomes.weights=权重
+config.wildupdatebackport.biomes.weights.tooltip=每个生物群系生成的频率，格式为 'biome=number'：1 为默认值，2 加倍，0.5 减半，0 关闭。只有从现在起生成的区块会改变；已生成的区块保留原有的生物群系。mangrove_swamp：1 与沼泽一样常见。Caves & Cliffs 的 1.18 世界改为按 1.19 的气候放置它。
+config.wildupdatebackport.changes.waterExtinguishes=水瓶灭火
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=喷溅型和滞留型水瓶会扑灭着火的生物和玩家（1.19.3）。
+config.wildupdatebackport.changes.polarBearEgg=北极熊刷怪蛋颜色
+config.wildupdatebackport.changes.polarBearEgg.tooltip=1.19.3 的北极熊刷怪蛋颜色。

@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Karanlık Derinlikler
 config.wildupdatebackport.deepDark.tooltip=Karanlık Derinlikler ve Antik Kentler.
 config.wildupdatebackport.deepDark.enabled=Etkin
 config.wildupdatebackport.deepDark.enabled.tooltip=Yeni oluşturulan yığınlarda Karanlık Derinlikler ve Antik Kentler oluşur.
+config.wildupdatebackport.biomes=Biyomlar
+config.wildupdatebackport.biomes.tooltip=Bu modun biyomlarının ne sıklıkla oluştuğu.
+config.wildupdatebackport.biomes.weights=Ağırlıklar
+config.wildupdatebackport.biomes.weights.tooltip=Her biyomun ne sıklıkla oluştuğu, 'biome=number' biçiminde: 1 varsayılandır, 2 iki katına çıkarır, 0.5 yarıya indirir, 0 kapatır. Yalnızca bundan sonra oluşturulan chunk'lar değişir; önceden oluşturulmuş chunk'lar biyomlarını korur. mangrove_swamp: 1, bataklık kadar yaygındır. Caves & Cliffs'in 1.18 dünyaları onu bunun yerine 1.19 iklimine göre yerleştirir.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Mangrov Kütüğü
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Yönlü Hasar Eğimi
 config.wildupdatebackport.changes.hurtTilt.tooltip=Hasar alındığında kameranın eğilmesi, darbenin hangi yönden geldiğini gösterir; sunucularda ve tek oyunculuda (1.19.4).
 config.wildupdatebackport.changes.foalStats=Tay Özellikleri
 config.wildupdatebackport.changes.foalStats.tooltip=Tayların sağlığı, hızı ve zıplaması ebeveynlerinin ortalaması etrafında değişir (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Su şişeleri ateşi söndürür
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Fırlatılabilir ve kalıcı su şişeleri yanan yaratıkları ve oyuncuları söndürür (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Kutup ayısı yumurtası renkleri
+config.wildupdatebackport.changes.polarBearEgg.tooltip=1.19.3'teki kutup ayısı çağırma yumurtasının renkleri.
 config.wildupdatebackport.changes.potionColors=İksir Renkleri
 config.wildupdatebackport.changes.potionColors.tooltip=1.19.4'ün İksir ve İksirli Ok etki renkleri.
 config.wildupdatebackport.changes.potionGlint=İksir Parıltısı Yok

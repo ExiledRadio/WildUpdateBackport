@@ -1,5 +1,7 @@
 # 1.2.1
 
+*   **Fewer mangrove swamps with Biomes O' Plenty**: Biomes O' Plenty copied the mangrove swamp into all four of its hot climates at the swamp's weight, so it took a quarter of the savanna climate and more ground than savannas. It now generates in BoP's hot desert, tropical and hot swamp climates at BoP's swamp weight, and never in its savanna or wasteland climates. Default worlds are unchanged.
+*   **Biome weights**: `biomes.weights` sets how often the mangrove swamp generates (`mangrove_swamp=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.19's climate instead.
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static mangrove there.
 
 Needs Backport Core 1.5.1 or newer.

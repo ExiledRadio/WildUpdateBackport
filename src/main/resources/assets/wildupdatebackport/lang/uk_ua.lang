@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Темні глибини
 config.wildupdatebackport.deepDark.tooltip=Темні глибини та стародавні міста.
 config.wildupdatebackport.deepDark.enabled=Увімкнено
 config.wildupdatebackport.deepDark.enabled.tooltip=У нових чанках з'являються темні глибини та стародавні міста.
+config.wildupdatebackport.biomes=Біоми
+config.wildupdatebackport.biomes.tooltip=Як часто генеруються біоми цього мода.
+config.wildupdatebackport.biomes.weights=Ваги
+config.wildupdatebackport.biomes.weights.tooltip=Як часто генерується кожен біом, у вигляді 'biome=number': 1 — типово, 2 — удвічі частіше, 0.5 — удвічі рідше, 0 — вимкнути. Змінюються лише чанки, згенеровані відтепер; уже згенеровані чанки зберігають свої біоми. mangrove_swamp: 1 — так само часто, як болото. У світах 1.18 з Caves & Cliffs він натомість розміщується за кліматом 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Мангрова колода
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Спрямований нахил в�
 config.wildupdatebackport.changes.hurtTilt.tooltip=Нахил камери під час отримання шкоди показує, звідки прийшов удар, на серверах і в одиночній грі (1.19.4).
 config.wildupdatebackport.changes.foalStats=Характеристики лошат
 config.wildupdatebackport.changes.foalStats.tooltip=Здоров'я, швидкість і стрибок лошат коливаються навколо середнього значення батьків (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Пляшки води гасять вогонь
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Вибухові та туманні пляшки води гасять палаючих мобів і гравців (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Кольори яйця білого ведмедя
+config.wildupdatebackport.changes.polarBearEgg.tooltip=Кольори яйця виклику білого ведмедя з 1.19.3.
 config.wildupdatebackport.changes.potionColors=Кольори зілль
 config.wildupdatebackport.changes.potionColors.tooltip=Кольори ефектів зілль і оброблених стріл із 1.19.4.
 config.wildupdatebackport.changes.potionGlint=Зілля без блиску

@@ -41,7 +41,13 @@ import java.util.List;
  *       Forge's hot band ({@code BiomeType.DESERT}: desert 30, savanna 20, plains 10) at the swamp's weight, 10. Like
  *       1.12.2's swamp it meets the ocean without a beach (patch P9, {@code GenLayerShore}). {@code swamp.enabled}
  *       decides it for each world as it is created or loaded ({@link #applyPlacement}), so turning it off stops new
- *       mangrove swamps without touching chunks already made.</li>
+ *       mangrove swamps without touching chunks already made. {@code biomes.weights} scales the weight (1: 10).</li>
+ *   <li><b>Biomes O' Plenty's terrain</b>: BoP copies every modded hot band entry into all four of its hot climates
+ *       (tropical, savanna, hot desert, wasteland), where its own biomes weigh 1 to 20, so the swamp's 10 made mangrove
+ *       swamps take a quarter of the savanna climate and three times the savannas' area. 1.19's mangrove swamp is
+ *       the swampy lowland of the hot desert and warm columns, so here it is in BoP's hot desert, tropical and hot
+ *       swamp climates only, at the weight BoP gives the swamp (5), and never in its savanna or wasteland climates
+ *       ({@link #bopPlacement}). BoP's default climate map rarely makes the tropical and hot swamp climates.</li>
  *   <li><b>Caves &amp; Cliffs' 1.18 terrain</b>: that terrain chooses its biomes by 1.19's climate parameters itself
  *       and takes a biome a mod registers under the modern name, so its mangrove swamps are this biome (spawns,
  *       colors, frogs). It places 1.19's features there itself, our blocks by name; this biome's own decorator does
@@ -54,8 +60,11 @@ public final class SwampContent {
 
     public static final String NAME = "mangrove_swamp";
 
-    /** Forge's hot band, at the swamp's own weight. */
+    /** Forge's hot band, at the swamp's own weight (scaled by {@code biomes.weights}). */
     public static final int WEIGHT = 10;
+
+    /** Biomes O' Plenty's swamp weight in its hot swamp climate, when its list does not hold the swamp. */
+    static final int BOP_SWAMP_WEIGHT = 5;
 
     /** 1.19's tropical fish in the mangrove swamp: water ambient, 25, groups of 8. */
     public static final int FISH_WEIGHT = 25;
@@ -64,6 +73,7 @@ public final class SwampContent {
     private static BiomeMangroveSwamp biome;
     private static BiomeManager.BiomeEntry entry;
     private static boolean placed;
+    private static boolean loadComplete;
 
     private SwampContent() {
     }
@@ -88,8 +98,25 @@ public final class SwampContent {
         event.getRegistry().register(biome);
         BiomeDictionary.addTypes(biome, BiomeDictionary.Type.WET, BiomeDictionary.Type.SWAMP);
         rtgTerrain(biome, "SWAMP");
-        entry = new BiomeManager.BiomeEntry(biome, WEIGHT);
         applyPlacement();
+    }
+
+    /** {@code biomes.weights}' number for the mangrove swamp. */
+    static double weightFactor() {
+        return com.exiledradio.wildupdatebackport.common.BiomeWeights.get(NAME);
+    }
+
+    /** The hot band weight: the swamp's 10 times {@code biomes.weights}, 0 when the swamp is off. */
+    static int bandWeight() {
+        return enabled() ? scaled(WEIGHT, weightFactor()) : 0;
+    }
+
+    /** {@code base * factor}, rounded, at least 1 unless the factor is 0. */
+    static int scaled(int base, double factor) {
+        if (factor <= 0.0D) {
+            return 0;
+        }
+        return (int) Math.max(1L, Math.min(100000L, Math.round(base * factor)));
     }
 
     /**
@@ -100,13 +127,81 @@ public final class SwampContent {
         if (biome == null) {
             return;
         }
-        boolean want = enabled();
-        if (want && !placed) {
-            BiomeManager.addBiome(BiomeManager.BiomeType.DESERT, entry);
-            placed = true;
-        } else if (!want && placed) {
+        int weight = bandWeight();
+        if (placed && (weight == 0 || entry.itemWeight != weight)) {
             BiomeManager.removeBiome(BiomeManager.BiomeType.DESERT, entry);
             placed = false;
+        }
+        if (weight > 0 && !placed) {
+            entry = new BiomeManager.BiomeEntry(biome, weight);
+            BiomeManager.addBiome(BiomeManager.BiomeType.DESERT, entry);
+            placed = true;
+        }
+        if (loadComplete) {
+            bopPlacement();
+        }
+    }
+
+    /** Load complete: every mod's post-init has run, Biomes O' Plenty's copy of the hot band included. */
+    public static void loadComplete() {
+        loadComplete = true;
+        applyPlacement();
+    }
+
+    // --- Biomes O' Plenty -----------------------------------------------------------------------
+
+    private static final String BOP_CLIMATES = "biomesoplenty.api.enums.BOPClimates";
+    /** BoP's climates the mangrove swamp goes in: hot desert, tropical, hot swamp. */
+    static final java.util.Set<String> BOP_HOME = new java.util.HashSet<String>(java.util.Arrays.asList("HOT_DESERT", "TROPICAL", "HOT_SWAMP"));
+
+    /**
+     * Takes the mangrove swamp out of every Biomes O' Plenty climate (its post-init copied the hot band entry into the
+     * four hot ones) and puts it in {@link #BOP_HOME} at the swamp's weight in the hot swamp climate times
+     * {@code biomes.weights}.
+     * Reached by name; without BoP nothing happens.
+     */
+    @SuppressWarnings("unchecked")
+    static void bopPlacement() {
+        Class<?> climates;
+        try {
+            climates = Class.forName(BOP_CLIMATES);
+        } catch (ClassNotFoundException | LinkageError e) {
+            return;
+        }
+        try {
+            java.lang.reflect.Field land = climates.getDeclaredField("landBiomes");
+            java.lang.reflect.Field total = climates.getDeclaredField("totalBiomesWeight");
+            land.setAccessible(true);
+            total.setAccessible(true);
+            Class<?> entryClass = Class.forName(BOP_CLIMATES + "$WeightedBiomeEntry");
+            java.lang.reflect.Field entryWeight = entryClass.getField("weight");
+            java.lang.reflect.Field entryBiome = entryClass.getField("biome");
+            int swampWeight = BOP_SWAMP_WEIGHT;
+            for (Object climate : climates.getEnumConstants()) {
+                List<Object> list = (List<Object>) land.get(climate);
+                boolean isHotSwamp = "HOT_SWAMP".equals(((Enum<?>) climate).name());
+                for (java.util.Iterator<Object> it = list.iterator(); it.hasNext(); ) {
+                    Object e = it.next();
+                    Object b = entryBiome.get(e);
+                    if (b == biome) {
+                        it.remove();
+                        total.setInt(climate, total.getInt(climate) - entryWeight.getInt(e));
+                    } else if (isHotSwamp && b == net.minecraft.init.Biomes.SWAMPLAND) {
+                        swampWeight = entryWeight.getInt(e);
+                    }
+                }
+            }
+            int weight = enabled() ? scaled(swampWeight, weightFactor()) : 0;
+            if (weight > 0) {
+                Method add = climates.getMethod("addBiome", int.class, Biome.class);
+                for (Object climate : climates.getEnumConstants()) {
+                    if (BOP_HOME.contains(((Enum<?>) climate).name())) {
+                        add.invoke(climate, weight, biome);
+                    }
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            WildUpdateBackport.LOGGER.warn("Could not place the mangrove swamp in Biomes O' Plenty's climates", e);
         }
     }
 

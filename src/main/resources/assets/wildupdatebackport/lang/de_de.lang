@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Tiefes Dunkel
 config.wildupdatebackport.deepDark.tooltip=Das Tiefe Dunkel und antike Stätten.
 config.wildupdatebackport.deepDark.enabled=Aktiviert
 config.wildupdatebackport.deepDark.enabled.tooltip=Das Tiefe Dunkel und antike Stätten entstehen in neu generierten Chunks.
+config.wildupdatebackport.biomes=Biome
+config.wildupdatebackport.biomes.tooltip=Wie oft die Biome dieses Mods generiert werden.
+config.wildupdatebackport.biomes.weights=Gewichtung
+config.wildupdatebackport.biomes.weights.tooltip=Wie oft jedes Biom generiert wird, als 'biome=number': 1 ist der Standard, 2 verdoppelt es, 0.5 halbiert es, 0 schaltet es ab. Nur ab jetzt generierte Chunks ändern sich; bereits generierte Chunks behalten ihre Biome. mangrove_swamp: 1 ist so häufig wie der Sumpf. Die 1.18-Welten von Caves & Cliffs platzieren es stattdessen nach dem Klima von 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Mangrovenstamm
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Gerichtetes Schadenskippen
 config.wildupdatebackport.changes.hurtTilt.tooltip=Das Kippen der Kamera bei Schaden zeigt, aus welcher Richtung ein Treffer kam, auf Servern und im Einzelspielermodus (1.19.4).
 config.wildupdatebackport.changes.foalStats=Fohlenwerte
 config.wildupdatebackport.changes.foalStats.tooltip=Gesundheit, Geschwindigkeit und Sprungkraft von Fohlen schwanken um den Durchschnitt ihrer Eltern (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Wasserflaschen löschen Feuer
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Wurf- und Verweilwasserflaschen löschen brennende Kreaturen und Spieler (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Eisbär-Ei-Farben
+config.wildupdatebackport.changes.polarBearEgg.tooltip=Die Farben des Eisbär-Spawn-Eis aus 1.19.3.
 config.wildupdatebackport.changes.potionColors=Trankfarben
 config.wildupdatebackport.changes.potionColors.tooltip=Die Effektfarben von Tränken und getränkten Pfeilen aus 1.19.4.
 config.wildupdatebackport.changes.potionGlint=Kein Trankschimmer

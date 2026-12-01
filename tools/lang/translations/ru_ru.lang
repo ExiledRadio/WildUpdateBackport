@@ -100,3 +100,11 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=Как часто козы �
 config.wildupdatebackport.goats.spawnWeight=Вес появления
 config.wildupdatebackport.goats.tooltip=Козы и кричащие козы, если «Caves & Cliffs» (к которому они относятся) не установлен.
 config.wildupdatebackport.goats=Козы
+config.wildupdatebackport.biomes=Биомы
+config.wildupdatebackport.biomes.tooltip=Как часто генерируются биомы этого мода.
+config.wildupdatebackport.biomes.weights=Веса
+config.wildupdatebackport.biomes.weights.tooltip=Как часто генерируется каждый биом, в виде 'biome=number': 1 — по умолчанию, 2 — вдвое чаще, 0.5 — вдвое реже, 0 — отключить. Меняются только чанки, сгенерированные с этого момента; уже сгенерированные чанки сохраняют свои биомы. mangrove_swamp: 1 — так же часто, как болото. В мирах 1.18 из Caves & Cliffs он вместо этого размещается по климату 1.19.
+config.wildupdatebackport.changes.waterExtinguishes=Бутылки воды тушат огонь
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Взрывные и туманные бутылки воды тушат горящих мобов и игроков (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Цвета яйца белого медведя
+config.wildupdatebackport.changes.polarBearEgg.tooltip=Цвета яйца призыва белого медведя из 1.19.3.

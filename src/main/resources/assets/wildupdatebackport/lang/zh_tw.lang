@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=深淵
 config.wildupdatebackport.deepDark.tooltip=深淵與遠古城市。
 config.wildupdatebackport.deepDark.enabled=啟用
 config.wildupdatebackport.deepDark.enabled.tooltip=深淵與遠古城市會在新生成的區塊中生成。
+config.wildupdatebackport.biomes=生態域
+config.wildupdatebackport.biomes.tooltip=本模組的生態域生成的頻率。
+config.wildupdatebackport.biomes.weights=權重
+config.wildupdatebackport.biomes.weights.tooltip=每個生態域生成的頻率，格式為 'biome=number'：1 為預設值，2 加倍，0.5 減半，0 關閉。只有從現在起生成的區塊會改變；已生成的區塊保留原有的生態域。mangrove_swamp：1 與沼澤一樣常見。Caves & Cliffs 的 1.18 世界改為依 1.19 的氣候放置它。
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=紅樹林木原木
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=方向性受傷傾斜
 config.wildupdatebackport.changes.hurtTilt.tooltip=受傷時鏡頭的傾斜會顯示攻擊來自哪個方向，在伺服器和單人遊戲中皆有效（1.19.4）。
 config.wildupdatebackport.changes.foalStats=小馬屬性
 config.wildupdatebackport.changes.foalStats.tooltip=小馬的生命值、速度與跳躍力會在雙親平均值附近浮動（1.19.4）。
+config.wildupdatebackport.changes.waterExtinguishes=水瓶滅火
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=飛濺型和滯留型水瓶會撲滅著火的生物和玩家（1.19.3）。
+config.wildupdatebackport.changes.polarBearEgg=北極熊生怪蛋顏色
+config.wildupdatebackport.changes.polarBearEgg.tooltip=1.19.3 的北極熊生怪蛋顏色。
 config.wildupdatebackport.changes.potionColors=藥水顏色
 config.wildupdatebackport.changes.potionColors.tooltip=1.19.4 中藥水與藥水箭的效果顏色。
 config.wildupdatebackport.changes.potionGlint=藥水無光效

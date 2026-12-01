@@ -48,6 +48,10 @@ config.wildupdatebackport.deepDark=Mroczna głębia
 config.wildupdatebackport.deepDark.tooltip=Mroczna głębia i pradawne miasta.
 config.wildupdatebackport.deepDark.enabled=Włączone
 config.wildupdatebackport.deepDark.enabled.tooltip=W nowo wygenerowanych chunkach generują się mroczna głębia i pradawne miasta.
+config.wildupdatebackport.biomes=Biomy
+config.wildupdatebackport.biomes.tooltip=Jak często generują się biomy tego moda.
+config.wildupdatebackport.biomes.weights=Wagi
+config.wildupdatebackport.biomes.weights.tooltip=Jak często generuje się każdy biom, w postaci 'biome=number': 1 to wartość domyślna, 2 ją podwaja, 0.5 zmniejsza o połowę, 0 wyłącza biom. Zmieniają się tylko chunki wygenerowane od teraz; już wygenerowane chunki zachowują swoje biomy. mangrove_swamp: 1 to tak samo często jak bagno. Światy 1.18 z Caves & Cliffs rozmieszczają go zamiast tego według klimatu z 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Namorzynowy pień
@@ -222,6 +226,10 @@ config.wildupdatebackport.changes.hurtTilt=Kierunkowe przechylenie od obrażeń
 config.wildupdatebackport.changes.hurtTilt.tooltip=Przechylenie kamery przy obrażeniach pokazuje, z której strony przyszło uderzenie, na serwerach i w trybie jednoosobowym (1.19.4).
 config.wildupdatebackport.changes.foalStats=Statystyki źrebiąt
 config.wildupdatebackport.changes.foalStats.tooltip=Zdrowie, szybkość i skok źrebiąt wahają się wokół średniej ich rodziców (1.19.4).
+config.wildupdatebackport.changes.waterExtinguishes=Butelki wody gaszą ogień
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Miotane i trwałe butelki wody gaszą płonące moby i graczy (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Kolory jaja niedźwiedzia polarnego
+config.wildupdatebackport.changes.polarBearEgg.tooltip=Kolory jaja przywołującego niedźwiedzia polarnego z 1.19.3.
 config.wildupdatebackport.changes.potionColors=Kolory mikstur
 config.wildupdatebackport.changes.potionColors.tooltip=Kolory efektów mikstur i strzał z miksturą z 1.19.4.
 config.wildupdatebackport.changes.potionGlint=Bez poświaty mikstur

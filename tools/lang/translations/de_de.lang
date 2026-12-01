@@ -100,3 +100,11 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=Wie oft Ziegen in den Biomen
 config.wildupdatebackport.goats.spawnWeight=Spawn-Gewichtung
 config.wildupdatebackport.goats.tooltip=Ziegen und schreiende Ziegen, wenn Caves & Cliffs (dem sie gehören) nicht installiert ist.
 config.wildupdatebackport.goats=Ziegen
+config.wildupdatebackport.biomes=Biome
+config.wildupdatebackport.biomes.tooltip=Wie oft die Biome dieses Mods generiert werden.
+config.wildupdatebackport.biomes.weights=Gewichtung
+config.wildupdatebackport.biomes.weights.tooltip=Wie oft jedes Biom generiert wird, als 'biome=number': 1 ist der Standard, 2 verdoppelt es, 0.5 halbiert es, 0 schaltet es ab. Nur ab jetzt generierte Chunks ändern sich; bereits generierte Chunks behalten ihre Biome. mangrove_swamp: 1 ist so häufig wie der Sumpf. Die 1.18-Welten von Caves & Cliffs platzieren es stattdessen nach dem Klima von 1.19.
+config.wildupdatebackport.changes.waterExtinguishes=Wasserflaschen löschen Feuer
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=Wurf- und Verweilwasserflaschen löschen brennende Kreaturen und Spieler (1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=Eisbär-Ei-Farben
+config.wildupdatebackport.changes.polarBearEgg.tooltip=Die Farben des Eisbär-Spawn-Eis aus 1.19.3.

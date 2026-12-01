@@ -100,3 +100,11 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=spawnBiomes의 생물 군계
 config.wildupdatebackport.goats.spawnWeight=생성 가중치
 config.wildupdatebackport.goats.tooltip=염소와 비명 지르는 염소. Caves & Cliffs(염소를 담당하는 모드)가 설치되지 않았을 때.
 config.wildupdatebackport.goats=염소
+config.wildupdatebackport.biomes=생물 군계
+config.wildupdatebackport.biomes.tooltip=이 모드의 생물 군계가 생성되는 빈도입니다.
+config.wildupdatebackport.biomes.weights=가중치
+config.wildupdatebackport.biomes.weights.tooltip=각 생물 군계가 생성되는 빈도를 'biome=number' 형식으로 지정합니다. 1이 기본값이고, 2는 두 배, 0.5는 절반, 0은 끕니다. 지금부터 생성되는 청크만 바뀌며, 이미 생성된 청크는 생물 군계를 그대로 유지합니다. mangrove_swamp: 1이면 늪과 같은 빈도입니다. Caves & Cliffs의 1.18 세계에서는 대신 1.19의 기후에 따라 배치됩니다.
+config.wildupdatebackport.changes.waterExtinguishes=물병이 불을 끔
+config.wildupdatebackport.changes.waterExtinguishes.tooltip=투척용 및 잔류형 물병이 불타는 몹과 플레이어의 불을 끕니다(1.19.3).
+config.wildupdatebackport.changes.polarBearEgg=북극곰 알 색상
+config.wildupdatebackport.changes.polarBearEgg.tooltip=1.19.3의 북극곰 생성 알 색상입니다.

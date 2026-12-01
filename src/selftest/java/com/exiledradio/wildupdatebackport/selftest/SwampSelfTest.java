@@ -170,6 +170,19 @@ public final class SwampSelfTest implements SelfTest {
         ModConfig.swamp.enabled = true;
         SwampContent.applyPlacement();
         c.eq(10, weight(biome), "and on puts it back");
+        String[] saved = ModConfig.biomes.weights;
+        ModConfig.biomes.weights = new String[] {"mangrove_swamp=2.5"};
+        SwampContent.applyPlacement();
+        c.eq(25, weight(biome), "biomes.weights mangrove_swamp=2.5 makes it 25");
+        ModConfig.biomes.weights = new String[] {"wildupdatebackport:mangrove_swamp=0"};
+        SwampContent.applyPlacement();
+        c.eq(-1, weight(biome), "and 0 takes it out");
+        ModConfig.biomes.weights = new String[] {"mangrove_swamp=oops"};
+        SwampContent.applyPlacement();
+        c.eq(10, weight(biome), "an unreadable number is 1");
+        ModConfig.biomes.weights = saved;
+        SwampContent.applyPlacement();
+        c.eq(10, weight(biome), "the default is the swamp's 10");
         for (BiomeManager.BiomeType t : new BiomeManager.BiomeType[] {BiomeManager.BiomeType.WARM, BiomeManager.BiomeType.COOL,
                 BiomeManager.BiomeType.ICY}) {
             c.eq(-1, weightIn(t, biome), "not in the " + t + " band");

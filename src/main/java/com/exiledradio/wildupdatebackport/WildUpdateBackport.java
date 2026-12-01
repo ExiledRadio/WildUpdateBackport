@@ -91,6 +91,11 @@ public final class WildUpdateBackport {
     }
 
     @Mod.EventHandler
+    public void loadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent event) {
+        com.exiledradio.wildupdatebackport.swamp.SwampContent.loadComplete();
+    }
+
+    @Mod.EventHandler
     public void serverAboutToStart(net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent event) {
         com.exiledradio.wildupdatebackport.swamp.SwampContent.applyPlacement();
     }
