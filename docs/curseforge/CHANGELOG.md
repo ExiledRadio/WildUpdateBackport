@@ -1,3 +1,9 @@
+# 1.3.0
+
+*   For mod authors: the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.2.1
 
 *   **Fewer mangrove swamps with Biomes O' Plenty**: Biomes O' Plenty copied the mangrove swamp into all four of its hot climates at the swamp's weight, so it took a quarter of the savanna climate and more ground than savannas. It now generates in BoP's hot desert, tropical and hot swamp climates at BoP's swamp weight, and never in its savanna or wasteland climates. Default worlds are unchanged.
