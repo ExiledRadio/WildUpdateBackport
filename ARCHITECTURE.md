@@ -21,7 +21,8 @@ Other top-level classes:
 
 - `PatchCheck` (root): release-jar check; with `-Dwildupdatebackport.loadPatched=true` loads every class the coremod
   patches. Run by `tools/release/boot-server.sh`.
-- `common/BiomeWeights`: the `biomes.weights` setting.
+- `WildUpdateBackport.BIOME_WEIGHTS`: registers this mod's biomes with Backport Core's one `biomes.weights` list and reads
+  them (Core 1.6.0 `worldgen.BiomeWeights`, set on Core's Biome Weights page).
 - `common/Compat`: soft integrations by reflection; composting through Village & Pillage's composter.
 - `common/Guard`: catches errors in our worldgen hooks so other mods' generators carry on.
 - `common/ModBuilding`: stairs, slabs and walls shared by every stream.

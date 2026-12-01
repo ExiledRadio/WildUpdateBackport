@@ -1,5 +1,6 @@
 # 1.3.0
 
+*   **Biome weights moved to Backport Core 1.6.0**: how often the mangrove swamp generates is now set on the settings screen's Biome Weights page, or in `config/backportcore.cfg` under `biomes.weights` as `wildupdatebackport:mangrove_swamp`. This mod's own `biomes.weights` is gone: the first start with this version copies your values across, then removes the old key.
 *   Fixed: a frog next to its prey (on a lily pad, or just landed) waited up to 20 seconds before using its tongue. It now eats a small magma cube or slime beside it at once, as in 1.19.
 *   Fixed: a sculk vein placed with /setblock (or by another mod) with no face to cling to showed as a full cube. It now breaks, as a vein with no faces does in 1.19.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
