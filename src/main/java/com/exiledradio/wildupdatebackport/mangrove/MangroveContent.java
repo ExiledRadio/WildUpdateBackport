@@ -3,7 +3,6 @@ package com.exiledradio.wildupdatebackport.mangrove;
 import com.exiledradio.backportcore.trade.TradeRegistry;
 import com.exiledradio.wildupdatebackport.ModConfig;
 import com.exiledradio.wildupdatebackport.WildUpdateBackport;
-import com.exiledradio.wildupdatebackport.common.Compat;
 import com.exiledradio.wildupdatebackport.common.Content;
 import com.exiledradio.wildupdatebackport.common.Owners;
 import com.exiledradio.wildupdatebackport.common.VanillaRecipes;
@@ -270,9 +269,9 @@ public final class MangroveContent {
         OreDictionary.registerOre("treeLeaves", leaves);
         OreDictionary.registerOre("treeSapling", propagule);
 
-        Compat.compost(0.3F, Item.getItemFromBlock(leaves));
-        Compat.compost(0.3F, Item.getItemFromBlock(propagule));
-        Compat.compost(0.3F, Item.getItemFromBlock(roots));
+        Content.COMPOST.add(0.3F, Item.getItemFromBlock(leaves));
+        Content.COMPOST.add(0.3F, Item.getItemFromBlock(propagule));
+        Content.COMPOST.add(0.3F, Item.getItemFromBlock(roots));
     }
 
     @SubscribeEvent

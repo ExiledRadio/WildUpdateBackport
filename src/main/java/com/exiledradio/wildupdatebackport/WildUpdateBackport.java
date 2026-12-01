@@ -1,5 +1,7 @@
 package com.exiledradio.wildupdatebackport;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
+import com.exiledradio.wildupdatebackport.common.Content;
 import com.exiledradio.wildupdatebackport.network.NetworkHandler;
 
 import net.minecraftforge.fml.common.Mod;
@@ -43,6 +45,12 @@ public final class WildUpdateBackport {
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
+    /**
+     * {@code biomes.weights}: how often each of this mod's biomes generates. The reader is Backport Core's
+     * {@link BiomeWeights} (Core 1.6.0); the setting stays in this mod's config.
+     */
+    public static final BiomeWeights BIOME_WEIGHTS = new BiomeWeights(() -> ModConfig.biomes.weights, LOGGER);
+
     @Mod.Instance(MOD_ID)
     public static WildUpdateBackport instance;
 
@@ -74,7 +82,7 @@ public final class WildUpdateBackport {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        com.exiledradio.wildupdatebackport.common.Compat.init();
+        Content.COMPOST.handOver();
         com.exiledradio.wildupdatebackport.mangrove.MangroveContent.init();
         com.exiledradio.wildupdatebackport.mud.MudContent.init();
         com.exiledradio.wildupdatebackport.frog.FrogContent.init();

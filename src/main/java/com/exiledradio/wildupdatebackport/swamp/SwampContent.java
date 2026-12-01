@@ -103,7 +103,7 @@ public final class SwampContent {
 
     /** {@code biomes.weights}' number for the mangrove swamp. */
     static double weightFactor() {
-        return com.exiledradio.wildupdatebackport.common.BiomeWeights.get(NAME);
+        return WildUpdateBackport.BIOME_WEIGHTS.get(NAME);
     }
 
     /** The hot band weight: the swamp's 10 times {@code biomes.weights}, 0 when the swamp is off. */
