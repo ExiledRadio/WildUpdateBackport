@@ -74,12 +74,15 @@ public final class DeepDarkFeatures implements IWorldGenerator {
             if (DeepDark.flat(world.getBiomeProvider().getBiome(new BlockPos(x0 + 8, 0, z0 + 8), null))) {
                 pending.features(chunkX, chunkZ);
             }
-        } else if (DeepDark.modern(world) || DeepDark.highGround(world.getBiomeProvider().getBiome(new BlockPos(x0 + 8, 0, z0 + 8), null))
-                || DeepDark.highGround(world.getBiomeProvider().getBiome(new BlockPos(x0, 0, z0), null))
-                || DeepDark.highGround(world.getBiomeProvider().getBiome(new BlockPos(x0 + 15, 0, z0 + 15), null))) {
+        } else if (DeepDark.modern(world) || column(world, x0 + 8, z0 + 8) || column(world, x0, z0) || column(world, x0 + 15, z0 + 15)) {
             pending.features(chunkX, chunkZ);
         }
         pending.runReady(world, chunkX, chunkZ, DeepDarkFeatures::decorate);
+    }
+
+    /** @return whether the deep dark is under this column of a 1.12 map ({@link DeepDark#column}) */
+    private static boolean column(World world, int x, int z) {
+        return DeepDark.column(world, x, z, world.getBiomeProvider().getBiome(new BlockPos(x, 0, z), null));
     }
 
     /** A populate area's deep dark decoration, its chunks all generated: the city's patches, then the features. */

@@ -68,6 +68,69 @@ public final class DeepDarkSelfTest implements SelfTest {
         oracle(c);
         loot(c);
         world(c);
+        weights(c);
+    }
+
+    // ---- Backport Core's biomes.weights line wildupdatebackport:deep_dark on a 1.12 map
+
+    private void weights(Check c) {
+        c.ok(com.exiledradio.backportcore.worldgen.BiomeWeights.registered("wildupdatebackport", "deep_dark") != null,
+                "deep_dark is on Core's Biome Weights page");
+        c.eq(1.0D, com.exiledradio.backportcore.worldgen.BiomeWeights.defaultWeight("wildupdatebackport", "deep_dark"), "deep_dark default weight");
+        net.minecraft.world.biome.BiomeProvider p = c.world.getBiomeProvider();
+        long seed = c.world.getSeed();
+        int cells = 0, land = 0, high = 0, same = 0, zero = 0, half = 0, twice = 0, notSubset = 0, notSuperset = 0, wet = 0;
+        for (int x = -8192; x < 8192; x += 64) {
+            for (int z = -8192; z < 8192; z += 64) {
+                net.minecraft.world.biome.Biome b = p.getBiome(new BlockPos(x, 64, z), null);
+                cells++;
+                boolean h = DeepDark.highGround(b);
+                boolean isLand = b != null && !net.minecraftforge.common.BiomeDictionary.hasType(b, net.minecraftforge.common.BiomeDictionary.Type.OCEAN)
+                        && !net.minecraftforge.common.BiomeDictionary.hasType(b, net.minecraftforge.common.BiomeDictionary.Type.RIVER)
+                        && !net.minecraftforge.common.BiomeDictionary.hasType(b, net.minecraftforge.common.BiomeDictionary.Type.BEACH);
+                land += isLand ? 1 : 0;
+                high += h ? 1 : 0;
+                same += DeepDark.column(seed, x, z, b, 1.0D) == h ? 1 : 0;
+                zero += DeepDark.column(seed, x, z, b, 0.0D) ? 1 : 0;
+                boolean hh = DeepDark.column(seed, x, z, b, 0.5D);
+                boolean tt = DeepDark.column(seed, x, z, b, 2.0D);
+                half += hh ? 1 : 0;
+                notSubset += hh && !h ? 1 : 0;
+                twice += tt ? 1 : 0;
+                notSuperset += h && !tt ? 1 : 0;
+                wet += !isLand && (hh || tt) ? 1 : 0;
+            }
+        }
+        com.exiledradio.wildupdatebackport.WildUpdateBackport.LOGGER.info(
+                "SELFTEST deep_dark weights over {} columns: land {} high ground {} ({}% of land), w0.5 {} w2 {}", cells, land, high,
+                String.format("%.1f", 100.0D * high / Math.max(1, land)), half, twice);
+        c.eq(cells, same, "deep_dark weight 1: exactly the high ground");
+        c.eq(0, zero, "deep_dark weight 0: nowhere");
+        c.eq(0, notSubset, "deep_dark weight 0.5: only under high ground");
+        c.ok(half > high * 0.3 && half < high * 0.7, "deep_dark weight 0.5: about half (" + half + " of " + high + ")");
+        c.eq(0, notSuperset, "deep_dark weight 2: under all the high ground");
+        c.ok(twice > high * 1.5 && twice < high * 2.7, "deep_dark weight 2: about twice (" + twice + " of " + high + ")");
+        c.eq(0, wet, "deep_dark: never under ocean, river or beach at any weight");
+        c.ok(high > land / 6 && high < land / 2, "high ground is about a quarter of the land (DeepDark.CHANCE 4): " + high + " of " + land);
+        String[] saved = com.exiledradio.backportcore.CoreConfig.biomes.weights;
+        try {
+            BlockPos at = null;
+            for (int x = -8192; x < 8192 && at == null; x += 64) {
+                for (int z = -8192; z < 8192; z += 64) {
+                    if (DeepDark.highGround(p.getBiome(new BlockPos(x, 64, z), null))) {
+                        at = new BlockPos(x, DeepDark.MIN_Y_119 + DeepDark.shift(c.world) + 5, z);
+                        break;
+                    }
+                }
+            }
+            c.ok(at != null && DeepDark.at(c.world, at), "deep_dark under high ground at weight 1");
+            com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {"wildupdatebackport:deep_dark=0"};
+            c.ok(at != null && !DeepDark.at(c.world, at), "Core's line wildupdatebackport:deep_dark=0 turns it off");
+            com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {"othermod:deep_dark=0"};
+            c.ok(at != null && DeepDark.at(c.world, at), "another mod's deep_dark line leaves it");
+        } finally {
+            com.exiledradio.backportcore.CoreConfig.biomes.weights = saved;
+        }
     }
 
     // ---- P19 and P20: no springs or lakes near a city

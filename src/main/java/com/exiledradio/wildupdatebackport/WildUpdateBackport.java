@@ -50,7 +50,8 @@ public final class WildUpdateBackport {
      * (Core 1.6.0), set on Core's Biome Weights page. Core read this mod's own list, from before, across once.
      */
     public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
-            .register("mangrove_swamp", 1.0D, "wildupdatebackport:mangrove_propagule");
+            .register("mangrove_swamp", 1.0D, "wildupdatebackport:mangrove_propagule")
+            .register("deep_dark", 1.0D, "wildupdatebackport:sculk_catalyst");
 
     @Mod.Instance(MOD_ID)
     public static WildUpdateBackport instance;
