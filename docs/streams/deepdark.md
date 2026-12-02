@@ -51,6 +51,10 @@ Values are from 1.19.2's `Blocks.REINFORCED_DEEPSLATE`:
   - in: base height 0.45 or more, or Forge's `HILLS` or `MOUNTAIN`;
   - out: oceans, rivers and beaches;
   - heights: 1.19's -58 to -19, moved up 59 to y 1-40.
+  - weight: Backport Core's `wildupdatebackport:deep_dark` line (Core 1.6.0's Biome Weights page) scales it with
+    `BiomeWeights.hit` over 128-block cells (`DeepDark.column`): 1 is the rule above, 0 none, below 1 only some
+    cells' high ground, above 1 all high ground and some cells' other land (never oceans, rivers or beaches). 1.18
+    terrain places it by the climate, where the weight does nothing.
 - `DeepDark.shift(world)` is 0 where the world starts below 0, else 59. The minimum comes from `DeepDark.minY`, which
   asks `WorldHeights.minY` inside `WorldHeights.enterFullHeight()` and keeps the answer per world. Farmer's Future
   Delight answers 0 inside the legacy scope it populates in and -64 outside it. Asking from the populate step put its

@@ -1,7 +1,9 @@
 package com.exiledradio.wildupdatebackport.deepdark;
 
 import com.exiledradio.backportcore.terrain.WorldHeights;
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
 import com.exiledradio.backportcore.worldgen.FlatWorlds;
+import com.exiledradio.wildupdatebackport.WildUpdateBackport;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -20,7 +22,10 @@ import java.lang.reflect.Method;
  *       mountains' and high ground's erosion levels 0 and 1, {@code OverworldBiomeBuilder}). 1.12.2 has no erosion,
  *       so the high ground stands in: a column whose 1.12 biome is a hills, mountain or plateau biome (Forge's
  *       {@code HILLS} or {@code MOUNTAIN}, or a base height of 0.45 and up), never an ocean, river or
- *       beach. Heights are 1.19's moved up by {@link #shift} (59 in a 0-255 world): y 1 to 40, 1.19's -58 to -19.</li>
+ *       beach. Heights are 1.19's moved up by {@link #shift} (59 in a 0-255 world): y 1 to 40, 1.19's -58 to -19.
+ *       Backport Core's {@code biomes.weights} line {@code wildupdatebackport:deep_dark} scales it ({@link #column}):
+ *       1 is exactly the high ground; below 1 a subset of it, above 1 more land too, decided per cell of 128 blocks;
+ *       0 none.</li>
  *   <li><b>Superflat</b>: as today's, the preset's one biome everywhere, so the deep dark only where that biome is
  *       the deep dark ({@link #flat}), at any height.</li>
  * </ul>
@@ -213,7 +218,51 @@ public final class DeepDark {
             return flat(world.getBiomeProvider().getBiome(pos, null));
         }
         int y119 = pos.getY() - shift(world);
-        return y119 >= MIN_Y_119 && y119 <= MAX_Y_119 && highGround(world.getBiomeProvider().getBiome(pos, null));
+        return y119 >= MIN_Y_119 && y119 <= MAX_Y_119 && column(world, pos.getX(), pos.getZ(), world.getBiomeProvider().getBiome(pos, null));
+    }
+
+    /**
+     * About one land column in this many is high ground on 1.12's Default map (16% of the map, 59% of it land): the
+     * deep dark's share for {@link BiomeWeights#hit} when its weight is not 1.
+     */
+    static final int CHANCE = 4;
+    /** With a weight other than 1, cells of 2^this blocks (8 chunks) gain or lose the deep dark together. */
+    static final int CELL_BITS = 7;
+
+    /** @return whether a column of a 1.12 map has the deep dark under it, by its biome and the deep dark's weight */
+    public static boolean column(World world, int x, int z, @Nullable Biome biome) {
+        return column(world.getSeed(), x, z, biome, WildUpdateBackport.BIOME_WEIGHTS.get("deep_dark"));
+    }
+
+    /**
+     * {@link #column} at a given weight: at 1 exactly {@link #highGround}; 0 never; below 1 high ground in a share
+     * {@code weight} of the cells; above 1 high ground and, in some cells, other land (never ocean, river or beach).
+     */
+    public static boolean column(long seed, int x, int z, @Nullable Biome biome, double weight) {
+        boolean high = highGround(biome);
+        if (weight == 1.0D) {
+            return high;
+        }
+        if (!(weight > 0.0D) || !land(biome)) {
+            return false;
+        }
+        return BiomeWeights.hit(high, CHANCE, weight, BiomeWeights.unit(cellHash(seed, x >> CELL_BITS, z >> CELL_BITS)));
+    }
+
+    /** A cell's own number for the world seed (SplitMix64's finalizer over the seed and the cell). */
+    static long cellHash(long seed, int cellX, int cellZ) {
+        long h = seed ^ 0x6A09E667F3BCC909L;
+        h += (long) cellX * 0x9E3779B97F4A7C15L;
+        h ^= (long) cellZ * 0xC2B2AE3D27D4EB4FL;
+        h = (h ^ (h >>> 30)) * 0xBF58476D1CE4E5B9L;
+        h = (h ^ (h >>> 27)) * 0x94D049BB133111EBL;
+        return h ^ (h >>> 31);
+    }
+
+    /** @return false for ocean, river and beach biomes (and none): the deep dark is never under them */
+    static boolean land(@Nullable Biome biome) {
+        return biome != null && !BiomeDictionary.hasType(biome, BiomeDictionary.Type.OCEAN)
+                && !BiomeDictionary.hasType(biome, BiomeDictionary.Type.RIVER) && !BiomeDictionary.hasType(biome, BiomeDictionary.Type.BEACH);
     }
 
     /** @return whether a superflat world's biome is the deep dark: only the deep dark biome itself */
@@ -222,12 +271,8 @@ public final class DeepDark {
     }
 
     /** The stand-in for 1.19's low erosion in a 1.12 biome map. */
-    static boolean highGround(@Nullable Biome biome) {
-        if (biome == null) {
-            return false;
-        }
-        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.OCEAN) || BiomeDictionary.hasType(biome, BiomeDictionary.Type.RIVER)
-                || BiomeDictionary.hasType(biome, BiomeDictionary.Type.BEACH)) {
+    public static boolean highGround(@Nullable Biome biome) {
+        if (!land(biome)) {
             return false;
         }
         return biome.getBaseHeight() >= 0.45F || BiomeDictionary.hasType(biome, BiomeDictionary.Type.HILLS)
