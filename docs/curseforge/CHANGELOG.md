@@ -3,6 +3,7 @@
 *   **Biome weights moved to Backport Core 1.6.0**: how often the mangrove swamp generates is now set on the settings screen's Biome Weights page, or in `config/backportcore.cfg` under `biomes.weights` as `wildupdatebackport:mangrove_swamp`. This mod's own `biomes.weights` is gone: the first start with this version copies your values across, then removes the old key.
 *   Fixed: a frog next to its prey (on a lily pad, or just landed) waited up to 20 seconds before using its tongue. It now eats a small magma cube or slime beside it at once, as in 1.19.
 *   Fixed: a sculk vein placed with /setblock (or by another mod) with no face to cling to showed as a full cube. It now breaks, as a vein with no faces does in 1.19.
+*   Fixed: with Damage Indicators, the warden's portrait was black except its ribs (no pale bone on its arms, no glowing spots), and after looking at a warden the blocks in the hotbar drew flat, without their shaded sides. The warden's glowing layers and the allay's translucent body now draw the same in another mod's HUD as in the world, and leave its drawing state as they found it.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
 

@@ -2,6 +2,7 @@ package com.exiledradio.wildupdatebackport.allay.client;
 
 import com.exiledradio.wildupdatebackport.allay.AllayContent;
 import com.exiledradio.wildupdatebackport.allay.EntityAllay;
+import com.exiledradio.wildupdatebackport.client.LayerGlState;
 import com.exiledradio.wildupdatebackport.common.Content;
 
 import net.minecraft.client.Minecraft;
@@ -15,6 +16,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import org.lwjgl.opengl.GL11;
 
 /** The allay's renderer: translucent, full block light, shadow 0.4, its held item between its hands. */
 @SideOnly(Side.CLIENT)
@@ -46,10 +48,12 @@ public final class AllayClient {
         @Override
         protected void renderModel(EntityAllay entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
                                    float headPitch, float scale) {
-            GlStateManager.enableBlend();
-            GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+            // Forced and put back as found (LayerGlState): in a HUD mod's portrait GlStateManager's cache can be wrong.
+            LayerGlState before = LayerGlState.capture();
+            LayerGlState.blend(true);
+            LayerGlState.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             super.renderModel(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
-            GlStateManager.disableBlend();
+            before.restore();
         }
     }
 
