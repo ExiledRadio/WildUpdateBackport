@@ -16,8 +16,6 @@ All of 1.19 The Wild Update, on Minecraft 1.12.2. It needs Backport Core on the 
 
 Deep underground, under high ground, the deep dark spreads sculk over the cave floors. Sculk sensors hear footsteps, thrown items and opened chests. Sculk shriekers call the warden.
 
-![A sculk catalyst spreading sculk beside a lava pool](https://media.forgecdn.net/attachments/2318/339/wu-deep-dark-jpg.jpg)
-
 ![A sculk catalyst blooming after a mob dies](https://media.forgecdn.net/attachments/description/1788320/description_8a43d960-9f7e-4302-8119-2241ae3fd99e.gif)
 
 The warden is blind. It follows vibrations and smell, gives you Darkness, and hits hard enough to end most fights. It digs back into the ground when it loses interest.
@@ -40,13 +38,9 @@ Mangrove swamps are warm swamps with mud underfoot, shallow teal water and mangr
 
 Frogs come in three kinds, one for each climate. They eat slimes and small magma cubes, and a frog eating a magma cube drops a froglight in that frog's color. Tadpoles grow from frogspawn and can be carried in a bucket.
 
-![The three frogs and their froglights](https://media.forgecdn.net/attachments/2318/342/wu-frogs-jpg.jpg)
-
 ![A frog eating a small magma cube](https://media.forgecdn.net/attachments/description/1788320/description_d22b2b2b-dc6a-42e6-85b3-87568a0ae00a.gif)
 
 The allay collects the item you hand it and brings copies to you or to a note block it heard. Dancing to a jukebox, it can be duplicated with an amethyst shard.
-
-![Allays by a note block](https://media.forgecdn.net/attachments/2318/343/wu-allay-jpg.jpg)
 
 ![An allay delivering a dandelion to a note block](https://media.forgecdn.net/attachments/description/1788320/description_fcf0d9a3-3544-4466-bb2b-52dca13673d2.gif)
 
