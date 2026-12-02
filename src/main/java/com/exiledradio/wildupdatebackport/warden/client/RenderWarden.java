@@ -1,9 +1,9 @@
 package com.exiledradio.wildupdatebackport.warden.client;
 
+import com.exiledradio.backportcore.client.anim.AnimatedPart;
 import com.exiledradio.wildupdatebackport.WildUpdateBackport;
 import com.exiledradio.wildupdatebackport.client.LayerGlState;
 import com.exiledradio.wildupdatebackport.warden.EntityWarden;
-import com.exiledradio.wildupdatebackport.warden.client.anim.AnimatedPart;
 
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.RenderLiving;

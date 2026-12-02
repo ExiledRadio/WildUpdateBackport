@@ -6,6 +6,7 @@
 *   Fixed: with Damage Indicators, the warden's portrait was black except its ribs (no pale bone on its arms, no glowing spots), and after looking at a warden the blocks in the hotbar drew flat, without their shaded sides. The warden's glowing layers and the allay's translucent body now draw the same in another mod's HUD as in the world, and leave its drawing state as they found it.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
+*   The warden's animations now use Backport Core's shared animation code. Nothing changes in game.
 
 Needs Backport Core 1.6.0 or newer.
 
