@@ -97,6 +97,8 @@ public final class ClientSetup {
             type = "WardenGuiClientSelfTest";
         } else if ("eggs".equals(test)) {
             type = "EggsClientSelfTest";
+        } else if ("veins".equals(test)) {
+            type = "VeinsClientSelfTest";
         } else {
             return;
         }
