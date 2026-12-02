@@ -8,6 +8,7 @@
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
 *   The warden's animations now use Backport Core's shared animation code. Nothing changes in game.
+*   **Goats are now Backport Core's** (Core 1.6.0), with this mod's goat settings when Caves & Cliffs Backport is not installed. Goats in your worlds and goat spawn eggs load unchanged, as Core's, and they now have Caves & Cliffs' goat fixes: walking long jumps, spawning on powder snow, and the hitbox staying centered when a kid grows up. Goat horns drop as before. With an older Caves & Cliffs Backport (1.2.x) its goat is used and does not drop horns: update both.
 
 Needs Backport Core 1.6.0 or newer.
 

@@ -1,14 +1,14 @@
 package com.exiledradio.wildupdatebackport.selftest;
 
+import com.exiledradio.backportcore.goat.EntityGoat;
+import com.exiledradio.backportcore.goat.Goats;
 import com.exiledradio.wildupdatebackport.WildUpdateBackport;
 import com.exiledradio.wildupdatebackport.common.Owners;
-import com.exiledradio.wildupdatebackport.goat.EntityGoat;
 import com.exiledradio.wildupdatebackport.goat.GoatContent;
 import com.exiledradio.wildupdatebackport.items.GoatHorns;
 import com.exiledradio.wildupdatebackport.items.Instrument;
 import com.exiledradio.wildupdatebackport.items.ItemsContent;
 
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.item.EntityArmorStand;
@@ -25,7 +25,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fml.common.registry.EntityEntry;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
@@ -34,12 +33,14 @@ import java.lang.reflect.Method;
 import java.util.List;
 
 /**
- * Stream Gt: our copy of Caves &amp; Cliffs' goat (registered only without it), and goat horns from either goat.
+ * Stream Gt: Backport Core's goat (since Core 1.6.0; this mod's copy of Caves &amp; Cliffs' goat until then), asked for
+ * with this mod's settings, and goat horns from it.
  *
- * <p>Without Caves &amp; Cliffs: the copy is registered as the owner's goat is (name, id 25, sounds, spawning, the
- * boat advancement), saves the owner's tags, is milked and bred as the owner's. With it: nothing of ours is
- * registered, and the owner's goat reads a saved copy's tags as its own (the in-place remap). Both ways: a goat
- * that rams a {@code #snaps_goat_horn} block loses a horn, which drops as our goat horn.
+ * <p>Without Caves &amp; Cliffs: Core's goat is registered with this mod's settings (spawning, the boat advancement
+ * under our id), saves the owner's tags, is milked and bred. With it: the owner's settings are used and our boat
+ * advancement is not loaded. Both ways: nothing goat-shaped is registered under our id (but the horn break sound), and
+ * a goat that rams a {@code #snaps_goat_horn} block loses a horn, which drops as our goat horn (our rule, run by Core's
+ * goat).
  */
 public final class GoatSelfTest implements SelfTest {
 
@@ -56,52 +57,52 @@ public final class GoatSelfTest implements SelfTest {
         boolean cc = Owners.present(Owners.CAVES_AND_CLIFFS);
         WildUpdateBackport.LOGGER.info("SELFTEST goats: Caves & Cliffs {}", cc ? "installed" : "absent");
         WorldServer world = c.world;
+        EntityEntry core = ForgeRegistries.ENTITIES.getValue(Goats.GOAT);
+        if (!c.ok(core != null && core.getEntityClass() == EntityGoat.class && GoatContent.on(), "Core's goat, backportcore:goat, is registered")) {
+            return;
+        }
+        c.ok(Goats.requesters().contains(WildUpdateBackport.MOD_ID), "we asked Core for it: " + Goats.requesters());
+        c.ok(Goats.legacy() == null, "no older backport's goat beside it");
         EntityEntry ours = ForgeRegistries.ENTITIES.getValue(OUR_GOAT);
+        c.ok(ours == null || ours == core, "no goat of our own under " + OUR_GOAT);
+        EntityEntry theirs = ForgeRegistries.ENTITIES.getValue(CC_GOAT);
+        c.ok(theirs == null || theirs == core, "nor under " + CC_GOAT);
         boolean advancement = world.getMinecraftServer().getAdvancementManager()
                 .getAdvancement(new ResourceLocation(WildUpdateBackport.MOD_ID, GoatContent.BOAT_ADVANCEMENT)) != null;
-        boolean sound = ForgeRegistries.SOUND_EVENTS.containsKey(new ResourceLocation(WildUpdateBackport.MOD_ID, "entity.goat.ambient"));
-        if (cc) {
-            // In a world that had our goat, our name is now an alias of the owner's (Caves & Cliffs' remap).
-            c.ok((ours == null || ours.getEntityClass() != EntityGoat.class) && !GoatContent.on(), "with Caves & Cliffs our goat is not registered");
-            c.ok(ForgeRegistries.ENTITIES.getValue(CC_GOAT) != null, "Caves & Cliffs' goat is");
-            c.ok(!advancement, "nor is our copy of the boat advancement");
-            c.ok(!sound, "nor our goat sounds");
-            remapInPlace(c);
-        } else {
-            ours(c, ours, advancement);
-        }
-
-        // Horns from whichever goat this game has.
-        ResourceLocation goatName = cc ? CC_GOAT : OUR_GOAT;
-        if (ItemsContent.goatHorn() == null) {
-            c.fail("goat horns are switched off; the horn half of this test needs them");
-            return;
-        }
-        horns(c, goatName, false);
-        horns(c, goatName, true);
-    }
-
-    // --- our copy ------------------------------------------------------------------------------
-
-    private static void ours(Check c, EntityEntry ours, boolean advancement) {
-        if (!c.ok(ours != null && GoatContent.on(), "without Caves & Cliffs our goat is registered")) {
-            return;
-        }
-        c.eq(EntityGoat.class, ours.getEntityClass(), "as the copied EntityGoat");
-        EntityRegistry.EntityRegistration reg = EntityRegistry.instance().lookupModSpawn(EntityGoat.class, false);
-        c.ok(reg != null && reg.getModEntityId() == GoatContent.GOAT_ENTITY_ID, "with entity id 25 (plan: 25-29)");
-        c.ok(reg != null && reg.getTrackingRange() == 80 && reg.getUpdateFrequency() == 3 && reg.sendsVelocityUpdates(),
-                "tracked as the owner's: 80 blocks, every 3 ticks, with velocity");
-        c.ok(EntityList.ENTITY_EGGS.containsKey(OUR_GOAT), "it has a spawn egg");
-        c.ok(advancement, "the boat advancement is ours while the copy is registered");
         int sounds = 0;
         for (ResourceLocation k : ForgeRegistries.SOUND_EVENTS.getKeys()) {
             if (k.getNamespace().equals(WildUpdateBackport.MOD_ID) && k.getPath().startsWith("entity.goat.") && !k.getPath().equals("entity.goat.horn_break")) {
                 sounds++;
             }
         }
-        c.eq(17, sounds, "the owner's 17 goat sound events, in our namespace");
+        c.eq(0, sounds, "no goat sound events of ours but the horn break (Core has the goat's 17)");
+        c.ok(ForgeRegistries.SOUND_EVENTS.containsKey(new ResourceLocation(WildUpdateBackport.MOD_ID, "entity.goat.horn_break")), "our horn break sound");
+        c.ok(Goats.hornSnapping() == GoatHorns.RULE, "Core's goat snaps horns with our rule");
+        if (cc) {
+            c.ok(!GoatContent.enabled(), "with Caves & Cliffs our goat settings are not the ones in use");
+            c.ok(!advancement, "nor is our copy of the boat advancement loaded");
+        } else {
+            ours(c, advancement);
+        }
 
+        if (ItemsContent.goatHorn() == null) {
+            c.fail("goat horns are switched off; the horn half of this test needs them");
+            return;
+        }
+        horns(c, Goats.GOAT, false);
+        horns(c, Goats.GOAT, true);
+    }
+
+    // --- without Caves & Cliffs: our settings ------------------------------------------------------------------------------
+
+    private static void ours(Check c, boolean advancement) {
+        c.ok(GoatContent.enabled(), "without Caves & Cliffs our goat settings are the ones in use");
+        EntityRegistry.EntityRegistration reg = EntityRegistry.instance().lookupModSpawn(EntityGoat.class, false);
+        c.ok(reg != null && reg.getModEntityId() == Goats.ENTITY_ID, "Core's entity id 3");
+        c.ok(reg != null && reg.getTrackingRange() == 80 && reg.getUpdateFrequency() == 3 && reg.sendsVelocityUpdates(),
+                "tracked as the owner's: 80 blocks, every 3 ticks, with velocity");
+        c.ok(EntityList.ENTITY_EGGS.containsKey(Goats.GOAT), "it has a spawn egg");
+        c.ok(advancement, "the boat advancement is ours without Caves & Cliffs");
         boolean spawns = false;
         for (Biome.SpawnListEntry e : Biomes.EXTREME_HILLS.getSpawnableList(net.minecraft.entity.EnumCreatureType.CREATURE)) {
             if (e.entityClass == EntityGoat.class) {
@@ -145,49 +146,6 @@ public final class GoatSelfTest implements SelfTest {
         goat.setDead();
     }
 
-    // --- with Caves & Cliffs: its goat reads ours ----------------------------------------------
-
-    private static void remapInPlace(Check c) {
-        WorldServer world = c.world;
-        EntityGoat copy = new EntityGoat(world);
-        copy.setScreamingGoat(true);
-        copy.setHorns(true, false);
-        copy.setRamCooldown(222);
-        copy.setJumpCooldown(111);
-        NBTTagCompound tag = new NBTTagCompound();
-        copy.writeEntityToNBT(tag);
-        Entity owner = EntityList.createEntityByIDFromName(CC_GOAT, world);
-        if (!c.ok(owner instanceof EntityLiving, "Caves & Cliffs' goat can be made")) {
-            return;
-        }
-        owner.readFromNBT(fullTag(copy, tag));
-        try {
-            c.ok((Boolean) call(owner, "isScreamingGoat"), "Caves & Cliffs' goat reads our IsScreamingGoat");
-            c.ok((Boolean) call(owner, "hasLeftHorn") && !(Boolean) call(owner, "hasRightHorn"), "and our horn tags");
-            c.eq(222, call(owner, "getRamCooldown"), "and our ram cooldown");
-            c.eq(111, call(owner, "getJumpCooldown"), "and our long jump cooldown");
-        } catch (ReflectiveOperationException e) {
-            c.fail("Caves & Cliffs' goat has no " + e.getMessage());
-        }
-        boolean remap = false;
-        try {
-            Class<?> content = Class.forName("com.exiledradio.cavesandcliffsbackport.goat.GoatContent");
-            for (Method m : content.getMethods()) {
-                remap |= m.getName().equals("remapCopy");
-            }
-        } catch (ClassNotFoundException e) {
-            c.fail("no Caves & Cliffs GoatContent");
-        }
-        c.ok(remap, "Caves & Cliffs remaps wildupdatebackport:goat onto its own goat (GoatContent.remapCopy)");
-    }
-
-    /** Our goat's whole save (position, health, the goat's own tags) for another entity to read. */
-    private static NBTTagCompound fullTag(EntityGoat goat, NBTTagCompound own) {
-        NBTTagCompound all = goat.writeToNBT(new NBTTagCompound());
-        all.merge(own);
-        return all;
-    }
-
     static Object call(Object target, String name, Object... args) throws ReflectiveOperationException {
         for (Class<?> k = target.getClass(); k != null; k = k.getSuperclass()) {
             for (Method m : k.getDeclaredMethods()) {
@@ -219,8 +177,9 @@ public final class GoatSelfTest implements SelfTest {
         goat.motionZ = 0.0D;
     }
 
-    private static void tick(EntityLiving goat) {
-        new GoatHorns.Events().update(new LivingEvent.LivingUpdateEvent(goat));
+    /** The horn snapping step Core's goat runs at the start of each tick, with our rule. */
+    private static void tick(EntityLiving goat) throws ReflectiveOperationException {
+        call(goat, "snapHornTick", Goats.hornSnapping());
     }
 
     private static List<EntityItem> horns(Check c, EntityLiving goat) {

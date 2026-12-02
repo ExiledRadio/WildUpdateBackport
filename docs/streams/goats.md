@@ -1,5 +1,12 @@
 # Stream Gt: goats, copied when Caves & Cliffs is absent
 
+> **Since 1.3.0 the goat is Backport Core's** (Core 1.6.0, `com.exiledradio.backportcore.goat.Goats`,
+> `backportcore:goat`). `GoatContent.preInit` asks Core for it with this mod's `goats` settings (used only without
+> Caves & Cliffs); the copied classes, sounds and texture below are gone, and Core remaps `wildupdatebackport:goat`
+> and the 17 sound events. This mod keeps the horn rule (`GoatHorns.RULE`, handed to `Goats.setHornSnapping`), the
+> `horn_break` sound and its own advancement. Self-tests: `goats` (any game) and `goatcarry` (by name; run twice on
+> one world to check a saved goat and egg load tag for tag). What follows is the 1.2.x history.
+
 Package `goat`. Config `goats` (`enabled`, `spawnWeight`, `spawnBiomes`, `ramming`: the owner's four settings).
 Entity `wildupdatebackport:goat` (id 25; 26-29 unused). No packets (70-74 unused). Branch `wu-goatwl`. Port 25874.
 Caves & Cliffs side: branch `cc-goat-remap` (one commit, `GoatContent.remapCopy`).

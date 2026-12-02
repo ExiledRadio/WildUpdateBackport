@@ -159,7 +159,8 @@ public final class ItemsContent {
         }
         LootFunctionManager.registerFunction(new SetInstrument.Serializer());
         MinecraftForge.EVENT_BUS.register(new LastDeathLocation.Events());
-        MinecraftForge.EVENT_BUS.register(new GoatHorns.Events());
+        // 1.19's horn snapping, for Core's goat.
+        com.exiledradio.backportcore.goat.Goats.setHornSnapping(GoatHorns.RULE);
         MinecraftForge.EVENT_BUS.register(new ItemsLoot());
         MinecraftForge.EVENT_BUS.register(new Trades());
     }
