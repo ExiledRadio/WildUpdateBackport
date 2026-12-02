@@ -100,10 +100,6 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=Jak często kozy pojawiają 
 config.wildupdatebackport.goats.spawnWeight=Waga pojawiania się
 config.wildupdatebackport.goats.tooltip=Kozy i krzyczące kozy, gdy Caves & Cliffs (do którego należą) nie jest zainstalowany.
 config.wildupdatebackport.goats=Kozy
-config.wildupdatebackport.biomes=Biomy
-config.wildupdatebackport.biomes.tooltip=Jak często generują się biomy tego moda.
-config.wildupdatebackport.biomes.weights=Wagi
-config.wildupdatebackport.biomes.weights.tooltip=Jak często generuje się każdy biom, w postaci 'biome=number': 1 to wartość domyślna, 2 ją podwaja, 0.5 zmniejsza o połowę, 0 wyłącza biom. Zmieniają się tylko chunki wygenerowane od teraz; już wygenerowane chunki zachowują swoje biomy. mangrove_swamp: 1 to tak samo często jak bagno. Światy 1.18 z Caves & Cliffs rozmieszczają go zamiast tego według klimatu z 1.19.
 config.wildupdatebackport.changes.waterExtinguishes=Butelki wody gaszą ogień
 config.wildupdatebackport.changes.waterExtinguishes.tooltip=Miotane i trwałe butelki wody gaszą płonące moby i graczy (1.19.3).
 config.wildupdatebackport.changes.polarBearEgg=Kolory jaja niedźwiedzia polarnego

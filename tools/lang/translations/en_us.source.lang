@@ -101,10 +101,6 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=How often goats spawn in the
 config.wildupdatebackport.goats.spawnWeight=Spawn weight
 config.wildupdatebackport.goats.tooltip=Goats and screaming goats, when Caves & Cliffs (which owns them) is not installed.
 config.wildupdatebackport.goats=Goats
-config.wildupdatebackport.biomes=Biomes
-config.wildupdatebackport.biomes.tooltip=How often this mod's biomes generate.
-config.wildupdatebackport.biomes.weights=Weights
-config.wildupdatebackport.biomes.weights.tooltip=How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns it off. Only chunks generated from now on change; chunks already generated keep their biomes. mangrove_swamp: 1 is as common as the swamp. Caves & Cliffs' 1.18 worlds place it by 1.19's climate instead.
 config.wildupdatebackport.changes.waterExtinguishes=Water Bottles Put Out Fire
 config.wildupdatebackport.changes.waterExtinguishes.tooltip=Splash and lingering water bottles put out burning mobs and players (1.19.3).
 config.wildupdatebackport.changes.polarBearEgg=Polar Bear Egg Colors

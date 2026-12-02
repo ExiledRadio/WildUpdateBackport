@@ -48,10 +48,6 @@ config.wildupdatebackport.deepDark=ディープダーク
 config.wildupdatebackport.deepDark.tooltip=ディープダークと古代都市。
 config.wildupdatebackport.deepDark.enabled=有効
 config.wildupdatebackport.deepDark.enabled.tooltip=新しく生成されたチャンクにディープダークと古代都市が生成されます。
-config.wildupdatebackport.biomes=バイオーム
-config.wildupdatebackport.biomes.tooltip=このModのバイオームが生成される頻度。
-config.wildupdatebackport.biomes.weights=重み
-config.wildupdatebackport.biomes.weights.tooltip=各バイオームが生成される頻度を 'biome=number' の形式で指定します。1 がデフォルト、2 で2倍、0.5 で半分、0 でオフになります。変わるのはこれから生成されるチャンクだけで、生成済みのチャンクはバイオームをそのまま保ちます。mangrove_swamp: 1 で湿地と同じくらいの頻度です。Caves & Cliffs の1.18ワールドでは、代わりに 1.19 の気候で配置されます。
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=マングローブの原木

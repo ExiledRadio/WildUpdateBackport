@@ -48,10 +48,6 @@ config.wildupdatebackport.deepDark=Темні глибини
 config.wildupdatebackport.deepDark.tooltip=Темні глибини та стародавні міста.
 config.wildupdatebackport.deepDark.enabled=Увімкнено
 config.wildupdatebackport.deepDark.enabled.tooltip=У нових чанках з'являються темні глибини та стародавні міста.
-config.wildupdatebackport.biomes=Біоми
-config.wildupdatebackport.biomes.tooltip=Як часто генеруються біоми цього мода.
-config.wildupdatebackport.biomes.weights=Ваги
-config.wildupdatebackport.biomes.weights.tooltip=Як часто генерується кожен біом, у вигляді 'biome=number': 1 — типово, 2 — удвічі частіше, 0.5 — удвічі рідше, 0 — вимкнути. Змінюються лише чанки, згенеровані відтепер; уже згенеровані чанки зберігають свої біоми. mangrove_swamp: 1 — так само часто, як болото. У світах 1.18 з Caves & Cliffs він натомість розміщується за кліматом 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Мангрова колода

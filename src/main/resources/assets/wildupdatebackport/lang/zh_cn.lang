@@ -48,10 +48,6 @@ config.wildupdatebackport.deepDark=深暗之域
 config.wildupdatebackport.deepDark.tooltip=深暗之域和远古城市。
 config.wildupdatebackport.deepDark.enabled=启用
 config.wildupdatebackport.deepDark.enabled.tooltip=深暗之域和远古城市会在新生成的区块中生成。
-config.wildupdatebackport.biomes=生物群系
-config.wildupdatebackport.biomes.tooltip=本模组的生物群系生成的频率。
-config.wildupdatebackport.biomes.weights=权重
-config.wildupdatebackport.biomes.weights.tooltip=每个生物群系生成的频率，格式为 'biome=number'：1 为默认值，2 加倍，0.5 减半，0 关闭。只有从现在起生成的区块会改变；已生成的区块保留原有的生物群系。mangrove_swamp：1 与沼泽一样常见。Caves & Cliffs 的 1.18 世界改为按 1.19 的气候放置它。
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=红树原木

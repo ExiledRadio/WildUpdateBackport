@@ -48,10 +48,6 @@ config.wildupdatebackport.deepDark=Oscuridad profunda
 config.wildupdatebackport.deepDark.tooltip=La oscuridad profunda y las ciudades antiguas.
 config.wildupdatebackport.deepDark.enabled=Activado
 config.wildupdatebackport.deepDark.enabled.tooltip=La oscuridad profunda y las ciudades antiguas se generan en los chunks recién generados.
-config.wildupdatebackport.biomes=Biomas
-config.wildupdatebackport.biomes.tooltip=Con qué frecuencia se generan los biomas de este mod.
-config.wildupdatebackport.biomes.weights=Pesos
-config.wildupdatebackport.biomes.weights.tooltip=Con qué frecuencia se genera cada bioma, como 'biome=number': 1 es el valor predeterminado, 2 lo duplica, 0.5 lo reduce a la mitad y 0 lo desactiva. Solo cambian los chunks que se generen a partir de ahora; los chunks ya generados conservan sus biomas. mangrove_swamp: 1 es tan común como el pantano. Los mundos 1.18 de Caves & Cliffs lo colocan en cambio según el clima de la 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Tronco de mangle

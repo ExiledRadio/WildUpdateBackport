@@ -100,10 +100,6 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=山羊在 spawnBiomes 所列
 config.wildupdatebackport.goats.spawnWeight=生成權重
 config.wildupdatebackport.goats.tooltip=山羊與尖叫山羊，僅在未安裝 Caves & Cliffs（山羊歸屬於它）時。
 config.wildupdatebackport.goats=山羊
-config.wildupdatebackport.biomes=生態域
-config.wildupdatebackport.biomes.tooltip=本模組的生態域生成的頻率。
-config.wildupdatebackport.biomes.weights=權重
-config.wildupdatebackport.biomes.weights.tooltip=每個生態域生成的頻率，格式為 'biome=number'：1 為預設值，2 加倍，0.5 減半，0 關閉。只有從現在起生成的區塊會改變；已生成的區塊保留原有的生態域。mangrove_swamp：1 與沼澤一樣常見。Caves & Cliffs 的 1.18 世界改為依 1.19 的氣候放置它。
 config.wildupdatebackport.changes.waterExtinguishes=水瓶滅火
 config.wildupdatebackport.changes.waterExtinguishes.tooltip=飛濺型和滯留型水瓶會撲滅著火的生物和玩家（1.19.3）。
 config.wildupdatebackport.changes.polarBearEgg=北極熊生怪蛋顏色

@@ -48,10 +48,6 @@ config.wildupdatebackport.deepDark=Abîmes
 config.wildupdatebackport.deepDark.tooltip=Les abîmes et les cités antiques.
 config.wildupdatebackport.deepDark.enabled=Activé
 config.wildupdatebackport.deepDark.enabled.tooltip=Les abîmes et les cités antiques se génèrent dans les nouveaux chunks générés.
-config.wildupdatebackport.biomes=Biomes
-config.wildupdatebackport.biomes.tooltip=La fréquence de génération des biomes de ce mod.
-config.wildupdatebackport.biomes.weights=Poids
-config.wildupdatebackport.biomes.weights.tooltip=La fréquence de génération de chaque biome, sous la forme 'biome=number' : 1 est la valeur par défaut, 2 la double, 0.5 la divise par deux, 0 le désactive. Seuls les chunks générés à partir de maintenant changent ; les chunks déjà générés gardent leurs biomes. mangrove_swamp : 1 est aussi courant que le marais. Les mondes 1.18 de Caves & Cliffs le placent plutôt selon le climat de la 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Bûche de palétuvier

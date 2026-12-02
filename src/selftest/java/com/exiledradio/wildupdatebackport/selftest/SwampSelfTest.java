@@ -170,17 +170,22 @@ public final class SwampSelfTest implements SelfTest {
         ModConfig.swamp.enabled = true;
         SwampContent.applyPlacement();
         c.eq(10, weight(biome), "and on puts it back");
-        String[] saved = ModConfig.biomes.weights;
-        ModConfig.biomes.weights = new String[] {"mangrove_swamp=2.5"};
+        String[] saved = com.exiledradio.backportcore.CoreConfig.biomes.weights;
+        com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {"mangrove_swamp=2.5"};
         SwampContent.applyPlacement();
-        c.eq(25, weight(biome), "biomes.weights mangrove_swamp=2.5 makes it 25");
-        ModConfig.biomes.weights = new String[] {"wildupdatebackport:mangrove_swamp=0"};
+        c.eq(25, weight(biome), "Core's biomes.weights mangrove_swamp=2.5 makes it 25");
+        c.ok(com.exiledradio.backportcore.worldgen.BiomeWeights.registered("wildupdatebackport", "mangrove_swamp") != null,
+                "the mangrove swamp is on Core's Biome Weights page");
+        com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {"wildupdatebackport:mangrove_swamp=0"};
         SwampContent.applyPlacement();
         c.eq(-1, weight(biome), "and 0 takes it out");
-        ModConfig.biomes.weights = new String[] {"mangrove_swamp=oops"};
+        com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {"trailsandtalesbackport:mangrove_swamp=0"};
+        SwampContent.applyPlacement();
+        c.eq(10, weight(biome), "another mod's line is not this mod's");
+        com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {"mangrove_swamp=oops"};
         SwampContent.applyPlacement();
         c.eq(10, weight(biome), "an unreadable number is 1");
-        ModConfig.biomes.weights = saved;
+        com.exiledradio.backportcore.CoreConfig.biomes.weights = saved;
         SwampContent.applyPlacement();
         c.eq(10, weight(biome), "the default is the swamp's 10");
         for (BiomeManager.BiomeType t : new BiomeManager.BiomeType[] {BiomeManager.BiomeType.WARM, BiomeManager.BiomeType.COOL,

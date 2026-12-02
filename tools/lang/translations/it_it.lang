@@ -100,10 +100,6 @@ config.wildupdatebackport.goats.spawnWeight.tooltip=Quanto spesso le capre compa
 config.wildupdatebackport.goats.spawnWeight=Peso di generazione
 config.wildupdatebackport.goats.tooltip=Le capre e le capre urlanti, quando Caves & Cliffs (a cui appartengono) non è installata.
 config.wildupdatebackport.goats=Capre
-config.wildupdatebackport.biomes=Biomi
-config.wildupdatebackport.biomes.tooltip=Quanto spesso vengono generati i biomi di questa mod.
-config.wildupdatebackport.biomes.weights=Pesi
-config.wildupdatebackport.biomes.weights.tooltip=Quanto spesso viene generato ogni bioma, nel formato 'biome=number': 1 è il valore predefinito, 2 lo raddoppia, 0.5 lo dimezza, 0 lo disattiva. Cambiano solo i chunk generati d'ora in poi; i chunk già generati mantengono i loro biomi. mangrove_swamp: 1 è comune quanto la palude. I mondi 1.18 di Caves & Cliffs lo dispongono invece in base al clima della 1.19.
 config.wildupdatebackport.changes.waterExtinguishes=Le bottiglie d'acqua spengono il fuoco
 config.wildupdatebackport.changes.waterExtinguishes.tooltip=Le bottiglie d'acqua da lancio e persistenti spengono creature e giocatori in fiamme (1.19.3).
 config.wildupdatebackport.changes.polarBearEgg=Colori dell'uovo di orso polare

@@ -48,10 +48,6 @@ config.wildupdatebackport.deepDark=Tiefes Dunkel
 config.wildupdatebackport.deepDark.tooltip=Das Tiefe Dunkel und antike Stätten.
 config.wildupdatebackport.deepDark.enabled=Aktiviert
 config.wildupdatebackport.deepDark.enabled.tooltip=Das Tiefe Dunkel und antike Stätten entstehen in neu generierten Chunks.
-config.wildupdatebackport.biomes=Biome
-config.wildupdatebackport.biomes.tooltip=Wie oft die Biome dieses Mods generiert werden.
-config.wildupdatebackport.biomes.weights=Gewichtung
-config.wildupdatebackport.biomes.weights.tooltip=Wie oft jedes Biom generiert wird, als 'biome=number': 1 ist der Standard, 2 verdoppelt es, 0.5 halbiert es, 0 schaltet es ab. Nur ab jetzt generierte Chunks ändern sich; bereits generierte Chunks behalten ihre Biome. mangrove_swamp: 1 ist so häufig wie der Sumpf. Die 1.18-Welten von Caves & Cliffs platzieren es stattdessen nach dem Klima von 1.19.
 
 # --- mangrove ---
 tile.wildupdatebackport.mangrove_log.name=Mangrovenstamm
