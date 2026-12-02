@@ -11,6 +11,8 @@
 All of 1.19 The Wild Update, on Minecraft 1.12.2. It needs Backport Core on the client and the server.
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
+>
+> 🧩 [Tested mods and known conflicts](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md): what works with the backports, by version.
 
 ## The deep dark
 
