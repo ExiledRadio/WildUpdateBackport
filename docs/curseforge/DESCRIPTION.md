@@ -32,7 +32,7 @@ Mangrove swamps are warm swamps with mud underfoot, shallow teal water and mangr
 
 ![A mangrove swamp channel under the root arches](https://media.forgecdn.net/attachments/2318/457/wu-mangrove-swamp-jpg.jpg)
 
-![A mud brick stilt house over swamp water](https://media.forgecdn.net/attachments/2318/341/wu-blocks-jpg.jpg)
+![A mud brick stilt house over swamp water](https://media.forgecdn.net/attachments/2319/294/wu-blocks-v2-jpg.jpg)
 
 ## Mobs
 
