@@ -16,15 +16,17 @@ All of 1.19 The Wild Update, on Minecraft 1.12.2. It needs Backport Core on the 
 
 Deep underground, under high ground, the deep dark spreads sculk over the cave floors. Sculk sensors hear footsteps, thrown items and opened chests. Sculk shriekers call the warden.
 
-![Sculk sensors and shriekers in the deep dark](https://media.forgecdn.net/attachments/2215/386/wu-deep-dark-jpg.jpg)
+![A sculk catalyst spreading sculk beside a lava pool](https://media.forgecdn.net/attachments/2318/339/wu-deep-dark-jpg.jpg)
+
+![A sculk catalyst blooming after a mob dies](https://media.forgecdn.net/attachments/description/1788320/description_8a43d960-9f7e-4302-8119-2241ae3fd99e.gif)
 
 The warden is blind. It follows vibrations and smell, gives you Darkness, and hits hard enough to end most fights. It digs back into the ground when it loses interest.
 
-![The warden in an ancient city](https://media.forgecdn.net/attachments/2215/400/wu-warden-jpg.jpg)
+![The warden digging up out of the ground](https://media.forgecdn.net/attachments/description/1788320/description_ce5040ca-58f7-4b89-9e37-5e4d8f4d6c4b.gif)
 
 Ancient cities sit in the deep dark. Their chests hold echo shards, disc fragments, Swift Sneak books and the rest of 1.19's loot. The portal frame is reinforced deepslate.
 
-![An ancient city street](https://media.forgecdn.net/attachments/2215/382/wu-ancient-city-jpg.jpg)
+![An ancient city from a balcony](https://media.forgecdn.net/attachments/2318/340/wu-ancient-city-jpg.jpg)
 
 ## Mangrove swamps
 
@@ -32,17 +34,21 @@ Mangrove swamps are warm swamps with mud underfoot, shallow teal water and mangr
 
 ![A mangrove swamp](https://media.forgecdn.net/attachments/2215/398/wu-mangrove-swamp-jpg.jpg)
 
-![A mud brick and mangrove hut](https://media.forgecdn.net/attachments/2215/385/wu-blocks-jpg.jpg)
+![A mud brick stilt house over swamp water](https://media.forgecdn.net/attachments/2318/341/wu-blocks-jpg.jpg)
 
 ## Mobs
 
 Frogs come in three kinds, one for each climate. They eat slimes and small magma cubes, and a frog eating a magma cube drops a froglight in that frog's color. Tadpoles grow from frogspawn and can be carried in a bucket.
 
-![The three frogs and their froglights](https://media.forgecdn.net/attachments/2215/396/wu-frogs-jpg.jpg)
+![The three frogs and their froglights](https://media.forgecdn.net/attachments/2318/342/wu-frogs-jpg.jpg)
+
+![A frog eating a small magma cube](https://media.forgecdn.net/attachments/description/1788320/description_d22b2b2b-dc6a-42e6-85b3-87568a0ae00a.gif)
 
 The allay collects the item you hand it and brings copies to you or to a note block it heard. Dancing to a jukebox, it can be duplicated with an amethyst shard.
 
-![Allays by a note block](https://media.forgecdn.net/attachments/2215/383/wu-allay-jpg.jpg)
+![Allays by a note block](https://media.forgecdn.net/attachments/2318/343/wu-allay-jpg.jpg)
+
+![An allay delivering a dandelion to a note block](https://media.forgecdn.net/attachments/description/1788320/description_fcf0d9a3-3544-4466-bb2b-52dca13673d2.gif)
 
 ## Items
 
@@ -52,7 +58,13 @@ The allay collects the item you hand it and brings copies to you or to a note bl
 *   Goat horns in all eight sounds.
 *   Mangrove boats, and boats with chests for every wood.
 
-![Boats with chests, a goat horn and the recovery compass](https://media.forgecdn.net/attachments/2215/397/wu-items-jpg.jpg)
+![The recovery compass pointing back to a death spot](https://media.forgecdn.net/attachments/2318/344/wu-recovery-compass-jpg.jpg)
+
+![A goat horn on a mountain lookout](https://media.forgecdn.net/attachments/2318/345/wu-goat-horn-jpg.jpg)
+
+![Disc 5 playing in an ancient city](https://media.forgecdn.net/attachments/2318/346/wu-disc-5-jpg.jpg)
+
+![A mangrove chest boat on a river with an allay](https://media.forgecdn.net/attachments/2318/347/wu-boats-jpg.jpg)
 
 ## The rest of 1.19
 
