@@ -66,6 +66,8 @@ public final class WildUpdateBackport {
         com.exiledradio.backportcore.gameevent.GameEvents.require("1.19", () -> ModConfig.vibrations.enabled);
         // Boats are Backport Core's (boat/; Core's placer covers their game event); ours saved before load as Core's.
         com.exiledradio.wildupdatebackport.boat.BoatContent.preInit();
+        // Goats are Backport Core's since 1.6.0: ask for them with our settings.
+        com.exiledradio.wildupdatebackport.goat.GoatContent.preInit();
         com.exiledradio.wildupdatebackport.sculk.KillMobNearCatalystTrigger.register();
         com.exiledradio.wildupdatebackport.frog.FrogContent.registerTriggers();
         com.exiledradio.wildupdatebackport.allay.AllayContent.preInit();
@@ -92,7 +94,6 @@ public final class WildUpdateBackport {
         com.exiledradio.wildupdatebackport.warden.WardenContent.init();
         com.exiledradio.wildupdatebackport.changes.ChangesContent.init();
         com.exiledradio.wildupdatebackport.deepdark.DeepDarkContent.init();
-        com.exiledradio.wildupdatebackport.goat.GoatContent.init();
     }
 
     @Mod.EventHandler
