@@ -38,11 +38,11 @@ Mangrove swamps are warm swamps with mud underfoot, shallow teal water and mangr
 
 Frogs come in three kinds, one for each climate. They eat slimes and small magma cubes, and a frog eating a magma cube drops a froglight in that frog's color. Tadpoles grow from frogspawn and can be carried in a bucket.
 
-![A frog eating a small magma cube](https://media.forgecdn.net/attachments/description/1788320/description_d22b2b2b-dc6a-42e6-85b3-87568a0ae00a.gif)
+![A frog eating a small magma cube](https://media.forgecdn.net/attachments/description/1788320/description_fc6be852-72ab-4ff3-90d5-d5508eae27da.gif)
 
 The allay collects the item you hand it and brings copies to you or to a note block it heard. Dancing to a jukebox, it can be duplicated with an amethyst shard.
 
-![An allay delivering a dandelion to a note block](https://media.forgecdn.net/attachments/description/1788320/description_fcf0d9a3-3544-4466-bb2b-52dca13673d2.gif)
+![An allay delivering a dandelion to a note block](https://media.forgecdn.net/attachments/description/1788320/description_65da8628-6f10-4e08-85ea-194242731dbc.gif)
 
 ## Items
 
