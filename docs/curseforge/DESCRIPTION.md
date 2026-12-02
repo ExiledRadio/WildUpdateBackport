@@ -54,7 +54,7 @@ The allay collects the item you hand it and brings copies to you or to a note bl
 
 ![The recovery compass pointing back to a death spot](https://media.forgecdn.net/attachments/2318/344/wu-recovery-compass-jpg.jpg)
 
-![A goat horn on a mountain lookout](https://media.forgecdn.net/attachments/2318/345/wu-goat-horn-jpg.jpg)
+![A goat horn on a snowy peak at sunrise](https://media.forgecdn.net/attachments/2319/525/wu-goat-horn-v3-jpg.jpg)
 
 ![Disc 5 playing in an ancient city](https://media.forgecdn.net/attachments/2318/346/wu-disc-5-jpg.jpg)
 
