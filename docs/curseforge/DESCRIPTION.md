@@ -32,7 +32,7 @@ Ancient cities sit in the deep dark. Their chests hold echo shards, disc fragmen
 
 Mangrove swamps are warm swamps with mud underfoot, shallow teal water and mangrove trees standing on their roots. Mangrove wood comes in every 1.19 shape. Mud and wheat make packed mud, and packed mud makes mud bricks. Mud under pointed dripstone turns into clay.
 
-![A mangrove swamp](https://media.forgecdn.net/attachments/2215/398/wu-mangrove-swamp-jpg.jpg)
+![A mangrove swamp channel under the root arches](https://media.forgecdn.net/attachments/2318/457/wu-mangrove-swamp-jpg.jpg)
 
 ![A mud brick stilt house over swamp water](https://media.forgecdn.net/attachments/2318/341/wu-blocks-jpg.jpg)
 
