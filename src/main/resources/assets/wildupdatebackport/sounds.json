@@ -2174,7 +2174,12 @@
     "subtitle": "subtitles.wildupdatebackport.entity.goat.horn_break"
   },
   "music_disc.5": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "wildupdatebackport:records/5",
+        "stream": true
+      }
+    ]
   },
   "entity.warden.agitated": {
     "sounds": [
@@ -2712,9 +2717,30 @@
     ]
   },
   "music.overworld.swamp": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "wildupdatebackport:music/game/swamp/aerie",
+        "stream": true,
+        "volume": 0.4
+      },
+      {
+        "name": "wildupdatebackport:music/game/swamp/firebugs",
+        "stream": true,
+        "volume": 0.4
+      },
+      {
+        "name": "wildupdatebackport:music/game/swamp/labyrinthine",
+        "stream": true,
+        "volume": 0.4
+      }
+    ]
   },
   "music.overworld.deep_dark": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "wildupdatebackport:music/game/ancestry",
+        "stream": true
+      }
+    ]
   }
 }
