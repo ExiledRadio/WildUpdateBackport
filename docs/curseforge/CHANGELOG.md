@@ -1,3 +1,9 @@
+# 1.4.0
+
+*   **Music moved to Backport Music**, a separate optional download. Without it this mod works the same, but its music and music discs are silent. The jar is much smaller.
+*   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
+*   Needs Backport Core 1.7.0 or later.
+
 # 1.3.0
 
 *   **Goats moved to Backport Core.** Goats load unchanged and now get Caves & Cliffs' goat fixes: walking long jumps, spawning on powder snow, and kids staying centered as they grow. With Caves & Cliffs Backport 1.2.x, update both.
