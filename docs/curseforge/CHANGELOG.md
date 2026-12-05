@@ -1,7 +1,8 @@
 # 1.4.0
 
+*   Enchantments use current Java's `minecraft:` ids. Items in existing worlds keep their enchantments.
 *   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
-*   Sound effects shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds different.
+*   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
 *   Needs Backport Core 1.7.0 or later.
 
 # 1.3.0
