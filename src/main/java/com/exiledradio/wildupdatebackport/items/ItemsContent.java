@@ -113,13 +113,31 @@ public final class ItemsContent {
         goatHorn = Content.item(r, "goat_horn", new ItemGoatHorn());
     }
 
+    /**
+     * These enchantments go by vanilla's ids ({@code minecraft:swift_sneak}), as current Java lists them: a world saved
+     * with this mod's old ids keeps its enchanted items.
+     */
+    @SubscribeEvent
+    public static void remapEnchantments(RegistryEvent.MissingMappings<Enchantment> event) {
+        java.util.List<String> names = java.util.Arrays.asList("swift_sneak");
+        for (RegistryEvent.MissingMappings.Mapping<Enchantment> m : event.getAllMappings()) {
+            if (m.key.getNamespace().equals(WildUpdateBackport.MOD_ID) && names.contains(m.key.getPath())) {
+                Enchantment e = net.minecraftforge.fml.common.registry.ForgeRegistries.ENCHANTMENTS
+                        .getValue(new net.minecraft.util.ResourceLocation("minecraft", m.key.getPath()));
+                if (e != null) {
+                    m.remap(e);
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void registerEnchantments(RegistryEvent.Register<Enchantment> event) {
         if (!enabled()) {
             return;
         }
         swiftSneak = new EnchantmentSwiftSneak();
-        swiftSneak.setRegistryName(Content.id("swift_sneak"));
+        swiftSneak.setRegistryName(new net.minecraft.util.ResourceLocation("minecraft", "swift_sneak"));
         swiftSneak.setName(WildUpdateBackport.MOD_ID + ".swift_sneak");
         event.getRegistry().register(swiftSneak);
         Discovery.hide(swiftSneak);
