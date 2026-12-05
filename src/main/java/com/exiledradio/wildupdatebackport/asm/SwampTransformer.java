@@ -56,9 +56,11 @@ public final class SwampTransformer implements IClassTransformer {
                 if (!"net/minecraft/init/Biomes".equals(f.owner) || !("SWAMPLAND".equals(f.name) || "field_76780_h".equals(f.name))) {
                     continue;
                 }
-                AbstractInsnNode prev = f.getPrevious();
-                AbstractInsnNode next = f.getNext();
-                AbstractInsnNode jump = next == null ? null : next.getNext();
+                // Real neighbors: Cleanroom 0.7's source breaks this comparison over two lines, so a line number sits
+                // between the load and the field read.
+                AbstractInsnNode prev = AsmUtil.previous(f);
+                AbstractInsnNode next = AsmUtil.next(f);
+                AbstractInsnNode jump = next == null ? null : AsmUtil.next(next);
                 boolean shape = prev instanceof VarInsnNode && prev.getOpcode() == Opcodes.ILOAD
                         && next instanceof MethodInsnNode && next.getOpcode() == Opcodes.INVOKESTATIC
                         && ("getIdForBiome".equals(((MethodInsnNode) next).name) || "func_185362_a".equals(((MethodInsnNode) next).name))
