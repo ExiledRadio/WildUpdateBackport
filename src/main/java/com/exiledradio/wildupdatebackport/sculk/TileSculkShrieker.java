@@ -52,7 +52,7 @@ import java.util.Set;
  *
  * <h2>The warden and Darkness by name</h2>
  * Both belong to stream W: the warden is {@code wildupdatebackport:warden} in the entity registry and Darkness
- * {@code wildupdatebackport:darkness} in the potion registry. Either missing (stream W not built, or switched
+ * {@code minecraft:darkness} in the potion registry (current Java's id). Either missing (stream W not built, or switched
  * off) and that part does nothing; a level-4 shriek without a warden plays the angry listening sound instead,
  * as vanilla does when no spot is found. A summoned warden carries {@link #SUMMONED} in its Forge data, so W can
  * play its emerging animation (1.19's {@code MobSpawnType.TRIGGERED}).
@@ -66,7 +66,7 @@ public class TileSculkShrieker extends TileEntity implements ITickable, Vibratio
     }
 
     public static final ResourceLocation WARDEN = new ResourceLocation(WildUpdateBackport.MOD_ID, "warden");
-    public static final ResourceLocation DARKNESS = new ResourceLocation(WildUpdateBackport.MOD_ID, "darkness");
+    public static final ResourceLocation DARKNESS = new ResourceLocation("minecraft", "darkness");
     /** Set to true in a warden's {@code getEntityData()} when a shrieker summoned it. */
     public static final String SUMMONED = "wildupdatebackport:summoned_by_shrieker";
 
