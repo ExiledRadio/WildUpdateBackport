@@ -137,7 +137,7 @@ public final class WardenSelfTest implements SelfTest {
         c.ok(((java.util.Map<?, ?>) net.minecraftforge.fml.relauncher.ReflectionHelper.getPrivateValue(
                 net.minecraft.entity.passive.EntityParrot.class, null, "MIMIC_SOUNDS")).get(EntityWarden.class) == WardenContent.PARROT_IMITATE,
                 "parrots imitate the warden (Forge's mimic table)");
-        Potion darkness = ForgeRegistries.POTIONS.getValue(new ResourceLocation("wildupdatebackport", "darkness"));
+        Potion darkness = ForgeRegistries.POTIONS.getValue(com.exiledradio.wildupdatebackport.sculk.TileSculkShrieker.DARKNESS);
         c.ok(darkness != null && darkness == WardenContent.darkness, "the shrieker's name finds Darkness");
         if (darkness != null) {
             c.ok(darkness.isBadEffect(), "Darkness is harmful");
