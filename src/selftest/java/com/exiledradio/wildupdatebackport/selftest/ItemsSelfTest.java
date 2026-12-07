@@ -69,6 +69,7 @@ public final class ItemsSelfTest implements SelfTest {
         lastDeath(c);
         swiftSneak(c);
         discovery(c);
+        packInstrument(c);
         goatHorn(c);
         loot(c);
     }
@@ -180,6 +181,19 @@ public final class ItemsSelfTest implements SelfTest {
         player.setItemStackToSlot(EntityEquipmentSlot.FEET, boots);
         c.ok(Math.abs(EnchantmentSwiftSneak.sneakSpeed(e, player) - 0.3F) < 1e-6, "only leggings count");
         player.setItemStackToSlot(EntityEquipmentSlot.FEET, ItemStack.EMPTY);
+    }
+
+    /** A data pack's minecraft:set_instrument, through Backport Core's loot reader. */
+    private static void packInstrument(Check c) {
+        com.google.gson.JsonObject table = new com.google.gson.JsonParser().parse("{\"pools\":[{\"rolls\":1,\"entries\":[{\"type\":"
+                + "\"minecraft:item\",\"name\":\"minecraft:goat_horn\",\"functions\":[{\"function\":\"minecraft:set_instrument\","
+                + "\"options\":\"#minecraft:screaming_goat_horns\"}]}]}]}").getAsJsonObject();
+        List<ItemStack> horns = com.exiledradio.backportcore.loot.ModernLoot.roll(table,
+                new com.exiledradio.backportcore.loot.ModernLoot.Context(new Random(3), new LootContext.Builder(c.world).build(), null));
+        boolean screaming = horns.size() == 1 && horns.get(0).getItem() == ItemsContent.goatHorn()
+                && java.util.Arrays.asList(com.exiledradio.wildupdatebackport.items.Instrument.SCREAMING).contains(
+                com.exiledradio.wildupdatebackport.items.Instrument.of(horns.get(0)));
+        c.ok(screaming, "a data pack's set_instrument gives a screaming horn " + horns);
     }
 
     private static void discovery(Check c) {

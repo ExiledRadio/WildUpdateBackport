@@ -176,6 +176,11 @@ public final class ItemsContent {
             return;
         }
         LootFunctionManager.registerFunction(new SetInstrument.Serializer());
+        // Today's minecraft:set_instrument in a data pack's loot table (Backport Core's reader).
+        com.exiledradio.backportcore.loot.ModernLoot.registerFunction("set_instrument", (fn, stack, ctx) -> {
+            Instrument.random(SetInstrument.tag(com.exiledradio.backportcore.loot.ModernLoot.string(fn, "options", SetInstrument.ALL)), ctx.random).write(stack);
+            return stack;
+        });
         MinecraftForge.EVENT_BUS.register(new LastDeathLocation.Events());
         // 1.19's horn snapping, for Core's goat.
         com.exiledradio.backportcore.goat.Goats.setHornSnapping(GoatHorns.RULE);
