@@ -1,3 +1,12 @@
+# 1.4.1
+
+*   Fixed: with Biomes O' Plenty or OTG installed, mobs farther than 15 blocks showed through the Darkness effect's fog.
+*   Fixed: an infinite Darkness effect (`/effect give ... infinite`) never darkened the screen.
+*   Darkness uses current Java's `minecraft:darkness` id. The effect in existing worlds carries over.
+*   Fixed: on Cleanroom 0.7, mangrove swamp shores generated as 1.12.2's.
+*   The mod list shows the mod's icon.
+*   Needs Backport Core 1.8.0 or later.
+
 # 1.4.0
 
 *   Enchantments use current Java's `minecraft:` ids. Items in existing worlds keep their enchantments.
