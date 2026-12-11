@@ -304,6 +304,7 @@ final class AllayBrain {
         EntityPlayerMP player = this.allay.likedPlayerInReach();
         if (player != null) {
             AllayTriggers.DROP_ITEM_ON_BLOCK.trigger(player, new BlockPos(at).down(), one);
+            com.exiledradio.backportcore.advancement.ModernTriggers.itemOnLocation(player, "minecraft:allay_drop_item_on_block", new BlockPos(at).down(), one);
         }
         if (this.allay.world.getTotalWorldTime() % 7L == 0L && this.allay.getRNG().nextDouble() < 0.9D) {
             float pitch = EntityAllay.THROW_SOUND_PITCHES[this.allay.getRNG().nextInt(EntityAllay.THROW_SOUND_PITCHES.length)];

@@ -239,6 +239,7 @@ public class EntityTadpole extends EntityCreature implements IAnimals, AgeLockab
                 }
                 if (player instanceof EntityPlayerMP) {
                     FilledBucketTrigger.INSTANCE.trigger((EntityPlayerMP) player, filled);
+                    com.exiledradio.backportcore.advancement.ModernTriggers.filledBucket((EntityPlayerMP) player, filled);
                 }
             }
             this.setDead();

@@ -427,6 +427,16 @@ public class EntityAllay extends EntityCreature {
             return;
         }
         this.onItemPickup(entity, taken);
+        String thrower = entity.getThrower();
+        if (thrower != null && this.world.getMinecraftServer() != null) {
+            // Today's LivingEntity.onItemPickup: the player who threw it.
+            net.minecraft.entity.player.EntityPlayerMP by = this.world.getMinecraftServer().getPlayerList().getPlayerByUsername(thrower);
+            if (by != null) {
+                ItemStack picked = stack.copy();
+                picked.setCount(taken);
+                com.exiledradio.backportcore.advancement.ModernTriggers.thrownItemPickedUpByEntity(by, picked, this);
+            }
+        }
         if (left.isEmpty()) {
             entity.setDead();
         } else {

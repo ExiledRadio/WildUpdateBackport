@@ -75,6 +75,10 @@ public class TileSculkCatalyst extends TileEntity implements ITickable, GameEven
                 this.spreader.addCursors(new BlockPos(origin.add(0.0D, 0.5D, 0.0D)), xp);
                 if (dying.getRevengeTarget() instanceof EntityPlayerMP) {
                     KillMobNearCatalystTrigger.INSTANCE.trigger((EntityPlayerMP) dying.getRevengeTarget());
+                    if (dying.getLastDamageSource() != null) {
+                        com.exiledradio.backportcore.advancement.ModernTriggers.killed((EntityPlayerMP) dying.getRevengeTarget(), "minecraft:kill_mob_near_sculk_catalyst", dying,
+                                dying.getLastDamageSource());
+                    }
                 }
             }
             SculkExperience.consume(dying);

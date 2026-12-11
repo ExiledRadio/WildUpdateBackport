@@ -137,5 +137,8 @@ public final class AllayContent {
         UUID id = item.getEntityData().getUniqueId(THROWER_TAG);
         Entity thrower = event.player.world instanceof WorldServer ? ((WorldServer) event.player.world).getEntityFromUuid(id) : null;
         AllayTriggers.THROWN_ITEM_PICKED_UP.trigger((EntityPlayerMP) event.player, event.getStack(), thrower);
+        EntityPlayerMP player = (EntityPlayerMP) event.player;
+        com.exiledradio.backportcore.advancement.ModernTrigger.INSTANCE.fire(player, "minecraft:thrown_item_picked_up_by_player",
+                i -> i.only("item", "entity") && i.item("item", event.getStack()) && i.entity("entity", thrower, player));
     }
 }

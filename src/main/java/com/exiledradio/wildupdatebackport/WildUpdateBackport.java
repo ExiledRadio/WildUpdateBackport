@@ -35,7 +35,7 @@ import org.apache.logging.log4j.Logger;
         // ahead of this mod's it turned this mod's planks into oak trapdoors instead of their own.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/wildupdatebackport.json",
-        dependencies = "required-after:backportcore@[1.8.0,);before:quark"
+        dependencies = "required-after:backportcore@[1.9.0,);before:quark"
 )
 public final class WildUpdateBackport {
 
@@ -70,6 +70,9 @@ public final class WildUpdateBackport {
         // Goats are Backport Core's since 1.6.0: ask for them with our settings.
         com.exiledradio.wildupdatebackport.goat.GoatContent.preInit();
         com.exiledradio.wildupdatebackport.sculk.KillMobNearCatalystTrigger.register();
+        // Today's triggers pack advancements may use; Backport Core tests their conditions.
+        com.exiledradio.backportcore.advancement.ModernTrigger.handles("minecraft:kill_mob_near_sculk_catalyst",
+                "minecraft:allay_drop_item_on_block", "minecraft:thrown_item_picked_up_by_entity");
         com.exiledradio.wildupdatebackport.frog.FrogContent.registerTriggers();
         com.exiledradio.wildupdatebackport.allay.AllayContent.preInit();
         com.exiledradio.wildupdatebackport.lookfeel.LookAndFeel.preInit();
