@@ -39,6 +39,27 @@ public final class FrogClient {
 
         @Override
         protected ResourceLocation getEntityTexture(EntityFrog entity) {
+            String pack = entity.packVariant();
+            if (pack != null) {
+                // A data pack's new variant (Backport Core 1.9.0's frog_variant).
+                com.exiledradio.backportcore.datapack.registry.MobVariants.Variant v =
+                        com.exiledradio.backportcore.datapack.registry.MobVariants.get(
+                                com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.FROG, pack);
+                ResourceLocation t = v == null ? null : v.texture("adult");
+                if (t != null) {
+                    return t;
+                }
+            } else if (com.exiledradio.backportcore.datapack.registry.MobVariants.packChanged(
+                    com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.FROG)) {
+                // One of the three, its texture changed by a pack (a minecraft: one is this mod's copy, kept).
+                com.exiledradio.backportcore.datapack.registry.MobVariants.Variant v =
+                        com.exiledradio.backportcore.datapack.registry.MobVariants.get(
+                                com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.FROG, entity.getVariant().id);
+                ResourceLocation t = v == null ? null : v.texture("adult");
+                if (t != null && !"minecraft".equals(t.getNamespace())) {
+                    return t;
+                }
+            }
             return entity.getVariant().texture;
         }
     }

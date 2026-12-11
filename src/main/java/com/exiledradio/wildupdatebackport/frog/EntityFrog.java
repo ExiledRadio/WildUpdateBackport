@@ -72,6 +72,8 @@ public class EntityFrog extends EntityAnimal {
     public enum Pose { STANDING, CROAKING, USING_TONGUE, LONG_JUMPING }
 
     private static final DataParameter<Byte> VARIANT = EntityDataManager.createKey(EntityFrog.class, DataSerializers.BYTE);
+    /** A data pack's new variant (Backport Core 1.9.0's {@code frog_variant}): its id, else empty. */
+    private static final DataParameter<String> PACK_VARIANT = EntityDataManager.createKey(EntityFrog.class, DataSerializers.STRING);
     private static final DataParameter<Byte> POSE = EntityDataManager.createKey(EntityFrog.class, DataSerializers.BYTE);
     private static final DataParameter<Integer> TONGUE_TARGET = EntityDataManager.createKey(EntityFrog.class, DataSerializers.VARINT);
 
@@ -191,18 +193,66 @@ public class EntityFrog extends EntityAnimal {
     protected void entityInit() {
         super.entityInit();
         this.dataManager.register(VARIANT, (byte) FrogVariant.TEMPERATE.ordinal());
+        this.dataManager.register(PACK_VARIANT, "");
         this.dataManager.register(POSE, (byte) Pose.STANDING.ordinal());
         this.dataManager.register(TONGUE_TARGET, -1);
     }
 
     // --- variant, pose, tongue -------------------------------------------------------------------------
 
+    /** @return the variant; for a data pack's new one, temperate (whose froglight it has none of: see {@link #packVariant}) */
     public FrogVariant getVariant() {
         return FrogVariant.byIndex(this.dataManager.get(VARIANT));
     }
 
     public void setVariant(FrogVariant variant) {
         this.dataManager.set(VARIANT, (byte) variant.ordinal());
+        this.dataManager.set(PACK_VARIANT, "");
+        this.missingVariant = null;
+    }
+
+    /** A saved variant no data pack defines any more: saved again as it was, so putting the pack back restores it. */
+    @Nullable
+    private String missingVariant;
+
+    /** @return a data pack's new variant's id, or null for one of the three */
+    @Nullable
+    public String packVariant() {
+        String id = this.dataManager.get(PACK_VARIANT);
+        return id.isEmpty() ? null : id;
+    }
+
+    /** @return the variant's id, a data pack's included */
+    public String getVariantId() {
+        String pack = packVariant();
+        return pack != null ? pack : getVariant().id;
+    }
+
+    /**
+     * Sets the variant by id: one of the three, or a data pack's new one (Backport Core 1.9.0's {@code frog_variant}).
+     *
+     * @return false for an id neither knows, which changes nothing
+     */
+    public boolean setVariantId(String id) {
+        FrogVariant own = FrogVariant.byIdOrNull(id);
+        if (own != null) {
+            setVariant(own);
+            return true;
+        }
+        com.exiledradio.backportcore.datapack.registry.MobVariants.Variant v =
+                com.exiledradio.backportcore.datapack.registry.MobVariants.get(
+                        com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.FROG, id);
+        if (v == null) {
+            return false;
+        }
+        if (v.owner instanceof FrogVariant) {
+            setVariant((FrogVariant) v.owner);
+        } else {
+            this.dataManager.set(VARIANT, (byte) FrogVariant.TEMPERATE.ordinal());
+            this.dataManager.set(PACK_VARIANT, com.exiledradio.backportcore.datapack.registry.MobVariants.idOf(v));
+            this.missingVariant = null;
+        }
+        return true;
     }
 
     public Pose getPose() {
@@ -492,8 +542,7 @@ public class EntityFrog extends EntityAnimal {
     @Nullable
     @Override
     public IEntityLivingData onInitialSpawn(DifficultyInstance difficulty, @Nullable IEntityLivingData data) {
-        Biome biome = this.world.getBiome(new BlockPos(this));
-        this.setVariant(FrogSpawns.variantFor(biome));
+        FrogSpawns.pickVariant(this);
         this.longJumpCooldown = FrogAi.longJumpCooldown(this.rand);
         return super.onInitialSpawn(difficulty, data);
     }
@@ -525,7 +574,7 @@ public class EntityFrog extends EntityAnimal {
     @Override
     public void writeEntityToNBT(NBTTagCompound tag) {
         super.writeEntityToNBT(tag);
-        tag.setString("variant", getVariant().id);
+        tag.setString("variant", this.missingVariant != null ? this.missingVariant : getVariantId());
         if (this.pregnant) {
             tag.setBoolean("IsPregnant", true);
         }
@@ -536,7 +585,12 @@ public class EntityFrog extends EntityAnimal {
     public void readEntityFromNBT(NBTTagCompound tag) {
         super.readEntityFromNBT(tag);
         if (tag.hasKey("variant")) {
-            this.setVariant(FrogVariant.byId(tag.getString("variant")));
+            String saved = tag.getString("variant");
+            if (!this.setVariantId(saved)) {
+                // 1.19 and earlier read an unknown name as temperate; a pack's id is kept to be saved again.
+                this.setVariant(FrogVariant.TEMPERATE);
+                this.missingVariant = saved.indexOf(':') > 0 ? saved : null;
+            }
         }
         this.pregnant = tag.getBoolean("IsPregnant");
         if (tag.hasKey("LongJumpCooldown")) {

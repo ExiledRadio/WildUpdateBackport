@@ -72,6 +72,40 @@ public final class FrogSpawns {
     private FrogSpawns() {
     }
 
+    /**
+     * A new frog's variant: its biome's, or, once a data pack changed or added frog variants, today's pick over them
+     * all (Backport Core 1.9.0's {@code frog_variant}).
+     */
+    static void pickVariant(EntityFrog frog) {
+        BlockPos pos = new BlockPos(frog);
+        com.exiledradio.backportcore.datapack.registry.MobVariants.Kind kind =
+                com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.FROG;
+        if (com.exiledradio.backportcore.datapack.registry.MobVariants.packChanged(kind)) {
+            String id = com.exiledradio.backportcore.datapack.registry.MobVariants.pick(kind, frog.world, pos, frog.world.rand);
+            if (id != null && frog.setVariantId(id)) {
+                return;
+            }
+        }
+        frog.setVariant(variantFor(frog.world.getBiome(pos)));
+    }
+
+    /** Registers the three with Backport Core's {@code frog_variant} (1.9.0), by their biome rule. */
+    static void registerVariants() {
+        for (final FrogVariant v : FrogVariant.values()) {
+            java.util.Map<String, net.minecraft.util.ResourceLocation> tex =
+                    new java.util.LinkedHashMap<String, net.minecraft.util.ResourceLocation>();
+            tex.put("adult", v.texture);
+            com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn spawn = v == FrogVariant.TEMPERATE
+                    ? new com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn(null, 0)
+                    : new com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn(
+                            (world, pos) -> variantFor(world.getBiome(pos)) == v, 1);
+            com.exiledradio.backportcore.datapack.registry.MobVariants.register(
+                    com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.FROG,
+                    new net.minecraft.util.ResourceLocation(v.id), tex, "normal",
+                    java.util.Collections.singletonList(spawn), v);
+        }
+    }
+
     /** @return the variant a frog created in this biome gets */
     public static FrogVariant variantFor(Biome biome) {
         String path = biome.getRegistryName() == null ? "" : biome.getRegistryName().getPath();

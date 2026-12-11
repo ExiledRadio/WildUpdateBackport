@@ -98,6 +98,7 @@ public final class FrogContent {
         if (!enabled()) {
             return;
         }
+        FrogSpawns.registerVariants();
         event.getRegistry().register(EntityEntryBuilder.create().entity(EntityFrog.class).id(Content.id("frog"), 5)
                 .name(WildUpdateBackport.MOD_ID + ".frog").tracker(160, 3, true).egg(FROG_EGG_PRIMARY, FROG_EGG_SECONDARY).build());
         event.getRegistry().register(EntityEntryBuilder.create().entity(EntityTadpole.class).id(Content.id("tadpole"), 6)
