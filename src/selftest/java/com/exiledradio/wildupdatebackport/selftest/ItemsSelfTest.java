@@ -78,7 +78,7 @@ public final class ItemsSelfTest implements SelfTest {
         for (String n : new String[] {"echo_shard", "recovery_compass", "music_disc_5", "disc_fragment_5", "goat_horn"}) {
             c.ok(Owners.ours(n) != null, n + " is registered");
         }
-        c.ok(ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("wildupdatebackport:swift_sneak")) == ItemsContent.swiftSneak(),
+        c.ok(ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("minecraft", "swift_sneak")) == ItemsContent.swiftSneak(),
                 "swift_sneak is registered");
         for (String s : new String[] {"item.goat_horn.sound.0", "item.goat_horn.sound.7", "entity.goat.horn_break", "music_disc.5"}) {
             c.ok(ForgeRegistries.SOUND_EVENTS.containsKey(new ResourceLocation("wildupdatebackport", s)), "sound " + s);
