@@ -35,7 +35,8 @@ import javax.annotation.Nullable;
  *   <li>Entity {@code wildupdatebackport:warden} (id 15), tracked like 1.19's (up to the view distance, every 3 ticks),
  *       with its spawn egg (1.19's colors). Shriekers (stream S) summon it by this name and mark it with
  *       {@link #SUMMONED} in its Forge data before it spawns, so it emerges.</li>
- *   <li>Potion {@code wildupdatebackport:darkness} ({@link PotionDarkness}); shriekers give it by this name.</li>
+ *   <li>Potion {@code minecraft:darkness} ({@link PotionDarkness}), current Java's id; shriekers give it by this name.
+ *       A world saved with the old {@code wildupdatebackport:darkness} is remapped as it loads.</li>
  *   <li>Sounds {@code entity.warden.*} and the parrot's imitation. {@code entity.warden.listening_angry} is shared
  *       with the shrieker: whichever stream registers first owns the entry, the other uses it.</li>
  *   <li>Damage type {@code sonic_boom} (1.19's: through armor, shields and protection enchantments, magic).</li>
@@ -45,7 +46,7 @@ import javax.annotation.Nullable;
 public final class WardenContent {
 
     public static final ResourceLocation WARDEN = Content.id("warden");
-    public static final ResourceLocation DARKNESS_ID = Content.id("darkness");
+    public static final ResourceLocation DARKNESS_ID = new ResourceLocation("minecraft", "darkness");
     /** Set to true in a warden's {@code getEntityData()} by the shrieker that summons it (1.19's TRIGGERED spawn). */
     public static final String SUMMONED = "wildupdatebackport:summoned_by_shrieker";
     private static final ResourceLocation LISTENING_ANGRY_ID = Content.id("entity.warden.listening_angry");
@@ -97,6 +98,19 @@ public final class WardenContent {
         }
         darkness = new PotionDarkness();
         event.getRegistry().register(darkness);
+    }
+
+    /** Darkness went from {@code wildupdatebackport:darkness} to {@code minecraft:darkness}: a world saved before keeps it. */
+    @SubscribeEvent
+    public static void remapPotions(RegistryEvent.MissingMappings<Potion> event) {
+        for (RegistryEvent.MissingMappings.Mapping<Potion> m : event.getAllMappings()) {
+            if (m.key.getNamespace().equals(WildUpdateBackport.MOD_ID) && m.key.getPath().equals(DARKNESS_ID.getPath())) {
+                Potion p = ForgeRegistries.POTIONS.getValue(DARKNESS_ID);
+                if (p != null && DARKNESS_ID.equals(p.getRegistryName())) {
+                    m.remap(p);
+                }
+            }
+        }
     }
 
     @SubscribeEvent

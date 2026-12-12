@@ -20,6 +20,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
@@ -44,7 +45,9 @@ import java.lang.reflect.Field;
  * <h2>The fog</h2>
  * 1.19's {@code DarknessFogFunction}: the fog's end moves from the view distance to 15 blocks with the factor (the start
  * at three quarters of it, 0 for the sky), and the fog color darkens by {@code (1 - factor)^2}. Blindness takes
- * priority, lava's fog is left alone; under water Darkness replaces the water fog, as in 1.19.
+ * priority, lava's fog is left alone; under water Darkness replaces the water fog, as in 1.19. These run last
+ * ({@code LOWEST}): Biomes O' Plenty and OTG set every biome's fog distance and color each frame, and when one ran
+ * after these the fog stayed at the view distance, so mobs beyond 15 blocks showed through the Darkness.
  */
 @Mod.EventBusSubscriber(modid = WildUpdateBackport.MOD_ID, value = Side.CLIENT)
 public final class DarknessClient {
@@ -237,7 +240,7 @@ public final class DarknessClient {
     }
 
     /** Fog in open air: vanilla's linear fog, the end pulled in. */
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void fog(EntityViewRenderEvent.RenderFogEvent event) {
         if (!applies(event.getEntity())) {
             return;
@@ -251,8 +254,8 @@ public final class DarknessClient {
         GlStateManager.setFogEnd(end);
     }
 
-    /** Fog under water: 1.19 puts Darkness's fog before water's. */
-    @SubscribeEvent
+    /** Fog under water: 1.19 puts Darkness's fog before water's (another mod's water fog included). */
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void fogDensity(EntityViewRenderEvent.FogDensity event) {
         if (!applies(event.getEntity()) || event.getState().getMaterial() != Material.WATER) {
             return;
@@ -270,7 +273,7 @@ public final class DarknessClient {
         event.setCanceled(true);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void fogColor(EntityViewRenderEvent.FogColors event) {
         if (!applies(event.getEntity()) || event.getState().getMaterial() == Material.LAVA) {
             return;

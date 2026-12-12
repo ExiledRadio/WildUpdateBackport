@@ -22,9 +22,7 @@ import net.minecraft.world.GameType;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.WorldType;
-import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
@@ -38,8 +36,8 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Darkness on the client: a survival player in a superflat world (stone pillars with torches every 4 blocks ahead)
- * gets Darkness from {@code WardenContent.applyDarknessAround}, and the test checks and photographs it at the pulse's
+ * Darkness on the client: a survival player in a superflat world (stone pillars with torches every 4 blocks ahead,
+ * villagers between them at 7, 12, 22 and 32 blocks, the last two past Darkness's fog) gets Darkness from {@code WardenContent.applyDarknessAround}, and the test checks and photographs it at the pulse's
  * peak, middle and rest, then after it ends: the lightmap (sky 15 and block 15 entries), the fog's end (15 blocks at
  * full factor) and, with OptiFine and a shader pack loaded, the P10/P11 values ({@code Shaders.darknessFactor},
  * {@code darknessLightFactor}, the {@code ShaderParameterFloat} constants and a pack's custom uniform
@@ -77,11 +75,13 @@ public final class DarknessClientSelfTest {
 
     // --- per frame ---------------------------------------------------------------------------------------------------
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void fog(EntityViewRenderEvent.RenderFogEvent event) {
-        if (event.getFogMode() != -1) {
-            this.fogEnd = GL11.glGetFloat(GL11.GL_FOG_END);
-        }
+    /**
+     * The fog the world was drawn with: read after the world, since Darkness's own fog handler is one of the last
+     * ({@code LOWEST}) and a test handler there could run before it.
+     */
+    @SubscribeEvent
+    public void fog(net.minecraftforge.client.event.RenderWorldLastEvent event) {
+        this.fogEnd = GL11.glGetFloat(GL11.GL_FOG_END);
     }
 
     @SubscribeEvent
@@ -249,6 +249,12 @@ public final class DarknessClientSelfTest {
                         w.setBlockState(new BlockPos(-2, y + 3, z), Blocks.TORCH.getDefaultState());
                         w.setBlockState(new BlockPos(2, y + 3, z), Blocks.GLOWSTONE.getDefaultState());
                     }
+                    for (int[] at : new int[][] {{1, 7}, {-1, 12}, {0, 22}, {1, 32}}) {
+                        net.minecraft.entity.passive.EntityVillager v = new net.minecraft.entity.passive.EntityVillager(w);
+                        v.setLocationAndAngles(at[0] + 0.5D, y, at[1] + 0.5D, 180.0F, 0.0F);
+                        v.setNoAI(true);
+                        w.spawnEntity(v);
+                    }
                     p.connection.setPlayerLocation(0.5D, y, 0.5D, 0.0F, 5.0F);
                 });
                 this.wait = 200;
@@ -256,6 +262,10 @@ public final class DarknessClientSelfTest {
                 return;
             }
             case 3:
+                // Core's loading screen (1.21.9's) stays up until the player's chunks are drawn.
+                if (mc.currentScreen != null) {
+                    return;
+                }
                 ok(mc.playerController.getCurrentGameType() == GameType.SURVIVAL, "the player is in survival");
                 this.shot = "none";
                 this.wait = 5;
