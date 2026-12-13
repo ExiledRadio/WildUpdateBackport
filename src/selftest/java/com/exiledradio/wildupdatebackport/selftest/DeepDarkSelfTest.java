@@ -65,10 +65,46 @@ public final class DeepDarkSelfTest implements SelfTest {
     public void run(Check c) throws Exception {
         blocks(c);
         patches(c);
+        packPatch(c);
         oracle(c);
         loot(c);
         world(c);
         weights(c);
+    }
+
+    /** A data pack's ancient city: its pools' sculk_patch_ancient_city goes through Core's JigsawPools to ours. */
+    private static void packPatch(Check c) {
+        String id = "minecraft:sculk_patch_ancient_city";
+        com.exiledradio.backportcore.structure.JigsawPools.FeaturePlacer placer = com.exiledradio.backportcore.structure.JigsawPools.placer(id);
+        if (!c.ok(placer != null, id + " has a placer") || SculkContent.sculkBlock() == null) {
+            return;
+        }
+        WorldServer world = c.world;
+        BlockPos origin = new BlockPos(5000, 41, 5000);
+        for (int x = (origin.getX() >> 4) - 3; x <= (origin.getX() >> 4) + 3; x++) {
+            for (int z = (origin.getZ() >> 4) - 3; z <= (origin.getZ() >> 4) + 3; z++) {
+                world.getChunk(x, z);
+            }
+        }
+        BlockPos lo = origin.add(-12, -2, -12), hi = origin.add(12, 6, 12);
+        for (BlockPos p : BlockPos.getAllInBoxMutable(lo, hi)) {
+            world.setBlockState(p, p.getY() < origin.getY() ? Blocks.STONE.getDefaultState() : Blocks.AIR.getDefaultState(), 2);
+        }
+        placer.place(world, origin, new Random(5L), new com.google.gson.JsonPrimitive(id));
+        DeepDarkPending pending = DeepDarkPending.of(world);
+        int cx = (origin.getX() - 8) >> 4, cz = (origin.getZ() - 8) >> 4;
+        c.ok(pending.isWaiting(cx, cz), id + " waits for the chunks it can reach");
+        long time = world.getTotalWorldTime();
+        world.getWorldInfo().setWorldTotalTime(time - time % 20L);
+        new com.exiledradio.wildupdatebackport.deepdark.DeepDarkFeatures.Waiting().worldTick(
+                new net.minecraftforge.fml.common.gameevent.TickEvent.WorldTickEvent(net.minecraftforge.fml.relauncher.Side.SERVER,
+                        net.minecraftforge.fml.common.gameevent.TickEvent.Phase.END, world));
+        world.getWorldInfo().setWorldTotalTime(time);
+        int sculk = 0;
+        for (BlockPos p : BlockPos.getAllInBoxMutable(lo, hi)) {
+            sculk += world.getBlockState(p).getBlock() == SculkContent.sculkBlock() ? 1 : 0;
+        }
+        c.ok(!pending.isWaiting(cx, cz) && sculk > 20, id + " spreads sculk once they are loaded (" + sculk + ")");
     }
 
     // ---- Backport Core's biomes.weights line wildupdatebackport:deep_dark on a 1.12 map

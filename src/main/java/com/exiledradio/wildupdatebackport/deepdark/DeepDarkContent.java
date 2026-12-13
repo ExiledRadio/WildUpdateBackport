@@ -134,6 +134,8 @@ public final class DeepDarkContent {
                 world -> cities() && world.provider.getDimension() == 0 && FlatWorlds.structure(world, Structures.ANCIENT_CITY)
                         ? new AncientCityStructure() : null);
         StructureLocate.scattered("minecraft:ancient_cities", Structures.ANCIENT_CITY, null, "minecraft:ancient_city");
+        // Data packs' own ancient cities name the patch in their pools: it waits for its chunks as ours do.
+        JigsawPools.feature("minecraft:sculk_patch_ancient_city", (world, pos, random, feature) -> DeepDarkPending.of(world).cityPatch(pos));
         MinecraftForge.TERRAIN_GEN_BUS.register(new AncientCityStructure.PrimerBeard());
         // 1.19's carver lava level around a city (springs and lakes: patches P19 and P20).
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.exiledradio.wildupdatebackport.deepdark.city.CityLiquids.Carvers());

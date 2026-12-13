@@ -1,3 +1,7 @@
+# Next version
+
+*   Data packs' own ancient cities get their sculk patches (needs Backport Core 1.9.0).
+
 # 1.4.1
 
 *   Fixed: with Biomes O' Plenty or OTG installed, mobs farther than 15 blocks showed through the Darkness effect's fog.
