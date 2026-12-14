@@ -1,8 +1,10 @@
-# Next version
+# 1.4.2
 
-*   New superflat worlds with the Overworld preset (needs Backport Core 1.9.0 and Village & Pillage Backport): the allay cages of pillager outposts hold their allays.
+*   Data packs can add and change frog variants, give goat horns in loot, and have their own ancient cities with sculk patches.
+*   Data pack advancements can test for sculk catalysts, allays and bucketed tadpoles.
+*   New superflat worlds with the Overworld preset: allays in the cages of pillager outposts. Needs Village & Pillage Backport.
 *   Fixed: with So Many Enchantments, ancient city chests were empty.
-*   Data packs' own ancient cities get their sculk patches (needs Backport Core 1.9.0).
+*   Needs Backport Core 1.9.0 or later.
 
 # 1.4.1
 
