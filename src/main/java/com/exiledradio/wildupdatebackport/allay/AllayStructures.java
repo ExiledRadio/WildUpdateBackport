@@ -1,5 +1,6 @@
 package com.exiledradio.wildupdatebackport.allay;
 
+import com.exiledradio.backportcore.structure.Structures;
 import com.exiledradio.backportcore.worldgen.FlatWorlds;
 import com.exiledradio.wildupdatebackport.WildUpdateBackport;
 import com.exiledradio.wildupdatebackport.common.Owners;
@@ -257,8 +258,8 @@ public final class AllayStructures {
         }
 
         private void allays(int chunkX, int chunkZ, World world) {
-            // Superflat has no outposts and spawns no mobs at generation.
-            if (cageIndex < 0 || world.isRemote || FlatWorlds.isFlat(world)) {
+            // In superflat, only where the preset lists outposts.
+            if (cageIndex < 0 || world.isRemote || !FlatWorlds.structure(world, Structures.PILLAGER_OUTPOST)) {
                 return;
             }
             MapGenStructure outposts = this.outposts(world);

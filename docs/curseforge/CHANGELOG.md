@@ -1,5 +1,6 @@
 # Next version
 
+*   New superflat worlds with the Overworld preset (needs Backport Core 1.9.0 and Village & Pillage Backport): the allay cages of pillager outposts hold their allays.
 *   Fixed: with So Many Enchantments, ancient city chests were empty.
 *   Data packs' own ancient cities get their sculk patches (needs Backport Core 1.9.0).
 
