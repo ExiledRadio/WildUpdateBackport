@@ -1,5 +1,6 @@
 # Next version
 
+*   Fixed: with So Many Enchantments, ancient city chests were empty.
 *   Data packs' own ancient cities get their sculk patches (needs Backport Core 1.9.0).
 
 # 1.4.1

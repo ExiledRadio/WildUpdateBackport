@@ -436,6 +436,35 @@ public final class DeepDarkSelfTest implements SelfTest {
     private void loot(Check c) {
         LootTable table = c.world.getLootTableManager().getLootTableFromLocation(AncientCityLoot.CITY);
         c.ok(table.getPool("wildupdatebackport:ancient_city") != null, "the ancient city table has its pool");
+        // So Many Enchantments' mixin clears and refills the list of every enchant_randomly as it is made.
+        boolean open = true;
+        {
+            List<net.minecraft.world.storage.loot.LootEntry> entries = net.minecraftforge.fml.relauncher.ReflectionHelper.getPrivateValue(
+                    net.minecraft.world.storage.loot.LootPool.class, table.getPool("wildupdatebackport:ancient_city"), "lootEntries", "field_186453_a");
+            for (net.minecraft.world.storage.loot.LootEntry e : entries) {
+                if (!(e instanceof net.minecraft.world.storage.loot.LootEntryItem)) {
+                    continue;
+                }
+                net.minecraft.world.storage.loot.functions.LootFunction[] functions = net.minecraftforge.fml.relauncher.ReflectionHelper
+                        .getPrivateValue(net.minecraft.world.storage.loot.LootEntryItem.class, (net.minecraft.world.storage.loot.LootEntryItem) e,
+                                "functions", "field_186369_b");
+                for (net.minecraft.world.storage.loot.functions.LootFunction f : functions) {
+                    if (f.getClass() == net.minecraft.world.storage.loot.functions.EnchantRandomly.class) {
+                        List<net.minecraft.enchantment.Enchantment> list = net.minecraftforge.fml.relauncher.ReflectionHelper.getPrivateValue(
+                                net.minecraft.world.storage.loot.functions.EnchantRandomly.class,
+                                (net.minecraft.world.storage.loot.functions.EnchantRandomly) f, "enchantments", "field_186558_b");
+                        List<net.minecraft.enchantment.Enchantment> was = new java.util.ArrayList<net.minecraft.enchantment.Enchantment>(list);
+                        try {
+                            list.clear();
+                            list.addAll(was);
+                        } catch (UnsupportedOperationException ex) {
+                            open = false;
+                        }
+                    }
+                }
+            }
+        }
+        c.ok(open, "ancient city's enchanted books load with So Many Enchantments");
         Random random = new Random(5);
         int chests = 4000, shards = 0, fragments = 0, books = 0, apples = 0, stacks = 0, tags = 0;
         for (int i = 0; i < chests; i++) {
