@@ -35,6 +35,7 @@ public final class ChangesContent {
     }
 
     public static void preInit() {
+        Jukeboxes.init();
         if (ChangesHooks.on(ModConfig.changes.golemSpawnEggs)) {
             for (Object[] egg : GOLEM_EGGS) {
                 CreativePlacement.placeSpawnEgg(new ResourceLocation("minecraft", (String) egg[0]), (String) egg[3]);
