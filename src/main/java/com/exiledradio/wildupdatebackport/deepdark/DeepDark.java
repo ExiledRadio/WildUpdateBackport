@@ -55,6 +55,9 @@ public final class DeepDark {
      *     carves its beard into the blocks itself.
      */
     public static boolean terrainCarvesCities(World world) {
+        if (com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) {
+            return true;
+        }
         if (!modern(world)) {
             return false;
         }
