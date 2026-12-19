@@ -64,7 +64,9 @@ public final class DeepDarkSelfTest implements SelfTest {
     @Override
     public void run(Check c) throws Exception {
         blocks(c);
-        patches(c);
+        if (Boolean.TRUE.equals(net.minecraft.launchwrapper.Launch.blackboard.get("fml.deobfuscatedEnvironment"))) {
+            patches(c); // reads the game's classes by their development names
+        }
         packPatch(c);
         oracle(c);
         loot(c);
@@ -726,9 +728,17 @@ public final class DeepDarkSelfTest implements SelfTest {
         if (modern) {
             c.ok(world.getChunkProvider().getPossibleCreatures(net.minecraft.entity.EnumCreatureType.MONSTER, at).isEmpty(),
                     "nothing spawns naturally in the deep dark (1.18 terrain spawns from our biome)");
-        } else {
-            c.eq(Event.Result.DENY, event.getResult(), "nothing spawns naturally in the deep dark");
         }
+        c.eq(Event.Result.DENY, event.getResult(), "nothing spawns naturally in the deep dark");
+        // Another mod's mob, added to every biome's list.
+        List<net.minecraft.world.biome.Biome.SpawnListEntry> added = new ArrayList<net.minecraft.world.biome.Biome.SpawnListEntry>();
+        added.add(new net.minecraft.world.biome.Biome.SpawnListEntry(EntityZombie.class, 100, 1, 1));
+        c.ok(net.minecraftforge.event.ForgeEventFactory.getPotentialSpawns(world, net.minecraft.entity.EnumCreatureType.MONSTER, at, added) == null,
+                "another mod's mob in the biome's spawn list is not offered in the deep dark");
+        BlockPos corner = new BlockPos(all.minX, all.minY, all.minZ);
+        c.ok(com.exiledradio.wildupdatebackport.deepdark.city.AncientCityStructure.insideCity(world, corner)
+                        && net.minecraftforge.event.ForgeEventFactory.getPotentialSpawns(world, net.minecraft.entity.EnumCreatureType.MONSTER, corner, added) == null,
+                "nor anywhere in the city's box (its corner; the deep dark there: " + DeepDark.at(world, corner) + ")");
         c.ok(!DeepDark.at(world, new BlockPos(at.getX(), 100, at.getZ())), "y 100 above it is not the deep dark");
         if (modern) {
             c.ok(world.getBiomeProvider() != null, "1.18 terrain reports " + DeepDark.modernBiome(world, at) + " at the stub");

@@ -1,3 +1,7 @@
+# 1.4.3
+
+*   Fixed: other mods' mobs spawned in the deep dark and ancient cities on Caves & Cliffs terrain. As in Minecraft, nothing spawns there but the warden.
+
 # 1.4.2
 
 *   Data packs can add and change frog variants, give goat horns in loot, and have their own ancient cities with sculk patches.

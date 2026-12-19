@@ -3,6 +3,7 @@ package com.exiledradio.wildupdatebackport.deepdark;
 import com.exiledradio.backportcore.terrain.WorldHeights;
 import com.exiledradio.backportcore.worldgen.FlatWorlds;
 import com.exiledradio.wildupdatebackport.common.Owners;
+import com.exiledradio.wildupdatebackport.deepdark.city.AncientCityStructure;
 import com.exiledradio.wildupdatebackport.sculk.BlockSculkVein;
 import com.exiledradio.wildupdatebackport.sculk.SculkContent;
 import com.exiledradio.wildupdatebackport.sculk.gen.SculkPatch;
@@ -17,8 +18,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
+import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.IWorldGenerator;
 import net.minecraftforge.fml.common.eventhandler.Event;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import java.util.ArrayList;
@@ -226,21 +229,31 @@ public final class DeepDarkFeatures implements IWorldGenerator {
         }
     }
 
-    /** No natural spawns in the deep dark. */
+    /**
+     * No natural spawns in the deep dark, nor in an ancient city's box ({@code spawn_overrides}, {@code full}). Our
+     * biome's own lists are empty, but other mods add their mobs to every biome's, or answer these events themselves,
+     * so both are last to decide.
+     */
     public static final class Spawns {
-        @SubscribeEvent
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public void potentialSpawns(WorldEvent.PotentialSpawns event) {
+            if (!event.getWorld().isRemote && quiet(event.getWorld(), event.getPos())) {
+                event.setCanceled(true);
+            }
+        }
+
+        @SubscribeEvent(priority = EventPriority.LOWEST)
         public void checkSpawn(LivingSpawnEvent.CheckSpawn event) {
             if (event.isSpawner() || event.getWorld().isRemote) {
                 return;
             }
-            World world = event.getWorld();
-            // Caves & Cliffs' 1.18 terrain spawns from our biome there, whose lists are empty.
-            if (DeepDark.modern(world)) {
-                return;
-            }
-            if (DeepDark.at(world, new BlockPos(event.getX(), event.getY(), event.getZ()))) {
+            if (quiet(event.getWorld(), new BlockPos(event.getX(), event.getY(), event.getZ()))) {
                 event.setResult(Event.Result.DENY);
             }
+        }
+
+        private static boolean quiet(World world, BlockPos pos) {
+            return DeepDark.at(world, pos) || AncientCityStructure.insideCity(world, pos);
         }
     }
 }

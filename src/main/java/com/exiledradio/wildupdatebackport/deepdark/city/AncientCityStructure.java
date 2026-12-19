@@ -123,6 +123,25 @@ public final class AncientCityStructure extends ScatteredStructure {
         }
     }
 
+    /** @return true if this block is in a city's whole box: 1.19's {@code spawn_overrides} there, with no mobs in them */
+    public static boolean insideCity(World world, BlockPos pos) {
+        if (!DeepDarkContent.cities() || world.isRemote) {
+            return false;
+        }
+        ScatteredStructure s = ScatteredStructure.of(world, com.exiledradio.backportcore.structure.Structures.ANCIENT_CITY);
+        return s instanceof AncientCityStructure && ((AncientCityStructure) s).inBox(world, pos);
+    }
+
+    private synchronized boolean inBox(World world, BlockPos pos) {
+        initializeStructureData(world);
+        for (StructureStart start : this.structureMap.values()) {
+            if (start.isSizeableStructure() && start.getBoundingBox().isVecInside(pos)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Whether a box grown by 12 blocks (the beard's reach) reaches chunk (cx, cz). */
     static boolean reaches(StructureBoundingBox b, int cx, int cz) {
         int x = cx << 4;
