@@ -179,9 +179,7 @@ public final class LookFeelSelfTest implements SelfTest {
         }
         c.ok(MenuMusic.changed(Presentation.installed()), "Core sees a changed menu pool");
         for (String t : new String[] {"aerie", "firebugs", "labyrinthine"}) {
-            InputStream in = LookFeelSelfTest.class.getResourceAsStream("/assets/" + ID + "/sounds/music/game/swamp/" + t + ".ogg");
-            byte[] b = in == null ? new byte[0] : read(in);
-            c.ok(b.length > 1000000 && b[0] == 'O' && b[1] == 'g' && b[2] == 'g' && b[3] == 'S', t + ".ogg is an Ogg file of " + b.length + " bytes");
+            c.ok(soundListed(ID + "/music/game/swamp/" + t + ".ogg"), t + ".ogg is one Core downloads");
         }
     }
 
@@ -358,5 +356,19 @@ public final class LookFeelSelfTest implements SelfTest {
         } finally {
             in.close();
         }
+    }
+
+    /** @return whether Backport Core downloads this file from Mojang ({@code namespace/path under sounds/}); it is in no jar since Core 1.9.1 */
+    private static boolean soundListed(String file) {
+        try (java.io.InputStream in = net.minecraftforge.fml.common.Loader.class.getClassLoader().getResourceAsStream("backportcore/mojang_sounds.txt")) {
+            for (String line : org.apache.commons.io.IOUtils.readLines(in, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (line.endsWith(" " + file)) {
+                    return true;
+                }
+            }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return false;
     }
 }

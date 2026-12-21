@@ -1,6 +1,7 @@
 # 1.4.3
 
 *   Fixed: other mods' mobs spawned in the deep dark and ancient cities on Caves & Cliffs terrain. As in Minecraft, nothing spawns there but the warden.
+*   Needs Backport Core 1.9.1 or later. The sounds are Mojang's files, so they are no longer in this jar: a chat message offers to download them from Mojang's servers.
 
 # 1.4.2
 

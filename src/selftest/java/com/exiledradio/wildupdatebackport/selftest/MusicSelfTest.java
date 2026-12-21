@@ -47,9 +47,7 @@ public final class MusicSelfTest implements SelfTest {
                 }
             }
             c.ok(found, w[0] + " streams " + w[1] + " at volume " + w[2]);
-            try (InputStream in = MusicSelfTest.class.getResourceAsStream("/assets/wildupdatebackport/sounds/" + w[1] + ".ogg")) {
-                c.ok(in != null, w[1] + ".ogg is in the jar");
-            }
+            c.ok(soundListed("wildupdatebackport/" + w[1] + ".ogg"), w[1] + ".ogg is one Core downloads");
         }
         c.eq(3, sounds.getAsJsonObject("music.overworld.swamp").getAsJsonArray("sounds").size(), "the swamp has 1.19's three tracks");
         c.eq(1, sounds.getAsJsonObject("music.overworld.deep_dark").getAsJsonArray("sounds").size(), "the deep dark has Ancestry alone");
@@ -88,5 +86,19 @@ public final class MusicSelfTest implements SelfTest {
         c.ok(BiomeMusic.choose(true, game, true, under, BiomeMusic.Region.NONE, false) == null, "elsewhere nothing changes");
         BiomeMusic.Choice leaving = BiomeMusic.choose(true, game, true, under, BiomeMusic.Region.NONE, true);
         c.ok(leaving != null && leaving.event == game && !leaving.replaceCurrent, "walking out lets the swamp's track finish");
+    }
+
+    /** @return whether Backport Core downloads this file from Mojang ({@code namespace/path under sounds/}); it is in no jar since Core 1.9.1 */
+    private static boolean soundListed(String file) {
+        try (java.io.InputStream in = net.minecraftforge.fml.common.Loader.class.getClassLoader().getResourceAsStream("backportcore/mojang_sounds.txt")) {
+            for (String line : org.apache.commons.io.IOUtils.readLines(in, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (line.endsWith(" " + file)) {
+                    return true;
+                }
+            }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return false;
     }
 }
