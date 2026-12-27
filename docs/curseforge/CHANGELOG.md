@@ -1,3 +1,7 @@
+# 1.4.4
+
+*   Fixed: on servers with a large pregenerated world, Wild Update could use up to a full tick every second, which lowered TPS even with nobody online.
+
 # 1.4.3
 
 *   Fixed: other mods' mobs spawned in the deep dark and ancient cities on Caves & Cliffs terrain. As in Minecraft, nothing spawns there but the warden.
